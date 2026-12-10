@@ -9,6 +9,9 @@ export const metadata: Metadata = {
 export default function SamplesLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      {/* 見本サイトは各ページが Google Fonts を読む。全ページ共通の layout から移した接続の先読み */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <PhraseWrap />
       {children}
     </>

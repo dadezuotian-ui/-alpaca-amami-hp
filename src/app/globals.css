@@ -29,7 +29,7 @@
   --font-brush: var(--font-zen-kurenaido), "Zen Kurenaido", "Yu Mincho", serif;
 }
 
-/* 書体の名前（読むのは layout.tsx と demo/layout.tsx の Google Fonts の link。next/font はやめた・2026-10-06） */
+/* 書体の名前（Google Fonts の link は使うページが自分で読む。next/font はやめた・2026-10-06） */
 :root {
   --font-outfit: "Outfit";
   --font-shippori-gothic: "Shippori Antique B1";

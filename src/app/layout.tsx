@@ -6,10 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { SITE } from "@/lib/site";
 
 // 書体はブラウザが Google Fonts から読む（next/font だとビルドの時に取りに行き、Vercel で時間切れが続いて本番の書き出しが落ちた・2026-10-06）。
-// 変数名（--font-outfit など）は globals.css の :root で入れている
-const ROOT_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Shippori+Antique+B1&family=Shippori+Mincho:wght@400;700;800&family=Klee+One:wght@400;600&family=Zen+Kurenaido&display=swap";
-
+// 全ページ共通では読まない。使うページ（トップ・/samples/*）が自分の link で読む（2026-12-10 トップで使っていない書体 CSS を外した）
 const siteName = "ALPACA";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alpaca-amami.com";  // プレビューの時だけ書き出し時に差し替える
 const siteTitle = "ALPACA | あなたの仕事の、ベストパートナー。";
@@ -163,9 +160,6 @@ export default function RootLayout({
     <html lang="ja" suppressHydrationWarning>
       <head>
         <meta name="format-detection" content="telephone=no, email=no, address=no" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href={ROOT_FONTS_HREF} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

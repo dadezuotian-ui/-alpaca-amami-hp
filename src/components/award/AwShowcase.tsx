@@ -77,14 +77,15 @@ export default function AwShowcase({ head }: { head?: React.ReactNode }) {
     }
   }, [cur]);
 
-  // 次の見本の画像を先に読んでおく
+  // 次の見本の画像を先に読んでおく（欄が画面に入ってから。最初の画面と帯域を取り合わない）
   useEffect(() => {
+    if (!seen) return;
     const n = SAMPLES[(cur + 1) % SAMPLES.length];
     [`${n.slug}-pc`, `${n.slug}-sp`].forEach((f) => {
       const im = new Image();
       im.src = `/images/samples/full/${f}.webp`;
     });
-  }, [cur]);
+  }, [cur, seen]);
 
   const pick = (i: number) => {
     setCur(i);
@@ -114,6 +115,7 @@ export default function AwShowcase({ head }: { head?: React.ReactNode }) {
               key={`pc-${s.slug}`}
               src={`/images/samples/full/${s.slug}-pc.webp`}
               alt=""
+              loading="lazy"
               className="aw-sc__scroll"
               style={{ animationDuration: `${durPc}s` }}
             />
@@ -125,6 +127,7 @@ export default function AwShowcase({ head }: { head?: React.ReactNode }) {
               key={`sp-${s.slug}`}
               src={`/images/samples/full/${s.slug}-sp.webp`}
               alt=""
+              loading="lazy"
               className="aw-sc__scroll"
               style={{ animationDuration: `${durPc}s` }}
             />
