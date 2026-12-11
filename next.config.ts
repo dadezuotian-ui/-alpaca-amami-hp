@@ -12,12 +12,6 @@ const nextConfig: NextConfig = {
         search: "?v=*",
       },
     ],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
   },
   devIndicators: false,
   async redirects() {

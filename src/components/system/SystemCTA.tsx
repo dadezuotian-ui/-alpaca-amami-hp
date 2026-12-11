@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Mail, ArrowRight } from "lucide-react";
 import { SITE } from "@/lib/site";
+import HoneypotField, { readHoneypot } from "@/components/ui/HoneypotField";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
@@ -41,6 +42,7 @@ export default function SystemCTA() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
+          website: readHoneypot(e.currentTarget),
           message: `[/system ランディングページ からのお問い合わせ]\n\n${form.message}`,
         }),
       });
@@ -49,6 +51,8 @@ export default function SystemCTA() {
         const reason = typeof data.error === "string" ? data.error : `${res.status}`;
         if (reason === "not_configured") {
           setErrorMsg("送信機能の準備中です。お手数ですが、上のメール・DMからご連絡ください。");
+        } else if (reason === "rate_limited") {
+          setErrorMsg(typeof data.message === "string" ? data.message : "短い時間にたくさん送信されたため、少し時間をおいて再度お試しください。");
         } else {
           setErrorMsg("送信に失敗しました。少し時間をおいて再度お試しください。");
         }
@@ -195,6 +199,7 @@ export default function SystemCTA() {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="space-y-5" noValidate>
+                <HoneypotField />
                 <div>
                   <label htmlFor="sys-name" className="block text-xs font-bold text-[#5A6280] mb-2 tracking-wide">
                     お名前

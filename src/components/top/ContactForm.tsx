@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { SITE } from "@/lib/site";
+import HoneypotField, { readHoneypot } from "@/components/ui/HoneypotField";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -10,7 +11,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [err, setErr] = useState("");
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setErr("お名前・メール・ご相談内容を入れてください。");
@@ -25,6 +26,7 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
+          website: readHoneypot(e.currentTarget),
           message: `[新トップ（IT顧問）からのお問い合わせ]\n\n${form.message}`,
         }),
       });
@@ -45,6 +47,7 @@ export default function ContactForm() {
 
   return (
     <form className="tp-form" onSubmit={onSubmit} noValidate>
+      <HoneypotField />
       <label className="tp-form__field">
         <span className="tp-form__label">お名前（会社名）</span>
         <input

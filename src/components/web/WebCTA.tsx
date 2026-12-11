@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useReveal } from "@/hooks/useReveal";
 import { SITE } from "@/lib/site";
+import HoneypotField, { readHoneypot } from "@/components/ui/HoneypotField";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
@@ -24,6 +25,7 @@ export default function WebCTA() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
+          website: readHoneypot(e.currentTarget),
           message: form.message,
         }),
       });
@@ -32,6 +34,8 @@ export default function WebCTA() {
         const reason = typeof data.error === "string" ? data.error : `${res.status}`;
         if (reason === "not_configured") {
           setErrorMsg("送信機能の準備中です。お手数ですが、上のメール・電話・DMからご連絡ください。");
+        } else if (reason === "rate_limited") {
+          setErrorMsg(typeof data.message === "string" ? data.message : "短い時間にたくさん送信されたため、少し時間をおいて再度お試しください。");
         } else {
           setErrorMsg("送信に失敗しました。少し時間をおいて再度お試しください。");
         }
@@ -206,6 +210,7 @@ export default function WebCTA() {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="space-y-6" noValidate>
+                <HoneypotField />
                 <div>
                   <label htmlFor="name" className="block text-[11px] tracking-[0.2em] text-white/85 mb-2.5" style={{ fontWeight: 500 }}>
                     お名前

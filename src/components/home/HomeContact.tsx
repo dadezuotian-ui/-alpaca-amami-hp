@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
+import HoneypotField, { readHoneypot } from "@/components/ui/HoneypotField";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
@@ -40,6 +41,7 @@ export default function HomeContact() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
+          website: readHoneypot(e.currentTarget),
           message: `[トップページからのお問い合わせ]\n\n${form.message}`,
         }),
       });
@@ -48,6 +50,8 @@ export default function HomeContact() {
         const reason = typeof data.error === "string" ? data.error : `${res.status}`;
         if (reason === "not_configured") {
           setErrorMsg("送信機能の準備中です。お手数ですが、上のメール・電話・DMからご連絡ください。");
+        } else if (reason === "rate_limited") {
+          setErrorMsg(typeof data.message === "string" ? data.message : "短い時間にたくさん送信されたため、少し時間をおいて再度お試しください。");
         } else {
           setErrorMsg("送信に失敗しました。少し時間をおいて再度お試しください。");
         }
@@ -215,6 +219,7 @@ export default function HomeContact() {
             </div>
           ) : (
             <form onSubmit={onSubmit} className="space-y-5" noValidate>
+              <HoneypotField />
               <div>
                 <label htmlFor="home-name" className="block text-[11px] font-bold tracking-[0.2em] text-[#1A202C] mb-2">
                   お名前

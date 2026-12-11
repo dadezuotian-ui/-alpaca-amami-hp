@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/lib/site";
 import { useYou, WORRIES } from "./store";
+import HoneypotField, { readHoneypot } from "@/components/ui/HoneypotField";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -24,7 +25,7 @@ export default function AwForm() {
   }, [you.name, you.worry]);
   const filled = (!touched.current.name && !!you.name) || (!touched.current.message && !!you.worry);
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setErr("お名前、メール、ご相談の内容を入れてください。");
@@ -43,6 +44,7 @@ export default function AwForm() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
+          website: readHoneypot(e.currentTarget),
           message: `[トップページからのお問い合わせ]\n\n${form.message}`,
         }),
       });
@@ -63,6 +65,7 @@ export default function AwForm() {
 
   return (
     <form className="aw-form" onSubmit={onSubmit} noValidate data-rise>
+      <HoneypotField />
       {filled && (
         <p className="aw-form__pre">
           <span className="aw-nb">上で入力いただいた内容が</span>
