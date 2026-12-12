@@ -1,43 +1,27 @@
 /* 2026-12-11 新構成: 作れるもの6例・連携タグ・料金・導入の一文 */
 
-/* ===== 一番上（2026-12-12）: 正式なキャッチコピーを文字で組み、右に制作例の画面 ===== */
-.hv { padding: calc(var(--aw-head) + clamp(28px, 4.6vw, 80px)) 0 clamp(40px, 5vw, 88px); border-bottom: 1px solid var(--aw-line); }
-.hv__in { display: grid; grid-template-columns: minmax(0, 6.3fr) minmax(0, 5.7fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
-.hv__k { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.6; }
-.hv__k i { width: 28px; height: 1px; background: var(--aw-ink); }
-.hv__t {
-  margin-top: clamp(12px, 1.4vw, 22px);
-  font-family: var(--aw-mincho), serif;
-  font-weight: 800;
-  font-size: clamp(54px, 8.6vw, 148px);
-  line-height: 1.16;
-  letter-spacing: -0.01em;
-  font-feature-settings: "palt" 1;
+/* ===== 一番上（2026-12-12 決定版）: 画像生成ビジュアル＋実測座標の相談ボタン ===== */
+.fvimg { position: relative; padding-top: var(--aw-head); background: var(--aw-paper); border-bottom: 1px solid var(--aw-line); }
+.fvimg__stage { position: relative; }
+.fvimg__pic img { display: block; width: 100%; height: auto; }
+/* PC画像（1672×941）の黄色ボタン実測: x 1094〜1620, y 822〜908 */
+.fvimg .fvimg__cta {
+  position: absolute;
+  left: 65.43%;
+  width: 31.46%;
+  top: 87.35%;
+  height: 9.14%;
+  border-radius: 999px;
 }
-.hv__line { display: block; overflow: hidden; padding-bottom: 0.08em; white-space: nowrap; }
-.hv__line > span { display: inline-block; }
-.hv__em { color: var(--aw-shu); }
-.hv__s { margin-top: clamp(18px, 2vw, 32px); font-size: clamp(17px, 1.55vw, 24px); font-weight: 500; line-height: 1.7; letter-spacing: 0.04em; }
-.hv__cta { margin-top: clamp(26px, 2.8vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
-.hv__btn { min-width: min(300px, 100%); }
-.hv__fig { min-width: 0; }
-.hv__screens { position: relative; padding-bottom: 7%; }
-.hv__pc { display: block; margin-left: 11%; border: 1px solid rgba(18, 18, 18, 0.28); background: #fff; box-shadow: 0 30px 60px -36px rgba(18, 18, 18, 0.45); }
-.hv__pc img { display: block; width: 100%; height: auto; }
-.hv__ph {
-  position: absolute; left: 0; bottom: 0; width: 25%; aspect-ratio: 9 / 17;
-  border: 1px solid rgba(18, 18, 18, 0.4); border-radius: clamp(10px, 1.2vw, 18px); overflow: hidden; background: #fff;
-  box-shadow: 0 24px 44px -26px rgba(18, 18, 18, 0.55), 0 0 0 6px var(--aw-paper);
-}
-.hv__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.hv__fig figcaption { margin-top: 14px; font-size: 12px; line-height: 1.6; color: var(--aw-sub); text-align: right; }
-@media (max-width: 859px) {
-  .hv { padding-top: calc(var(--aw-head) + 28px); }
-  .hv__in { grid-template-columns: 1fr; gap: 40px; }
-  .hv__t { font-size: clamp(54px, 17.4vw, 132px); }
-  .hv__btn { width: 100%; }
-  .hv__cta { gap: 6px 24px; }
-  .hv__fig figcaption { text-align: left; }
+.fvimg .fvimg__cta:focus-visible { outline: 3px solid #1f55e0; outline-offset: 3px; }
+@media (max-width: 900px) and (orientation: portrait) {
+  /* スマホ画像（941×1672）の黄色ボタン実測: x 63〜875, y 1482〜1617 */
+  .fvimg .fvimg__cta {
+    left: 6.7%;
+    width: 86.3%;
+    top: 88.64%;
+    height: 8.07%;
+  }
 }
 
 /* ===== 一番上の下の一文 ===== */
