@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./kuroto.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
 import { Pill } from "./Pill";
+import KurotoCall from "./KurotoCall";
 
 // 見本サイト②：奄美の黒糖のパン屋（架空）。お手本は 北のはしベーカリー（並べ方と余白の物差しだけ・写真と絵と文は全部こちらで作った）
 export const metadata: Metadata = {
@@ -35,7 +37,7 @@ const MENU = [
   {
     src: "tankan",
     name: "たんかんデニッシュ",
-    note: "1月〜3月",
+    note: "冬のあいだ",
     price: "380円",
   },
   { src: "banana", name: "島バナナのマフィン", note: "ひとつ", price: "260円" },
@@ -60,7 +62,7 @@ export default function KurotoPage() {
         </nav>
       </header>
 
-      <main>
+      <div>
         {/* 一番上：パン2つと「く ろ と」 */}
         <section className="kt-hero" aria-label="くろと">
           <p className="kt-hero__lead">奄美の黒糖のパン屋</p>
@@ -101,7 +103,7 @@ export default function KurotoPage() {
                 <br />
                 焼くと、ふちは香ばしく、中はしっとり。
                 <br />
-                朝七時に、いちばん目の食パンが
+                朝七時に、その日最初の食パンが
                 <br />
                 焼きあがります。
               </p>
@@ -122,8 +124,8 @@ export default function KurotoPage() {
         <section className="kt-feature" aria-labelledby="kt-feature-h">
           <div className="kt-feature__tag" data-rv>
             <span className="kt-dot">おすすめ</span>
-            <Pill seed={1}>
-              <span id="kt-feature-h">黒糖食パン</span>
+            <Pill seed={1} headingId="kt-feature-h">
+              黒糖食パン
             </Pill>
           </div>
           <p className="kt-big" data-rv>
@@ -139,7 +141,7 @@ export default function KurotoPage() {
           </div>
           <div className="kt-feature__text" data-rv>
             <p>
-              黒糖食パンは、奄美の黒糖と国産の小麦、塩と酵母だけで焼いています。そのままちぎっても、軽くトーストしても。二日目は薄く切って、バターをのせるのがおすすめです。
+              黒糖食パンは、奄美の黒糖と国産の小麦で焼いています。そのままちぎって食べても、軽くトーストしてもおいしいです。二日目は薄く切って、バターをのせるのがおすすめです。
             </p>
             <ul className="kt-points">
               <li>黒糖は奄美産</li>
@@ -152,8 +154,8 @@ export default function KurotoPage() {
         {/* パンの一覧 */}
         <section className="kt-menu" id="menu" aria-labelledby="kt-menu-h">
           <div className="kt-menu__h">
-            <Pill seed={2}>
-              <span id="kt-menu-h">きょうのパン</span>
+            <Pill seed={2} headingId="kt-menu-h">
+              くろとのパン
             </Pill>
           </div>
           <ul className="kt-menu__list">
@@ -179,8 +181,8 @@ export default function KurotoPage() {
             <img src={`${IMG}/pancharacter.webp`} alt="考えごとをしている食パンの絵" loading="lazy" />
           </figure>
           <div className="kt-news__body">
-            <Pill seed={0}>
-              <span id="kt-news-h">お知らせ</span>
+            <Pill seed={0} headingId="kt-news-h">
+              お知らせ
             </Pill>
             <ul>
               <li>
@@ -193,7 +195,7 @@ export default function KurotoPage() {
               </li>
               <li>
                 <time dateTime="2026-09-01">2026.09.01</time>
-                <span>島バナナのマフィンが今年も始まりました。</span>
+                <span>島バナナのマフィンは、島バナナが手に入った日だけ焼いています。</span>
               </li>
             </ul>
           </div>
@@ -225,16 +227,9 @@ export default function KurotoPage() {
               <div>
                 <dt>場所</dt>
                 <dd>
-                  鹿児島県奄美市（住所は架空）
+                  鹿児島県奄美市（見本のため住所は架空です）
                   <br />
-                  <a
-                    className="kt-link"
-                    href="https://www.google.com/maps/search/?api=1&query=%E5%A5%84%E7%BE%8E%E5%B8%82%E5%90%8D%E7%80%AC"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    地図を開く（見本）
-                  </a>
+                  地図（見本のため省略）
                 </dd>
               </div>
               <div>
@@ -260,7 +255,7 @@ export default function KurotoPage() {
             </dl>
           </div>
         </section>
-      </main>
+      </div>
 
       <footer className="kt-foot">
         <div className="kt-foot__pills">
@@ -274,19 +269,21 @@ export default function KurotoPage() {
             <span className="kt-foot__small">焼きあがりの写真は</span>
             <Pill seed={2} big>
               Instagram
-              <small className="kt-pill__sub">準備中</small>
+              <small className="kt-pill__sub">（見本）</small>
             </Pill>
           </div>
         </div>
         <p className="kt-foot__logo">
           黒糖のパン屋 <b>く ろ と</b>
         </p>
-        <p className="kt-foot__c">© 2026 kuroto — sample site by ALPACA</p>
+        <p className="kt-foot__c">© 2026 黒糖のパン屋 くろと</p>
+        <p className="kt-foot__sample">
+          <span className="kt-nobr">このサイトは ALPACA が作ったデザイン見本です。</span>
+          <span className="kt-nobr">お店は架空です。</span>
+          <Link href="/#samples">見本の一覧へ戻る</Link>
+        </p>
       </footer>
-      <a className="kt-call" href="tel:0997000000">
-        <span>お取り置きの電話</span>
-        <b>0997-00-0000</b>
-      </a>
+      <KurotoCall />
       <Reveal />
     </div>
   );

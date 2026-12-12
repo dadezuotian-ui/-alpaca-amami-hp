@@ -186,10 +186,9 @@
   gap: 6px;
 }
 .mn-bar__nav a {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
   padding: 12px 14px;
   min-height: 44px;
   color: var(--ink);
@@ -249,6 +248,7 @@
   text-align: center;
   pointer-events: none;
 }
+/* 店名の大きな字：下端が下の青い面に溶けて欠けて見えないよう、字の下に写真を少し残す（12/12 総点検） */
 .mn-hero__en {
   display: block;
   font-family: var(--serif);
@@ -257,7 +257,7 @@
   line-height: 0.74;
   letter-spacing: -0.03em;
   color: var(--sea);
-  transform: translateY(0.035em);
+  transform: translateY(-0.045em);
   animation: mn-rise 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
 }
 @keyframes mn-rise {
@@ -267,7 +267,7 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0.035em);
+    transform: translateY(-0.045em);
   }
 }
 .mn-hero__sub {
@@ -362,7 +362,7 @@
 .mn-story__aside small {
   display: block;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   opacity: 0.85;
 }
@@ -410,7 +410,7 @@
 .mn-policy__list p,
 .mn-service__list p {
   margin-top: 26px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 2.15;
   letter-spacing: 0.05em;
@@ -495,7 +495,8 @@
   column-gap: 6vw;
   padding: 0 14vw 0 9vw;
 }
-.mn-fee__in > .mn-big {
+/* .mn .mn-big[data-rv] の打ち消しの margin より強く当てる（写真の下に置く。前は写真に隠れていた・12/12 総点検） */
+.mn .mn-fee__in > .mn-big[data-rv] {
   grid-column: 1;
   margin-top: calc(160px + 24vw + 60px);
   align-self: start;
@@ -556,14 +557,14 @@
   margin-top: 4px;
   font-family: var(--sans);
   font-weight: 500;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   white-space: normal;
   opacity: 0.9;
 }
 .mn-fee__note {
   margin-top: 24px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   opacity: 0.85;
 }
@@ -630,7 +631,7 @@
 }
 .mn-flow__list p {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 2.1;
   letter-spacing: 0.05em;
@@ -684,7 +685,7 @@
 }
 .mn-office__over p {
   margin-top: 20px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 2.1;
   letter-spacing: 0.05em;
@@ -713,7 +714,7 @@
 }
 .mn-office__text p {
   margin-top: 26px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 2.2;
   letter-spacing: 0.05em;
@@ -757,6 +758,12 @@
 .mn-news__head {
   padding-top: 8px;
 }
+.mn-news__ja {
+  margin-top: 18px;
+}
+.mn-policy__big .mn-service__ja {
+  margin-top: 14px;
+}
 
 /* 案内 */
 .mn-access {
@@ -782,9 +789,9 @@
 }
 .mn-access__info dl > div {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 80px 1fr;
   gap: 12px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.9;
   letter-spacing: 0.04em;
@@ -855,9 +862,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 28px;
+  gap: 14px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.08em;
 }
 .mn-foot__end {
   grid-column: 1 / -1;
@@ -874,6 +882,56 @@
   align-items: center;
   min-height: 44px;
   font-weight: 600;
+}
+
+/* 案内の英字は小さな飾り。日本語を主にする（12/12 総点検） */
+.mn-foot__nav small,
+.mn-menu li small {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  opacity: 0.7;
+}
+.mn-tel-ja {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: max(13px, 0.5em);
+  letter-spacing: 0.1em;
+  margin-right: 0.6em;
+}
+.mn-arch__h {
+  margin-top: 28px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.mn-arch__h + .mn-arch__lead {
+  margin-top: 18px;
+}
+.mn-arch__mail {
+  margin-top: 14px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+.mn-foot__smp {
+  grid-column: 1 / -1;
+  margin-top: -50px;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+.mn-foot__smp a {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 10px 2px;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+/* ページ内の案内で飛んだ時、上へ戻る時に出る帯の下に見出しが隠れないように */
+.mn [id] {
+  scroll-margin-top: 80px;
 }
 
 /* スマホ用メニュー */
@@ -894,9 +952,10 @@
   display: flex;
   align-items: center;
   min-height: 60px;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 38px;
+  gap: 14px;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.08em;
 }
 .mn-menu__tel {
   margin-top: 40px;
@@ -1150,8 +1209,8 @@
     grid-template-columns: 1fr;
     padding: 0 24px;
   }
-  .mn-fee__in > .mn-big {
-    margin-top: 64px;
+  .mn .mn-fee__in > .mn-big[data-rv] {
+    margin-top: 48px;
   }
   .mn-fee__body {
     grid-column: 1;
@@ -1177,7 +1236,7 @@
     font-size: 19px;
   }
   .mn-fee__list dd small {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .mn-flow {
@@ -1304,13 +1363,16 @@
     row-gap: 40px;
   }
   .mn-foot__nav a {
-    font-size: 26px;
+    font-size: 18px;
   }
   .mn-foot__end {
     flex-direction: column-reverse;
     align-items: flex-start;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13px;
+  }
+  .mn-foot__smp {
+    margin-top: -20px;
   }
 }
 
@@ -1328,7 +1390,7 @@
     transform: none !important;
   }
   .mn-hero__en {
-    transform: translateY(0.035em) !important;
+    transform: translateY(-0.045em) !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {

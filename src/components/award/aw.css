@@ -13,7 +13,7 @@
   --aw-paper: #faf9f6;  /* 10/5 大地さん「1」: 一番上の画像の壁に合わせたほぼ白（元 #f1eee7） */
   --aw-ink: #121212;
   --aw-shu: #d8431c;
-  --aw-sub: rgba(18, 18, 18, 0.62);
+  --aw-sub: rgba(18, 18, 18, 0.68);
   --aw-faint: rgba(18, 18, 18, 0.16);
   --aw-line: rgba(18, 18, 18, 0.22);
   --aw-gut: clamp(20px, 4vw, 56px);
@@ -3658,7 +3658,7 @@ html.aw-js-ok .aw-hand.is-in .aw-hand__t {
 .bx-table__row > span:first-child { font-weight: 900; }
 .bx-table__row--h > span { background: var(--aw-ink); color: #fff; font-size: 13px; font-weight: 700; padding: 12px 18px; }
 .bx-table__us { color: var(--aw-shu); font-weight: 700; }
-/* 例えばこんな仕組み */
+/* 例えばこんなもの */
 .bx-ex { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .bx-ex li { display: grid; gap: 6px; align-content: start; padding: 20px; background: #fff; border: 2px solid var(--aw-ink); box-shadow: 6px 6px 0 var(--bx-pale); }
 .bx-ex__n { font-family: var(--aw-mono), monospace; font-size: 12px; color: var(--aw-shu); }
@@ -4082,8 +4082,10 @@ html.aw-js-ok .aw-hand.is-in .aw-hand__t {
   gap: 8px;
   margin-bottom: 10px;
 }
-.aw-samples .aw-hand__svg {
-  max-width: min(380px, 80vw) !important;
+/* 見出しは横の細い欄に入るので、ほかの節より小さくして2行に収める（2026-12-12 英語の手書きから日本語へ） */
+.aw-samples .aw-sechead__t {
+  font-size: clamp(26px, 2.9vw, 44px);
+  line-height: 1.35;
 }
 .aw-samples .aw-smp__lead {
   margin-bottom: 0 !important;

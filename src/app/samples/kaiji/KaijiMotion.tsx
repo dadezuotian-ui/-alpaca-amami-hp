@@ -20,6 +20,19 @@ export function KaijiToday() {
   );
 }
 
+// 今日の水温。月ごとの目安を出す（12/12 総点検：26°C 固定だと冬に開いた時におかしい）
+// 奄美大島の月別の平均水温（ダイビングショップ各社の早見表で、おおむね 2月 19°C 前後〜8月 29°C 前後）
+const WATER = [19, 19, 20, 21, 23, 25, 28, 29, 28, 27, 23, 21];
+
+export function KaijiWaterTemp() {
+  const [t, setT] = useState<number | null>(null);
+  useEffect(() => {
+    const now = new Date(Date.now() + 9 * 60 * 60 * 1000); // 日本時間
+    setT(WATER[now.getUTCMonth()]);
+  }, []);
+  return <span className="kj-today__temp">{t ?? "\u00a0"}</span>;
+}
+
 // スクロールに合わせた動き（見本 KAIJI DIVE だけ）
 // ・[data-drift] の写真を、それぞれ違う速さで少しだけ上下にずらす（PC のみ）
 // ・青い面「1 GUIDE 4 GUESTS」を、四隅から全幅へ広げる（--p を 0→1）

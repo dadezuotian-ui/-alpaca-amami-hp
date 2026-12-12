@@ -1,176 +1,111 @@
 import Link from "next/link";
-import HomeHeader from "@/components/home/HomeHeader";
+import type { ReactNode } from "react";
+import LegalShell, { P, Ul } from "@/components/legal/LegalShell";
+import { jp } from "@/components/award/jp";
+import { pageMeta } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "特定商取引法に基づく表記",
-  description:
-    "ALPACAの特定商取引法に基づく表記。販売事業者・所在地・料金・支払方法・解約条件などを明示しています。",
-  robots: { index: true, follow: true },
-};
+  description: "ALPACAの特定商取引法に基づく表記。販売事業者・所在地・料金・支払方法・解約条件などを明示しています。",
+  path: "/tokushoho",
+});
 
-export default function TokushohoPage() {
+// 料金の正は facts/business.md（2026-12-11 新設計・すべて税別）。
+// 支払時期・プラン変更・解約は、12/11 の「IT顧問（業務委託）基本契約書」「お試しご確認書」に合わせている
+function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <>
-      <HomeHeader />
-      <main className="bg-white text-[#1A202C] pt-28 md:pt-32 pb-20 px-6">
-        <div className="max-w-3xl mx-auto">
-          <div className="mb-10">
-            <p className="text-[11px] font-bold tracking-[0.4em] text-[#1D3A8A] mb-3">
-              SPECIFIED COMMERCIAL TRANSACTIONS ACT
-            </p>
-            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
-              特定商取引法に基づく表記
-            </h1>
-            <p className="text-sm text-[#1A202C]/65">
-              最終更新日: 2026年11月26日
-            </p>
-          </div>
-
-          <div className="space-y-10 text-[15px] leading-[1.9]">
-            <Row label="販売事業者名">ALPACA</Row>
-
-            <Row label="運営責任者">作田 大地（さくだ だいち）</Row>
-
-            <Row label="所在地">{SITE.address}</Row>
-
-            <Row label="電話番号">
-              <a
-                href={SITE.contact.telHref}
-                className="text-[#635BFF] underline-offset-4 hover:underline"
-                suppressHydrationWarning
-              >
-                {SITE.contact.tel}
-              </a>
-              <br />
-              <span className="text-xs text-[#1A202C]/60">
-                ※ お問い合わせはメール・お電話で承っております（電話の受付時間：平日 9:00-18:00）。
-              </span>
-            </Row>
-
-            <Row label="メールアドレス">
-              <a
-                href={SITE.contact.emailHref}
-                className="text-[#635BFF] underline-offset-4 hover:underline"
-              >
-                {SITE.contact.email}
-              </a>
-            </Row>
-
-            {/* 2026-09-25 新しい方針に合わせて書き換え。料金は税別。10/5 月25万のプランは10/1になくしたので消す（facts/business.md） */}
-            <Row label="販売価格">
-              <ul className="space-y-1.5">
-                <li>IT顧問：月額¥150,000（税別）</li>
-                <li>システム開発：お見積もり（金額は税別）</li>
-                <li>ホームページ制作：¥250,000〜（税別）</li>
-              </ul>
-              <p className="text-xs text-[#1A202C]/60 mt-2">
-                ※ システム開発とホームページ制作の金額は、ご要望をうかがった後のお見積もりで確定します。
-              </p>
-            </Row>
-
-            <Row label="商品代金以外の必要料金">
-              <ul className="space-y-1.5">
-                <li>消費税</li>
-                <li>銀行振込手数料（お客様負担）</li>
-                <li>AIサービスの利用料の実費（AIのサービスを使う場合）</li>
-                <li>
-                  ALPACAは奄美大島が拠点のため、遠方へ伺う時は交通費をいただきます。
-                </li>
-              </ul>
-            </Row>
-
-            <Row label="支払方法">
-              <ul className="space-y-1.5">
-                <li>銀行振込</li>
-                <li>クレジットカード決済（Stripe）</li>
-              </ul>
-            </Row>
-
-            <Row label="支払時期">
-              <ul className="space-y-1.5">
-                <li>
-                  IT顧問（月額）：毎月1日に当月分を請求し、当月末までにお支払いいただきます。
-                </li>
-                <li>
-                  ※ 月の途中から開始する場合の初回ご請求については、ご契約時に個別にご案内いたします。
-                </li>
-                <li>
-                  システム開発・ホームページ制作：契約時に着手金として50%、納品時に残金50%
-                </li>
-              </ul>
-            </Row>
-
-            <Row label="役務の提供時期">
-              <ul className="space-y-1.5">
-                <li>IT顧問：契約成立後、即時に提供を開始します。</li>
-                <li>システム開発・ホームページ制作：契約後、合意した納期に応じて提供します。</li>
-              </ul>
-            </Row>
-
-            <Row label="キャンセル・解約・返金">
-              <p className="mb-3 font-bold">IT顧問（月額）</p>
-              <ul className="list-disc pl-5 space-y-1 mb-4">
-                <li>最低契約期間は設けておりません。月単位で解約できます。</li>
-                <li>解約は、解約を希望する月の前月末までにメール・電話・チャットのいずれかでご連絡ください。</li>
-                <li>既にお支払い済みの月額料金は返金できません。</li>
-              </ul>
-              <p className="mb-3 font-bold">システム開発・ホームページ制作</p>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>
-                  作業着手前の解約は、着手金を全額返金いたします（振込手数料を除く）。
-                </li>
-                <li>
-                  作業着手後の解約は、進捗に応じたキャンセル料を申し受けます（要相談）。
-                </li>
-              </ul>
-            </Row>
-
-            <Row label="不具合・瑕疵への対応">
-              納品物に不具合があった場合、納品後30日以内のご連絡で無償対応いたします。30日を超えるご連絡は、内容に応じて別途お見積もりにて対応します。
-            </Row>
-
-            <Row label="個人情報の取り扱い">
-              <Link
-                href="/privacy"
-                className="text-[#635BFF] underline-offset-4 hover:underline"
-              >
-                プライバシーポリシー
-              </Link>
-              に準じます。
-            </Row>
-          </div>
-
-          <div className="mt-16 pt-8 border-t border-[#E5E7EB] flex items-center justify-between flex-wrap gap-4">
-            <Link
-              href="/"
-              className="text-sm font-bold text-[#635BFF] hover:underline underline-offset-4"
-            >
-              ← トップページへ戻る
-            </Link>
-            <p className="text-xs text-[#1A202C]/40">
-              &copy; 2026 ALPACA. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </main>
-    </>
+    <div className="lg-row">
+      <dt>{jp(label)}</dt>
+      <dd>{children}</dd>
+    </div>
   );
 }
 
-function Row({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+export default function TokushohoPage() {
   return (
-    <section className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-3 md:gap-6 pb-6 border-b border-[#E5E7EB] last:border-0">
-      <h2 className="text-sm md:text-base font-extrabold text-[#1A202C]">
-        {label}
-      </h2>
-      <div className="text-[#1A202C]/85">{children}</div>
-    </section>
+    <LegalShell title="特定商取引法に基づく表記" dates={["最終更新日：2026年12月12日"]}>
+      <dl className="lg-rows">
+        <Row label="販売事業者名">ALPACA</Row>
+        <Row label="運営責任者">作田 大地（さくだ だいち）</Row>
+        <Row label="所在地">{SITE.address}</Row>
+        <Row label="電話番号">
+          <p>
+            <a href={SITE.contact.telHref} suppressHydrationWarning>
+              {SITE.contact.tel}
+            </a>
+          </p>
+          <P className="lg-note">※ お問い合わせはメール・お電話で承っております（電話の受付時間：平日 9:00〜18:00）。</P>
+        </Row>
+        <Row label="メールアドレス">
+          <a href={SITE.contact.emailHref}>{SITE.contact.email}</a>
+        </Row>
+        <Row label="販売価格（すべて税別）">
+          <Ul
+            items={[
+              "まずはお試し（1か月・初回1回限り）：5万円",
+              "改善プラン：月15万円",
+              "相談・保守プラン：月5万円",
+              "サーバー維持・保守のみ：月1万円＋実費",
+              "ツール制作（単発）：1つ15万円〜",
+              "ホームページ制作（単発）：25万円〜",
+              "システム開発（予約・受発注・在庫などの大きなもの）：お見積もり",
+            ]}
+          />
+          <P className="lg-note">※ 単発のツール制作・ホームページ制作・システム開発の金額は、ご要望をうかがった後のお見積もりで確定します。</P>
+        </Row>
+        <Row label="商品代金以外の必要料金">
+          <Ul
+            items={[
+              "消費税",
+              "銀行振込手数料（お客様負担）",
+              "AIサービスやサーバーなど、外部サービスの利用料の実費（使う場合。事前に内容と金額をご案内します）",
+              "ALPACAは奄美大島が拠点のため、遠方へ伺う時は交通費をいただきます。",
+            ]}
+          />
+        </Row>
+        <Row label="支払方法">銀行振込</Row>
+        <Row label="支払時期">
+          <Ul
+            items={[
+              "まずはお試し：開始時、または月末締め・翌月末払い（開始前のご確認書で取り決めます）",
+              "改善プラン、相談・保守プラン、サーバー維持・保守のみ：毎月末日に締めて請求書をお送りし、翌月末日までにお支払いいただきます。",
+              "単発のツール制作・ホームページ制作・システム開発：契約時に着手金として50%、納品時に残金50%",
+            ]}
+          />
+        </Row>
+        <Row label="役務の提供時期">
+          <Ul items={["まずはお試し、月額のプラン：契約成立後、取り決めた開始日から提供します。", "単発のツール制作・ホームページ制作・システム開発：契約後、合意した納期に応じて提供します。"]} />
+        </Row>
+        <Row label="キャンセル・解約・返金">
+          <P className="lg-sub">月額のプラン（改善プラン、相談・保守プラン、サーバー維持・保守のみ）</P>
+          <Ul
+            items={[
+              "最低契約期間は設けておりません。プランの変更も解約も、月単位でできます。",
+              "プランの変更・解約は、変更・終了を希望する月の前月末日までに、メール・チャット・書面のいずれかでご連絡ください（例：6月末で解約する場合は、5月末日までにご連絡ください）。",
+              "既にお支払い済みの月額料金は返金できません。",
+            ]}
+          />
+          <P className="lg-sub">まずはお試し</P>
+          <Ul
+            items={[
+              "1か月で終了します。自動で継続したり、追加でご請求したりすることはありません。",
+              "サーバーで動かし続けるツールを使い続ける場合は、相談・保守プランまたはサーバー維持・保守のみへ移ります。使わない場合は利用終了となり、追加の買い取り費用はかかりません。",
+            ]}
+          />
+          <P className="lg-sub">単発のツール制作・ホームページ制作・システム開発</P>
+          <Ul items={["作業着手前の解約は、着手金を全額返金いたします（振込手数料を除く）。", "作業着手後の解約は、進捗に応じたキャンセル料を申し受けます（要相談）。"]} />
+        </Row>
+        <Row label="不具合への対応">
+          <P>納品物に不具合があった場合は、ご連絡ください。対応の内容は、お見積書・契約書の取り決めに沿ってご案内します。</P>
+        </Row>
+        <Row label="個人情報の取り扱い">
+          <p>
+            <Link href="/privacy">プライバシーポリシー</Link>
+            に準じます。
+          </p>
+        </Row>
+      </dl>
+    </LegalShell>
   );
 }

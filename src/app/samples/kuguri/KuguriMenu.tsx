@@ -11,7 +11,7 @@ const LINKS = [
   { href: "#guide", ja: "ご案内", en: "GUIDE" },
 ];
 
-export default function AmairoMenu() {
+export default function KuguriMenu() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -35,22 +35,24 @@ export default function AmairoMenu() {
         aria-controls="am-menu"
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? "CLOSE" : "MENU"}
+        {open ? "とじる" : "メニュー"}
       </button>
       <div id="am-menu" className={`am-menu ${open ? "is-open" : ""}`} hidden={!open}>
         <nav aria-label="ページ内の案内">
-          <p className="am-menu__name">泥染め工房 あまいろ</p>
+          <p className="am-menu__name">泥染め工房 くぐり</p>
           <ul>
             {LINKS.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)}>
                   <span className="am-menu__ja">{l.ja}</span>
-                  <span className="am-menu__en">{l.en}</span>
+                  <span className="am-menu__en" aria-hidden="true">
+                    {l.en}
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
-          <a className="am-btn am-btn--light" href="#guide" onClick={() => setOpen(false)}>
+          <a className="am-btn am-btn--light" href="#taiken" onClick={() => setOpen(false)}>
             <span>体験を予約する</span>
             <i aria-hidden="true">▸</i>
           </a>

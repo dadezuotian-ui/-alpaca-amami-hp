@@ -3,21 +3,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
+import { SAMPLES } from "./samples";
 
 // 制作の見本（架空のお店10本）をパソコンとスマホの枠の中で流して見せる（10/13 大地さん「1」＝ショーケース型）
 // 縦長の画面写真は public/images/samples/full/<slug>-pc.webp・-sp.webp（高さは下の h に合わせる）
-const SAMPLES = [
-  { slug: "isago", k: "宿", name: "isago", hp: 3850, hs: 5844 },
-  { slug: "kuroto", k: "パン屋", name: "黒糖のパン屋 くろと", hp: 3517, hs: 6114 },
-  { slug: "yuigi", k: "工務店", name: "結木工務店", hp: 4185, hs: 5425 },
-  { slug: "soyo", k: "美容室", name: "hair room soyo", hp: 5505, hs: 9477 },
-  { slug: "kamado", k: "食堂", name: "島の食堂 かまど", hp: 5357, hs: 8006 },
-  { slug: "kaiji", k: "ダイビング", name: "KAIJI DIVE", hp: 5787, hs: 9586 },
-  { slug: "yururi", k: "整骨院", name: "ゆるり整骨院", hp: 6192, hs: 9596 },
-  { slug: "minato", k: "税理士事務所", name: "みなと税理士事務所", hp: 8034, hs: 10466 },
-  { slug: "hinata", k: "農園", name: "ひなた農園", hp: 6906, hs: 10362 },
-  { slug: "amairo", k: "工房", name: "泥染め工房 あまいろ", hp: 5801, hs: 8646 },
-];
 const pad2 = (n: number) => String(n + 1).padStart(2, "0");
 
 export default function AwShowcase({ head }: { head?: React.ReactNode }) {
@@ -35,7 +24,7 @@ export default function AwShowcase({ head }: { head?: React.ReactNode }) {
 
   useEffect(() => {
     setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    // 見本から「ALPACA トップへ」で戻った時は、見ていた見本を出しておく（10/13 総チェック）
+    // 見本から「見本の一覧へ戻る」で戻った時は、見ていた見本を出しておく（10/13 総チェック）
     try {
       const last = sessionStorage.getItem("aw-sc-last");
       const i = SAMPLES.findIndex((x) => x.slug === last);

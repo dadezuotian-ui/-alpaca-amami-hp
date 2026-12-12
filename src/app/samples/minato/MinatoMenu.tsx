@@ -1,18 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MN_LINKS as LINKS } from "./links";
 
 // 上の帯とスマホ用メニュー。
 // 一番上では写真の上に重ねる。下へ読み進めている間は隠し、上へ戻る時だけ生成りの細い帯で出す
 // （10/13 検品：スマホの丸いボタンが青地で見えない・白地で本文を隠す → 固定の丸をやめ、帯の中に入れた）
-const LINKS = [
-  { href: "#story", en: "Story" },
-  { href: "#service", en: "Service" },
-  { href: "#fee", en: "Fee" },
-  { href: "#flow", en: "Flow" },
-  { href: "#office", en: "Office" },
-  { href: "#contact", en: "Contact" },
-];
 
 type Mode = "top" | "hidden" | "shown";
 
@@ -84,7 +77,7 @@ export default function MinatoMenu() {
         <nav className="mn-bar__nav" aria-label="ページ内の案内">
           {LINKS.map((n) => (
             <a key={n.href} href={n.href}>
-              {n.en}
+              {n.ja}
             </a>
           ))}
         </nav>
@@ -111,14 +104,15 @@ export default function MinatoMenu() {
             {LINKS.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)}>
-                  {l.en}
+                  <span>{l.ja}</span>
+                  <small aria-hidden="true">{l.en}</small>
                 </a>
               </li>
             ))}
           </ul>
           <p className="mn-menu__tel">
             <a href="tel:0997000000" onClick={() => setOpen(false)}>
-              Tel : 0997-00-0000
+              <span className="mn-tel-ja">電話</span>0997-00-0000
             </a>
           </p>
         </nav>

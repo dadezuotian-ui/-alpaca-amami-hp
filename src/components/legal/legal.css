@@ -1,0 +1,40 @@
+/* 法務ページ。色・書体・罫線はトップ（aw.css）と同じ */
+.lg { min-height: 100vh; display: flex; flex-direction: column; }
+.lg__in { flex: 1; max-width: 960px; padding-top: calc(var(--aw-head) + clamp(36px, 6vw, 88px)); padding-bottom: clamp(64px, 8vw, 120px); }
+.lg__head { padding-bottom: clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--aw-ink); }
+.lg__t { font-family: var(--aw-mincho), serif; font-weight: 800; font-size: clamp(30px, 4.6vw, 56px); line-height: 1.4; font-feature-settings: "palt" 1; }
+.lg__dates { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 2px 24px; font-size: 13px; line-height: 1.8; color: var(--aw-sub); }
+.lg__dates span { white-space: nowrap; }
+/* 行の終わりに1〜2文字だけ残らないようにする（text-wrap: pretty）。長い文なので文節ごとの固まり（jp）にはしない */
+.lg__body { font-size: 16px; line-height: 1.95; text-wrap: pretty; }
+.lg__body > p { margin-top: clamp(28px, 3vw, 40px); }
+.lg__back { margin-top: clamp(48px, 6vw, 80px); padding-top: 24px; border-top: 1px solid var(--aw-line); }
+
+.lg-sec { margin-top: clamp(40px, 4.6vw, 64px); }
+.lg-sec__t { font-family: var(--aw-mincho), serif; font-weight: 800; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; margin-bottom: 14px; font-feature-settings: "palt" 1; }
+.lg-sec__b > * + * { margin-top: 12px; }
+.lg-sub { margin-top: 22px !important; font-weight: 700; }
+.lg-note { font-size: 14px; line-height: 1.8; color: var(--aw-sub); }
+.lg-ul, .lg-ol { display: grid; gap: 8px; }
+.lg-ul > li { position: relative; padding-left: 1.3em; }
+.lg-ul > li::before { content: ""; position: absolute; left: 0.25em; top: 0.9em; width: 7px; height: 1px; background: var(--aw-shu); }
+.lg-ol { counter-reset: lg; }
+.lg-ol > li { position: relative; padding-left: 2em; counter-increment: lg; }
+.lg-ol > li::before { content: counter(lg) "."; position: absolute; left: 0; top: 0; font-family: var(--aw-mono), monospace; font-size: 14px; color: var(--aw-sub); }
+.lg-plain { display: grid; gap: 4px; }
+.lg__body a { text-decoration: underline; text-decoration-color: var(--aw-shu); text-underline-offset: 4px; }
+
+/* 特定商取引法の表: 左に項目、右に中身 */
+.lg-rows { margin-top: clamp(28px, 3vw, 40px); border-bottom: 1px solid var(--aw-line); }
+.lg-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 8px 40px; padding: clamp(20px, 2.4vw, 30px) 0; border-top: 1px solid var(--aw-line); }
+.lg-row:first-child { border-top: 0; }
+.lg-row dt { font-weight: 700; font-size: 15px; line-height: 1.8; }
+.lg-row dd > * + * { margin-top: 10px; }
+@media (max-width: 767px) {
+  .lg-row { grid-template-columns: 1fr; gap: 6px; }
+  .lg-row dt { color: var(--aw-sub); font-size: 14px; }
+}
+
+/* 足もと（屋号の大きな字を出さない時） */
+.aw-foot--plain .aw-foot__in { border-top: 0; }
+.lg-row dd > .lg-sub:first-child, .lg-sec__b > .lg-sub:first-child { margin-top: 0 !important; }

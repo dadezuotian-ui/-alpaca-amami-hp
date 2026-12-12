@@ -23,6 +23,10 @@
 .ig a {
   color: inherit;
 }
+/* ページ内リンクで飛んだ時、見出しが上の帯（約80px）の下に隠れないようにする */
+.ig [id] {
+  scroll-margin-top: 96px;
+}
 .ig-sr {
   position: absolute;
   width: 1px;
@@ -96,9 +100,9 @@
   min-height: 44px;
   padding: 10px 20px 8px;
   border: 1px solid var(--ink);
-  font-family: var(--roman);
-  font-size: 19px;
-  letter-spacing: 0.06em;
+  font-family: var(--mincho);
+  font-size: 16px;
+  letter-spacing: 0.2em;
   text-decoration: none;
   transition: background 0.4s ease, color 0.4s ease;
 }
@@ -142,9 +146,9 @@
   border: 0;
   background: none;
   color: var(--ink);
-  font-family: var(--roman);
-  font-size: 20px;
-  letter-spacing: 0.04em;
+  font-family: var(--mincho);
+  font-size: 15px;
+  letter-spacing: 0.14em;
   cursor: pointer;
   position: relative;
   z-index: 70;
@@ -340,10 +344,20 @@
 }
 .ig-news__h {
   margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 0.18em;
+}
+.ig-news__en {
   font-family: var(--roman);
   font-weight: 400;
-  font-size: 40px;
+  font-style: italic;
+  font-size: 22px;
   letter-spacing: 0.02em;
+  color: var(--ink-2);
 }
 .ig-news ul {
   list-style: none;
@@ -581,6 +595,8 @@
 }
 .ig-nobr {
   display: inline-block;
+  /* 段落の字下げ（text-indent）が inline-block の中にも効いてしまうのを止める */
+  text-indent: 0;
 }
 .ig-foot__info dd {
   margin: 0;
@@ -607,6 +623,21 @@
   color: var(--ink-2);
   text-align: right;
 }
+.ig-foot__info .ig-foot__sample {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  text-align: right;
+}
+.ig-foot__sample a {
+  display: inline-block;
+  margin-left: 0.8em;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 /* スマホ */
 @media (max-width: 860px) {
@@ -625,13 +656,18 @@
   .ig-logo__ja {
     display: none;
   }
+  .ig [id] {
+    scroll-margin-top: 80px;
+  }
   .ig-bar .ig-reserve {
     min-width: 0;
-    padding: 8px 14px 6px;
-    font-size: 16px;
+    padding: 8px 12px 6px;
+    font-size: 14px;
+    letter-spacing: 0.14em;
   }
   .ig-menu-btn {
-    font-size: 17px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
   }
   /* 一番上：写真4枚を2列に並べ、すき間をそろえる。文の札は写真の下 */
   .ig-hero {
@@ -690,7 +726,10 @@
     padding: 72px 20px 64px;
   }
   .ig-news__h {
-    font-size: 32px;
+    font-size: 24px;
+  }
+  .ig-news__en {
+    font-size: 19px;
   }
   .ig-news a {
     font-size: 14px;
@@ -737,7 +776,7 @@
   }
   .ig-foot__bar .ig-reserve {
     min-width: 0;
-    font-size: 16px;
+    font-size: 15px;
     padding: 8px 14px 6px;
   }
   .ig-logo--lg .ig-logo__en {
@@ -766,6 +805,9 @@
   .ig-foot__c {
     text-align: left;
     margin-top: 36px !important;
+  }
+  .ig-foot__info .ig-foot__sample {
+    text-align: left;
   }
 }
 

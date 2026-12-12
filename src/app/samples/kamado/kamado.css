@@ -3,7 +3,7 @@
   --paper: #f3f1eb;
   --paper-2: #e8e4da;
   --ink: #36332c;
-  --ink-2: #6e695d;
+  --ink-2: #625d52; /* 少し濃く（12/12 総点検：注記が薄い） */
   --olive: #4c4a3a;
   --dark: #2a2822;
   --r: 44px;
@@ -29,6 +29,10 @@
 }
 .km-sp {
   display: none;
+}
+/* 地名を途中で折り返さない */
+.km-nw {
+  white-space: nowrap;
 }
 
 /* 写真（入る時にふわっと・ゆっくり寄る） */
@@ -127,7 +131,7 @@
 }
 .km-title__ja {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.3em;
   color: var(--ink-2);
@@ -147,7 +151,7 @@
   padding: 10px 28px;
   background: rgba(247, 245, 240, 0.94);
   color: var(--olive) !important;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.3em;
   text-decoration: none;
   transition: background 0.4s ease, color 0.4s ease;
@@ -230,9 +234,8 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--roman);
-  font-size: 16px;
-  letter-spacing: 0.16em;
+  font-size: 15px;
+  letter-spacing: 0.2em;
   text-decoration: none;
   text-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
 }
@@ -316,9 +319,8 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--ink);
-  font-family: var(--roman);
-  font-size: 17px;
-  letter-spacing: 0.14em;
+  font-size: 15px;
+  letter-spacing: 0.2em;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -329,6 +331,11 @@
   opacity: 1;
   pointer-events: auto;
   transform: none;
+}
+/* 品書きの表などの上に来た時は引っこめる（KamadoMenu で is-away を付ける） */
+.km .km-mbtn.is-away {
+  opacity: 0;
+  pointer-events: none;
 }
 .km-mbtn i {
   display: inline-flex;
@@ -400,15 +407,15 @@
   padding-top: 10px;
   text-decoration: none;
 }
+.km-menu__ja {
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  min-width: 6em;
+}
 .km-menu__en {
   font-family: var(--roman);
-  font-size: 26px;
+  font-size: 15px;
   letter-spacing: 0.1em;
-  min-width: 5.2em;
-}
-.km-menu__ja {
-  font-size: 13px;
-  letter-spacing: 0.24em;
   color: var(--ink-2);
 }
 
@@ -423,9 +430,6 @@
   position: absolute;
   inset: 0;
   overflow: clip;
-}
-.km-concept__bg picture {
-  display: contents;
 }
 .km-concept__bg img {
   position: sticky;
@@ -568,12 +572,12 @@
 }
 .km-list__price {
   flex: none;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.08em;
 }
 .km-list__note {
   margin: 22px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 2;
   letter-spacing: 0.16em;
   color: var(--ink-2);
@@ -624,9 +628,16 @@
 .km-dish--4 .km-pic {
   border-radius: 0 0 var(--r) 0;
 }
+.km-dish__in {
+  translate: 0 var(--drift, 0px);
+}
+/* --drift は子に受け継がれるので、中の写真は二重にずらさない */
+.km-dish__in .km-pic {
+  translate: none;
+}
 .km-dish p {
   margin: 16px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.24em;
   color: var(--ink-2);
 }
@@ -671,14 +682,14 @@
 .km-shochu__body p {
   margin: 0 0 24px;
   max-width: 30em;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2.4;
   letter-spacing: 0.18em;
 }
 .km-shochu__price {
   margin-top: 36px !important;
-  font-size: 13px !important;
-  opacity: 0.8;
+  font-size: 14px !important;
+  opacity: 0.9;
 }
 .km-shochu__pic {
   justify-self: end;
@@ -770,7 +781,7 @@
   flex: 1;
   padding: 22px 0;
   min-height: 44px;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.16em;
   line-height: 1.9;
   text-decoration: none;
@@ -801,7 +812,7 @@
 }
 .km-foot dl {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.14em;
   line-height: 1.9;
 }
@@ -825,7 +836,7 @@
 }
 .km-foot__note {
   margin: 36px 0 24px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.16em;
 }
 .km-foot__end {
@@ -841,17 +852,32 @@
   align-items: center;
   min-height: 44px;
   margin-top: 40px;
-  font-family: var(--roman);
-  font-size: 16px;
+  font-size: 14px;
   letter-spacing: 0.14em;
   text-decoration: none;
 }
 .km-foot__c {
   margin: 30px 0 0;
-  font-family: var(--roman);
   font-size: 12px;
   letter-spacing: 0.12em;
   color: var(--ink-2);
+}
+/* 見本であることと、一覧への戻り道（10本共通・12/12 総点検） */
+.km-foot__sample {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--ink-2);
+}
+.km-foot__sample a {
+  display: inline-block;
+  padding: 10px 4px;
+  margin: -10px 0 -10px 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 /* スマホ */
@@ -875,7 +901,7 @@
     top: 66px;
   }
   .km-scat,
-  .km-dish .km-pic,
+  .km-dish__in,
   .km-shochu__pic {
     translate: none;
   }
@@ -930,8 +956,8 @@
     font-size: 46px;
   }
   .km-hero__copy {
-    font-size: 13px;
-    letter-spacing: 0.26em;
+    font-size: 14px;
+    letter-spacing: 0.22em;
     margin-top: 22px;
   }
   .km-hero__frame {
@@ -951,8 +977,8 @@
     margin-bottom: 56px;
   }
   .km-concept__body p {
-    font-size: 14px;
-    letter-spacing: 0.12em;
+    font-size: 15px;
+    letter-spacing: 0.1em;
     line-height: 2.5;
   }
   .km-concept__body p + p {
@@ -992,6 +1018,9 @@
   .km-menu-sec {
     padding: 140px 0 120px;
   }
+  .km-menu__ja {
+    font-size: 20px;
+  }
   .km-lunch {
     grid-template-columns: 1fr;
     padding: 0;
@@ -1023,7 +1052,7 @@
     margin-top: 70px;
   }
   .km-dish--3 {
-    margin-top: -30px;
+    margin-top: 20px;
   }
   .km-dish--4 {
     margin-top: 40px;
@@ -1042,8 +1071,8 @@
     padding: 130px 20px 120px;
   }
   .km-shochu__body p {
-    font-size: 14px;
-    letter-spacing: 0.12em;
+    font-size: 15px;
+    letter-spacing: 0.1em;
   }
   .km-shochu__lead {
     font-size: 19px;
@@ -1061,8 +1090,8 @@
     padding: 0 20px 48px;
   }
   .km-room__head > p {
-    font-size: 14px;
-    letter-spacing: 0.14em;
+    font-size: 15px;
+    letter-spacing: 0.12em;
   }
   .km-room__strip {
     grid-template-columns: 1fr 1fr;
@@ -1090,7 +1119,7 @@
   }
   .km-news a {
     padding: 4px 0 18px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .km-foot {
     padding-top: 120px;
@@ -1107,8 +1136,8 @@
     padding: 20px 20px 0;
   }
   .km-foot dl {
-    font-size: 14px;
-    letter-spacing: 0.08em;
+    font-size: 15px;
+    letter-spacing: 0.06em;
   }
   .km-foot dl > div {
     grid-template-columns: 5em 1fr;
@@ -1140,7 +1169,8 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  .km-pic {
+  .km-pic,
+  .km-dish__in {
     translate: none !important;
   }
 }

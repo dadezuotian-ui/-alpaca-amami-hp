@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./kaiji.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
 import KaijiMenu from "./KaijiMenu";
-import KaijiMotion, { KaijiToday } from "./KaijiMotion";
+import KaijiMotion, { KaijiToday, KaijiWaterTemp } from "./KaijiMotion";
 
 // 見本サイト：奄美の少人数ダイビングショップ（架空）。お手本は NU:KUJU（白い地・欧文ロゴ1色・写真を大きさを変えて散らす並べ方だけを物差しに。写真と文は全部こちらで作った）
 export const metadata: Metadata = {
@@ -54,11 +55,12 @@ const MENUS = [
     en: "TRIAL DIVE",
     ja: "体験ダイビング",
     img: "trial",
-    alt: "白い砂の上をサンゴの方へ泳いでいくダイバーの後ろ姿",
-    text: "免許がなくても潜れます。浅い砂地で呼吸の練習をしてから、ガイドと手をつなげる距離で海の中を進みます。",
+    alt: "白い砂の上を、手をつないで並んで泳ぐ2人のダイバー",
+    text: "Cカード（ダイビングの認定証）がなくても潜れます。浅い砂地で呼吸の練習をしてから、ガイドと手をつなげる距離で海の中を進みます。",
     rows: [
       ["半日（1本）", "15,000円"],
       ["対象", "10歳から"],
+      ["人数", "ガイド1人に2人まで"],
     ],
   },
   {
@@ -71,6 +73,7 @@ const MENUS = [
     rows: [
       ["ボート2本", "14,000円"],
       ["器材一式", "4,000円"],
+      ["人数", "ガイド1人に4人まで"],
     ],
   },
   {
@@ -118,25 +121,53 @@ const SEA = [
   },
 ];
 
-const FLOW = [
-  ["8:30", "店に集合", "申込書と体調の確認。着替えはここで"],
-  ["9:00", "海の説明", "今日の場所と、水の中での合図を練習"],
-  ["9:30", "出発", "浜まで車、またはボートで十分ほど"],
-  ["10:00", "1本目", "四十分ほど。ガイドが前と横につきます"],
-  ["11:00", "休憩", "水分をとって、体を温めます"],
-  ["11:30", "2本目", "ファンダイブのみ。体験は浜で過ごします"],
-  ["13:00", "店に戻る", "シャワーのあと、撮った写真をお渡し"],
+// 1日の流れは、ボートのファンダイブと浜の体験ダイビングで分ける（12/12 総点検：1つの表に混ざっていた）
+const FLOWS = [
+  {
+    title: "ファンダイブ（ボートで2本）",
+    rows: [
+      ["8:30", "店に集合", "申込書と体調の確認。着替えはここで"],
+      ["9:00", "海の説明", "今日の場所と、水の中での合図を確かめます"],
+      ["9:30", "出港", "港からボートで10分ほど"],
+      ["10:00", "1本目", "40分ほど"],
+      ["11:00", "休憩", "船の上で水分をとって、1時間ほど体を休めます"],
+      ["12:00", "2本目", "40分ほど"],
+      ["13:30", "店に戻る", "シャワーのあと、撮った写真をお渡し"],
+    ],
+  },
+  {
+    title: "体験ダイビング（浜から1本）",
+    rows: [
+      ["8:30", "店に集合", "申込書と体調の確認。着替えはここで"],
+      ["9:00", "練習", "器材の使い方と、水の中での合図を練習"],
+      ["9:30", "浜へ", "店から車で10分ほど"],
+      ["10:00", "潜る", "足のつく所で呼吸に慣れてから、40分ほど。ガイドがすぐ横につきます"],
+      ["11:30", "店に戻る", "シャワーのあと、撮った写真をお渡し"],
+    ],
+    note: "シュノーケルも、体験ダイビングとほぼ同じ流れです。",
+  },
 ];
 
 const SAFE = [
-  ["少人数で", "ガイド1人につき、お客様は4人まで（見本）。目が届く人数に決めています。"],
-  ["ガイドが付く", "体験ダイビングは、水に入ってから上がるまでガイドが横を離れません。"],
+  ["すぐ横に", "体験ダイビングは、水に入ってから上がるまで、ガイドがすぐ横について離れません。"],
   ["朝に決める", "風・波・潮を見て、行く場所を毎朝変えます。危ないと判断した日は中止にします。"],
   ["体のこと", "持病や服薬がある方は、申し込みの時にお知らせください。医師の確認が要る場合があります。"],
+  [
+    "飛行機のこと",
+    "潜ったあとすぐに飛行機に乗ると、減圧症になるおそれがあります。1本の日は12時間、2本以上の日は18時間ほど空けてください（DAN の目安）。帰りの便が決まっている方は、申し込みの時にお知らせください。",
+  ],
+];
+
+const NAV = [
+  ["#menu", "メニューと料金", "MENU"],
+  ["#sea", "潜れる海", "SEA"],
+  ["#day", "1日の流れ", "A DAY"],
+  ["#safety", "安全のこと", "SAFETY"],
+  ["#access", "ご案内・予約", "ACCESS"],
 ];
 
 const NEWS = [
-  ["2026-10-08", "10.08", "THU", "11月の営業日をお知らせします。"],
+  ["2026-10-08", "10.08", "THU", "飛行機に乗る前の注意を「安全のこと」に書き足しました。"],
   ["2026-09-20", "09.20", "SUN", "ウェットスーツを新しくしました。子ども用のサイズも増えています。"],
   ["2026-09-01", "09.01", "TUE", "冬のあいだも営業します。水温が下がる時期はフードベストをお貸しします。"],
 ];
@@ -149,26 +180,22 @@ export default function KaijiPage() {
 
       <header className="kj-top">
         <div className="kj-top__l">
-          <a href="#top" className="kj-logo" aria-label="KAIJI DIVE トップへ">
-            KAIJI<span>DIVE</span>
-          </a>
+          {/* 店名をページの h1 にする（12/12 総点検：h1 が無かった） */}
+          <h1 className="kj-h1">
+            <a href="#top" className="kj-logo">
+              KAIJI <span>DIVE</span>
+            </a>
+          </h1>
           <nav className="kj-nav" aria-label="ページ内の案内">
             <ul>
-              <li>
-                <a href="#menu">MENU</a>
-              </li>
-              <li>
-                <a href="#sea">SEA</a>
-              </li>
-              <li>
-                <a href="#day">A DAY</a>
-              </li>
-              <li>
-                <a href="#safety">SAFETY</a>
-              </li>
-              <li>
-                <a href="#access">ACCESS</a>
-              </li>
+              {NAV.map(([href, ja, en]) => (
+                <li key={href}>
+                  <a href={href}>
+                    {ja}
+                    <small aria-hidden="true">{en}</small>
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>
@@ -179,7 +206,8 @@ export default function KaijiPage() {
             <div>
               <dt>水温</dt>
               <dd>
-                26<small>°C</small>
+                <KaijiWaterTemp />
+                <small>°C</small>
               </dd>
             </div>
             <div>
@@ -195,7 +223,8 @@ export default function KaijiPage() {
         <KaijiMenu />
       </header>
 
-      <main>
+      {/* 全体の layout が main で包んでいるので、ここは div（12/12 総点検） */}
+      <div>
         {/* 一番上：大きな海 */}
         <section className="kj-hero" aria-label="KAIJI DIVE の海">
           <div className="kj-hero__img">
@@ -204,7 +233,7 @@ export default function KaijiPage() {
           </div>
           <a className="kj-hero__card" href="#access">
             <span className="kj-hero__card-en">RESERVE</span>
-            <span className="kj-hero__card-ja">前日18時まで受付</span>
+            <span className="kj-hero__card-ja">ご予約は前日18時まで</span>
             <span aria-hidden="true">→</span>
           </a>
         </section>
@@ -212,7 +241,7 @@ export default function KaijiPage() {
         {/* お知らせ（見本のため記事のページはない＝リンクにしない） */}
         <section className="kj-news" aria-labelledby="kj-news-h" data-rv>
           <div className="kj-news__h">
-            <h2 id="kj-news-h">NEWS</h2>
+            <h2 id="kj-news-h">お知らせ</h2>
           </div>
           <ul>
             {NEWS.map(([dt, d, w, t]) => (
@@ -238,11 +267,11 @@ export default function KaijiPage() {
               <br />
               行き先は、それから決めます。
               <br />
-              一度に案内するのは、多くて四人まで。
+              一度にご案内するのは、数人まで。
               <br />
               水の中で、
               <br />
-              ひとりずつの顔色が見える人数です。
+              ひとりずつに目が届く人数です。
             </p>
             <p className="kj-poem__en" lang="en">
               We read the wind and waves every morning
@@ -313,15 +342,29 @@ export default function KaijiPage() {
             <Label en="A DAY" ja="1日の流れ" id="kj-day-h" />
             <Ph src="wetsuit" alt="白い壁の前で日に干されたウェットスーツとフィン" className="kj-day__ph" />
           </div>
-          <ol className="kj-day__list">
-            {FLOW.map(([t, h, d]) => (
-              <li key={t} data-rv>
-                <time>{t}</time>
-                <strong>{h}</strong>
-                <span>{d}</span>
-              </li>
+          <div className="kj-day__flows">
+            {FLOWS.map((f) => (
+              <div key={f.title} className="kj-day__flow">
+                <h3 className="kj-day__h" data-rv>
+                  {f.title}
+                </h3>
+                <ol className="kj-day__list">
+                  {f.rows.map(([t, h, d]) => (
+                    <li key={t} data-rv>
+                      <time>{t}</time>
+                      <strong>{h}</strong>
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ol>
+                {f.note && (
+                  <p className="kj-day__note" data-rv>
+                    {f.note}
+                  </p>
+                )}
+              </div>
             ))}
-          </ol>
+          </div>
         </section>
 
         {/* 色の面：少人数のこと */}
@@ -332,7 +375,11 @@ export default function KaijiPage() {
               1 GUIDE
               <br />4 GUESTS
             </p>
-            <p className="kj-block__ja">ガイド1人に、お客様は4人まで（見本）</p>
+            <p className="kj-block__ja">
+              ファンダイブはガイド1人に4人まで。
+              <br />
+              体験ダイビングは2人までです。
+            </p>
           </div>
         </section>
 
@@ -352,7 +399,7 @@ export default function KaijiPage() {
           </ul>
         </section>
 
-      </main>
+      </div>
 
       <footer className="kj-foot" id="access">
         <div className="kj-foot__grid">
@@ -363,15 +410,18 @@ export default function KaijiPage() {
             <p className="kj-foot__ja">かいじ ダイブ</p>
           </div>
           <div className="kj-foot__info" data-rv>
-            <h2 className="kj-label__en">ACCESS</h2>
+            <p className="kj-label__en" aria-hidden="true">
+              ACCESS
+            </p>
+            <h2 className="kj-foot__h">ご案内・予約</h2>
             <dl>
               <div>
                 <dt>住所</dt>
-                <dd>鹿児島県奄美市（見本のため架空）</dd>
+                <dd>鹿児島県奄美市（見本のため住所は架空です）</dd>
               </div>
               <div>
                 <dt>地図</dt>
-                <dd>地図を開く（見本）</dd>
+                <dd>地図（見本のため省略）</dd>
               </div>
               <div>
                 <dt>集合</dt>
@@ -394,9 +444,7 @@ export default function KaijiPage() {
               <div>
                 <dt>予約</dt>
                 <dd>
-                  前日18時まで。
-                  <br />
-                  電話か Instagram のメッセージで
+                  前日18時まで、お電話で受け付けます
                 </dd>
               </div>
               <div>
@@ -417,7 +465,11 @@ export default function KaijiPage() {
             </a>
           </div>
         </div>
-        <p className="kj-foot__c">(c) 2026 KAIJI DIVE / sample site by ALPACA</p>
+        <p className="kj-foot__c">© 2026 KAIJI DIVE</p>
+        <p className="kj-foot__sample">
+          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          <Link href="/#samples">見本の一覧へ戻る</Link>
+        </p>
       </footer>
       <KaijiMotion />
       <Reveal />

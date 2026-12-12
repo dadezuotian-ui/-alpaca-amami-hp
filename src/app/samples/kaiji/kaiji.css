@@ -2,7 +2,8 @@
 .kj {
   --bg: #f8f8f6;
   --sea: #0b5c92;
-  --sea-2: #33709c; /* 薄い字。背景との差 4.7〜5:1（10/13 総チェック 4） */
+  --sea-2: #245f8a; /* 注記の字。背景との差 約6.3:1（12/12 総点検：薄い水色で読みにくい→濃く） */
+  --ink: #0a4874; /* 本文の字。見出しの青より少し濃く（12/12 総点検） */
   --mist: #eef2f4;
   --line: #c9d9e5;
   --side: clamp(20px, 5.2vw, 76px);
@@ -93,6 +94,10 @@
 .kj-logo span {
   font-weight: 500;
 }
+.kj-h1 {
+  margin: 0;
+  font: inherit;
+}
 /* ロゴと「ウェットスーツ」は途中で折り返さない */
 .kj-logo,
 .kj-nw {
@@ -105,12 +110,22 @@
 }
 .kj-nav a {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
+  gap: 12px;
   min-height: 44px;
-  font-family: var(--en);
-  font-size: 23px;
-  letter-spacing: 0.08em;
+  padding-top: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   transition: opacity 0.3s;
+}
+/* 英語は小さな添え字だけ（12/12 総点検：案内が英語だけだった） */
+.kj-nav small {
+  font-family: var(--en);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--sea-2);
 }
 .kj-nav a:hover {
   opacity: 0.55;
@@ -151,6 +166,11 @@
 .kj-today dd small {
   font-size: 0.58em;
   margin-left: 2px;
+}
+.kj-today__temp {
+  display: inline-block;
+  min-width: 1.1em;
+  text-align: right;
 }
 .kj-wave {
   display: block;
@@ -240,7 +260,7 @@
   letter-spacing: 0.14em;
 }
 .kj-hero__card-ja {
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.06em;
 }
 
@@ -255,10 +275,9 @@
   background: var(--mist);
 }
 .kj-news__h h2 {
-  font-family: var(--en);
-  font-weight: 400;
-  font-size: 19px;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.1em;
   margin-top: 12px;
 }
 .kj-news li + li {
@@ -270,8 +289,9 @@
   align-items: center;
   gap: 18px;
   min-height: 56px;
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
 }
 .kj-news time {
   font-family: var(--en);
@@ -318,14 +338,16 @@
   margin: 8vw 0 0 0;
 }
 .kj-poem p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 2.2;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
+  color: var(--ink);
 }
 .kj-poem .kj-poem__en {
   margin-top: 22px;
   font-family: var(--en);
-  font-size: 12px;
+  font-size: 13px;
+  color: var(--sea-2);
   line-height: 2;
   letter-spacing: 0.04em;
 }
@@ -386,9 +408,10 @@
 }
 .kj-mcard__text {
   margin-top: 14px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 .kj-mcard__rows {
   margin-top: 18px;
@@ -398,20 +421,22 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
 }
 .kj-mcard__rows dd {
-  font-family: var(--en);
+  font-family: var(--en), var(--jp);
   font-size: 19px;
   font-weight: 500;
   letter-spacing: 0.03em;
 }
 .kj-menu__note {
   margin-top: 56px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   color: var(--sea-2);
 }
@@ -421,11 +446,12 @@
   padding: 260px var(--side) 0;
 }
 .kj-sea__lead {
-  max-width: 440px;
+  max-width: 460px;
   margin-top: 26px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2.1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  color: var(--ink);
 }
 .kj-sea__grid {
   display: grid;
@@ -481,9 +507,10 @@
 }
 .kj-sea__text {
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
 /* 1日の流れ */
@@ -498,14 +525,32 @@
   position: sticky;
   top: 60px;
 }
+/* 横長の写真をそのままの比率で（正方形に切るとフィンが見切れる・12/12 総点検） */
 .kj-day__ph {
-  width: 78%;
-  aspect-ratio: 1 / 1;
+  width: 86%;
+  aspect-ratio: 3 / 2;
   margin-top: 48px;
+}
+.kj-day__flows {
+  margin-top: 40px;
+}
+.kj-day__flow + .kj-day__flow {
+  margin-top: 88px;
+}
+.kj-day__h {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
 }
 .kj-day__list {
   border-top: 1px solid var(--line);
-  margin-top: 40px;
+  margin-top: 18px;
+}
+.kj-day__note {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink);
 }
 .kj-day__list li {
   display: grid;
@@ -526,9 +571,10 @@
   letter-spacing: 0.1em;
 }
 .kj-day__list span {
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.9;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
 /* 色の面 */
@@ -557,8 +603,9 @@
 }
 .kj-block__ja {
   margin-top: 28px;
-  font-size: 14px;
-  letter-spacing: 0.14em;
+  font-size: 17px;
+  line-height: 1.9;
+  letter-spacing: 0.12em;
 }
 
 /* 安全のこと */
@@ -590,9 +637,10 @@
 }
 .kj-safe__list p {
   margin-top: 12px;
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 2;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
 .kj-wide {
@@ -616,8 +664,14 @@
 }
 .kj-foot__ja {
   margin-top: 18px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.3em;
+}
+.kj-foot__h {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
 }
 .kj-foot__info dl {
   margin-top: 20px;
@@ -629,9 +683,10 @@
   gap: 16px;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.8;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 .kj-foot__info dt {
   color: var(--sea-2);
@@ -664,9 +719,25 @@
 .kj-foot__c {
   margin-top: 100px;
   font-family: var(--en);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   color: var(--sea-2);
+}
+/* 見本であることと、一覧への戻り道（10本共通・12/12 総点検） */
+.kj-foot__sample {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--sea-2);
+}
+.kj-foot__sample a {
+  display: inline-block;
+  padding: 10px 4px;
+  margin: -10px 0 -10px 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 /* 後から出るメニュー */
@@ -694,6 +765,11 @@
   opacity: 1;
   transform: none;
   pointer-events: auto !important;
+}
+/* 料金の表の上に来た時は引っこめる（KaijiMenu で is-away を付ける） */
+.kj-mbtn.is-shown.is-away {
+  opacity: 0;
+  pointer-events: none !important;
 }
 .kj-mbtn b {
   display: block;
@@ -734,14 +810,16 @@
   gap: 18px;
   min-height: 56px;
 }
+.kj-mpanel__ja {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
 .kj-mpanel__en {
   font-family: var(--en);
-  font-size: 34px;
-  letter-spacing: 0.06em;
-}
-.kj-mpanel__ja {
   font-size: 13px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
+  color: var(--sea-2);
 }
 
 /* スマホ */
@@ -756,7 +834,8 @@
     margin-top: 18px;
   }
   .kj-nav a {
-    font-size: 18px;
+    font-size: 16px;
+    gap: 8px;
   }
   .kj-today {
     position: absolute;
@@ -780,9 +859,10 @@
   .kj-hero__img img {
     object-position: 22% 50%;
   }
+  /* 写真の右端にそろえる（12/12 総点検：右に約8pxはみ出していた） */
   .kj-hero__card {
     left: auto;
-    right: -8px;
+    right: 0;
     bottom: -40px;
     min-width: 170px;
   }
@@ -804,7 +884,7 @@
     grid-template-columns: 1fr;
     gap: 2px;
     padding: 12px 0;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.8;
   }
   .kj-news time {
@@ -830,7 +910,7 @@
     margin: 90px 24px 0 12vw;
   }
   .kj-poem p {
-    font-size: 14px;
+    font-size: 15px;
   }
   .kj-sc4 {
     width: 90vw;
@@ -895,8 +975,11 @@
     position: static;
   }
   .kj-day__ph {
-    width: 64%;
+    width: 88%;
     margin: 32px 0 0 auto;
+  }
+  .kj-day__flow + .kj-day__flow {
+    margin-top: 64px;
   }
   .kj-day__list li {
     grid-template-columns: 74px 1fr;
@@ -908,7 +991,7 @@
     font-size: 24px;
   }
   .kj-day__list span {
-    font-size: 14px;
+    font-size: 15px;
   }
   .kj-menu__note {
     font-size: 14px;
@@ -919,7 +1002,8 @@
     clip-path: inset(calc((1 - var(--p)) * 12%) calc((1 - var(--p)) * 14%) round calc((1 - var(--p)) * 32px));
   }
   .kj-block__ja {
-    font-size: 14px;
+    font-size: 15px;
+    padding: 0 20px;
   }
   .kj-safe__list {
     grid-template-columns: 1fr;
@@ -944,7 +1028,7 @@
   .kj-foot__info dl div {
     grid-template-columns: 64px 1fr;
     gap: 10px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .kj-call {
     width: 100%;

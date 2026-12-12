@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import "./nagi.css";
+import Link from "next/link";
+import "./soyo.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
-import NagiMenu from "./NagiMenu";
+import SoyoMenu from "./SoyoMenu";
+import SoyoCall from "./SoyoCall";
 import Drift from "./Drift";
 
 // 見本サイト：奄美市名瀬の路地にある三席の美容室（架空）。お手本は longleage（地の色・小さな文字・余白の物差しだけ。写真と文は全部こちらで作った）
@@ -25,10 +27,14 @@ function Img({ src, alt, className = "", eager = false }: { src: string; alt: st
   );
 }
 
-function Label({ children, id }: { children: string; id?: string }) {
+// 見出しは日本語を主に、英語は小さく添える（12/12 総点検で見出しが全部英語と指摘）
+function Label({ ja, en, id }: { ja: string; en: string; id?: string }) {
   return (
     <h2 className="ng-label" id={id} data-rv>
-      <span aria-hidden="true">(</span> {children} <span aria-hidden="true">)</span>
+      {ja}
+      <span className="ng-label__en" aria-hidden="true">
+        ( {en} )
+      </span>
     </h2>
   );
 }
@@ -57,8 +63,8 @@ const MENU = [
     alt: "生成りの布の上に置いた鋏と木の櫛",
     note: "伸ばしたい長さ、結ぶかどうか、朝にかけられる時間。最初にそこを聞いてから鋏を入れます。",
     items: [
-      ["カット（シャンプー・乾かすまで）", "5,500円"],
-      ["前髪のカット", "1,100円"],
+      ["カット（シャンプー・ブロー込み）", "5,500円"],
+      ["前髪カット", "1,100円"],
       ["小学生までのカット", "3,300円"],
     ],
   },
@@ -67,48 +73,57 @@ const MENU = [
     ja: "カラー",
     img: "color",
     alt: "刷毛で髪に深めの茶色のカラーを塗る手元",
-    note: "日ざしで色が抜けやすい島の髪に合わせて、少し深めに入れることが多いです。白髪を隠す色にも対応します。",
+    note: "色が抜けやすい島の髪に合わせて、少し深めに入れることが多いです。白髪染めもできます。",
     items: [
-      ["カラー（根元から毛先まで）", "7,700円〜"],
-      ["根元だけのカラー", "5,500円"],
+      ["カラー（全体）", "7,700円〜"],
+      ["根元だけのカラー（リタッチ）", "5,500円"],
       ["カット＋カラー", "12,100円〜"],
     ],
   },
   {
-    en: "Hair Care",
-    ja: "髪の手入れ",
+    en: "Treatment",
+    ja: "トリートメント",
     img: "oil",
     alt: "手のひらで髪用のオイルをなじませる手元",
-    note: "潮風と日ざしで乾いた毛先に、水分と油分を順に入れていきます。カットやカラーと一緒にも受けられます。",
+    note: "乾いてぱさついた毛先に、水分と油分を順に入れていきます。カットやカラーと一緒にも受けられます。",
     items: [
-      ["髪の手入れ（30分）", "4,400円"],
-      ["髪の手入れ（60分・頭皮マッサージ付き）", "7,700円"],
+      ["トリートメント（30分）", "4,400円"],
+      ["トリートメント（60分・頭皮マッサージ付き）", "7,700円"],
     ],
   },
   {
     en: "Head Spa",
-    ja: "頭皮の手入れ",
+    ja: "ヘッドスパ",
     img: "wash",
     alt: "白い洗面台で長い髪をぬるま湯で流す手元",
     note: "ぬるめのお湯で、頭皮をゆっくり洗います。横になったまま眠ってしまう方もいます。",
-    items: [["頭皮の手入れ（30分）", "4,400円"]],
+    items: [["ヘッドスパ（30分）", "4,400円"]],
   },
 ];
 
 const FLOW = [
-  ["01", "ご予約", "電話か Instagram のメッセージで。希望の日と、カットやカラーなどのメニューを教えてください。"],
-  ["02", "髪の話を聞く", "席に座ったら、まず鏡の前で今の髪の困りごとを聞きます。決まっていなくても大丈夫です。"],
+  ["01", "ご予約", "お電話でどうぞ。希望の日と、カットやカラーなどのメニューを教えてください。"],
+  ["02", "髪の話を聞く", "席に座ったら、まず鏡の前で今の髪の困りごとを聞きます。髪型が決まっていなくても大丈夫です。"],
   ["03", "施術", "鏡で長さや色を一緒に確かめながら進めます。気になる所は、その場で言ってください。"],
   ["04", "家での手入れ", "帰る前に、乾かし方と、次の来店までの手入れの仕方をお伝えします。"],
 ];
 
 const NEWS = [
-  ["2026-10-08", "2026.10.08", "お知らせ", "11月の定休日を更新しました。"],
-  ["2026-09-20", "2026.09.20", "メニュー", "髪の手入れ（60分）に、頭皮のマッサージが付くようになりました。"],
+  ["2026-10-08", "2026.10.08", "お知らせ", "近くの駐車場のご案内を、店の案内の欄に載せました。"],
+  ["2026-09-20", "2026.09.20", "メニュー", "トリートメント（60分）に、頭皮マッサージが付くようになりました。"],
   ["2026-08-30", "2026.08.30", "お知らせ", "台風の接近する日は、前日にお電話で予約の確認をします。"],
 ];
 
-export default function NagiPage() {
+const NAV: { href: string; ja: string; en: string; short?: string }[] = [
+  { href: "#concept", ja: "soyo のこと", en: "Concept" },
+  { href: "#menu", ja: "メニューと料金", en: "Menu", short: "メニュー" },
+  { href: "#stylist", ja: "店主", en: "Stylist" },
+  { href: "#reserve", ja: "予約の流れ", en: "Reservation" },
+  { href: "#news", ja: "お知らせ", en: "News" },
+  { href: "#info", ja: "店の案内", en: "Information" },
+];
+
+export default function SoyoPage() {
   return (
     <div className="ng" id="top">
       <link rel="stylesheet" href={FONTS} precedence="default" />
@@ -116,22 +131,14 @@ export default function NagiPage() {
 
       <header className="ng-bar">
         <nav className="ng-bar__nav" aria-label="ページ内の案内">
-          <a href="#concept">Concept</a>
-          <a href="#menu">Menu</a>
-          <a href="#stylist">Stylist</a>
-          <a href="#reserve">Reserve</a>
-          <a href="#news">News</a>
-          <a href="#info">Information</a>
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href}>
+              {n.short ?? n.ja}
+            </a>
+          ))}
         </nav>
         <Logo />
         <div className="ng-bar__r">
-          <a className="ng-bar__ig" href="#info" aria-label="Instagram（見本）">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.2" cy="6.8" r="0.9" className="ng-dot" />
-            </svg>
-          </a>
           <a className="ng-bar__rsv" href="#reserve">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="4" y="5.5" width="16" height="14" rx="1" />
@@ -139,11 +146,11 @@ export default function NagiPage() {
             </svg>
             ご予約
           </a>
-          <NagiMenu />
+          <SoyoMenu links={NAV} />
         </div>
       </header>
 
-      <main>
+      <div className="ng-main">
         {/* 一番上：大きな写真と短い一文 */}
         <section className="ng-hero" aria-label="hair room soyo" data-drift>
           <Img src="hero" alt="窓辺の椅子に座る長い髪の人の後ろ姿。朝の光が麻のカーテン越しに入る" className="ng-hero__img" eager />
@@ -163,14 +170,13 @@ export default function NagiPage() {
           <div className="ng-strip__in" data-rv>
             <div className="ng-strip__h">
               <p className="ng-strip__en">This Month</p>
-              <p className="ng-strip__en ng-strip__en--b">Seasonal Care</p>
-              <p className="ng-strip__ja">10月のおすすめ</p>
+              <p className="ng-strip__ja">今月のおすすめ</p>
             </div>
             <div className="ng-strip__b">
               <p>
-                夏の日ざしで乾いた毛先に
+                ぱさついた毛先に
                 <br />
-                髪の手入れ（60分） 7,700円
+                トリートメント（60分） 7,700円
               </p>
               <a href="#menu">メニューを見る ↗</a>
             </div>
@@ -186,7 +192,7 @@ export default function NagiPage() {
           <div className="ng-con__a">
             <Img src="comb" alt="濡れた長い髪を木の櫛でとかす手元" className="ng-con__p1" />
             <div className="ng-con__t1">
-              <Label id="ng-con-h">Concept</Label>
+              <Label id="ng-con-h" ja="soyo のこと" en="Concept" />
               <div className="ng-txt" data-rv>
                 <p>soyo は、店主がひとりで髪を切る、小さな美容室です。</p>
                 <p>
@@ -216,9 +222,9 @@ export default function NagiPage() {
           <div className="ng-band__t" data-rv>
             <p className="ng-band__en">Care for island hair</p>
             <h2 id="ng-band-h" className="ng-band__h">
-              日ざしと潮風の
+              日ざしと潮風を
               <br />
-              あとの髪に
+              浴びた髪に
             </h2>
             <span className="ng-band__lines" aria-hidden="true">
               <i />
@@ -249,7 +255,7 @@ export default function NagiPage() {
         {/* 店 */}
         <section className="ng-salon" aria-labelledby="ng-salon-h">
           <div className="ng-salon__t">
-            <Label id="ng-salon-h">Salon</Label>
+            <Label id="ng-salon-h" ja="店のようす" en="Salon" />
             <p className="ng-salon__lead" data-rv>
               路地の奥の、
               <br />
@@ -270,15 +276,15 @@ export default function NagiPage() {
         {/* メニューと料金 */}
         <section className="ng-menu-sec" id="menu" aria-labelledby="ng-menu-h">
           <div className="ng-sec-h">
-            <Label id="ng-menu-h">Menu</Label>
+            <Label id="ng-menu-h" ja="メニューと料金" en="Menu" />
             <p className="ng-sec-h__note">料金は見本です（税込）</p>
           </div>
           <ul className="ng-mlist">
             {MENU.map((m) => (
               <li key={m.en} className="ng-mrow">
                 <div className="ng-mrow__h" data-rv>
-                  <h3>{m.en}</h3>
-                  <p>{m.ja}</p>
+                  <h3>{m.ja}</h3>
+                  <p>{m.en}</p>
                 </div>
                 <div className="ng-mrow__b" data-rv>
                   <p className="ng-mrow__note">{m.note}</p>
@@ -300,11 +306,10 @@ export default function NagiPage() {
         {/* 店の人 */}
         <section className="ng-st" id="stylist" aria-labelledby="ng-st-h">
           <div className="ng-st__t">
-            <Label id="ng-st-h">Stylist</Label>
+            <Label id="ng-st-h" ja="店主のこと" en="Stylist" />
             <div className="ng-txt ng-txt--sm" data-rv>
-              <p>店に立つのは、店主ひとりです。</p>
               <p>
-                島の外の美容室で十年ほど働いてから、生まれ育った名瀬に戻ってきました。戻ってまず気になったのは、日ざしと潮風で毛先が白っぽくなった、友人たちの髪でした。
+                島の外の美容室で十年ほど働いてから、生まれ育った名瀬に戻ってきました。戻ってまず気になったのは、毛先の色が抜けてぱさついた、友人たちの髪でした。
               </p>
               <p>
                 流行の形より、朝に自分で整えやすいことを先に考えます。長さを決めかねている時は、切らずに相談だけでも受けています。
@@ -320,7 +325,7 @@ export default function NagiPage() {
               店主 <span>Owner / Stylist</span>
             </p>
             <p className="ng-st-strip__txt">
-              美容師。カット・カラー・髪の手入れを、ひとりで担当しています。日ざしと潮風で傷んだ髪の相談を、いちばん多く受けています。
+              美容師。カット、カラー、トリートメント、ヘッドスパを担当しています。相談でいちばん多いのは、傷んだ髪のことです。
             </p>
           </div>
         </div>
@@ -328,7 +333,7 @@ export default function NagiPage() {
         {/* 予約の流れ */}
         <section className="ng-flow" id="reserve" aria-labelledby="ng-flow-h">
           <div className="ng-sec-h">
-            <Label id="ng-flow-h">Reserve</Label>
+            <Label id="ng-flow-h" ja="予約の流れ" en="Reservation" />
             <p className="ng-sec-h__note">ご予約から、お帰りまで</p>
           </div>
           <ol className="ng-flow__list" data-rv>
@@ -356,7 +361,7 @@ export default function NagiPage() {
 
         {/* お知らせ */}
         <section className="ng-news" id="news" aria-labelledby="ng-news-h">
-          <Label id="ng-news-h">News</Label>
+          <Label id="ng-news-h" ja="お知らせ" en="News" />
           <ul className="ng-news__list">
             {NEWS.map(([dt, d, tag, t]) => (
               <li key={dt} data-rv>
@@ -372,7 +377,7 @@ export default function NagiPage() {
         <section className="ng-info" id="info" aria-labelledby="ng-info-h">
           <Img src="alley" alt="午後の光が差す、植木鉢の並んだ細い路地と木の扉" className="ng-info__img" />
           <div className="ng-info__t">
-            <Label id="ng-info-h">Information</Label>
+            <Label id="ng-info-h" ja="店の案内" en="Information" />
             <dl className="ng-info__dl" data-rv>
               <div>
                 <dt>営業時間</dt>
@@ -391,9 +396,7 @@ export default function NagiPage() {
                 <dd>
                   鹿児島県奄美市（見本のため住所は架空です）
                   <br />
-                  <a href="https://www.google.com/maps/search/?api=1&query=%E5%A5%84%E7%BE%8E%E5%B8%82%E5%90%8D%E7%80%AC" target="_blank" rel="noopener noreferrer">
-                    地図を開く（見本）
-                  </a>
+                  地図（見本のため省略）
                 </dd>
               </div>
               <div>
@@ -419,31 +422,28 @@ export default function NagiPage() {
             </dl>
           </div>
         </section>
-      </main>
+      </div>
 
       <footer className="ng-foot">
         <div className="ng-foot__in" data-rv>
           <Logo className="ng-logo--lg" />
           <ul className="ng-foot__nav">
-            <li><a href="#concept">Concept</a></li>
-            <li><a href="#menu">Menu</a></li>
-            <li><a href="#stylist">Stylist</a></li>
-            <li><a href="#reserve">Reserve</a></li>
-            <li><a href="#news">News</a></li>
-            <li><a href="#info">Information</a></li>
+            {NAV.map((n) => (
+              <li key={n.href}>
+                <a href={n.href}>{n.ja}</a>
+              </li>
+            ))}
           </ul>
         </div>
         <div className="ng-foot__bot">
-          <span>Privacy Policy（準備中）</span>
-          <p>(c) 2026 hair room soyo — sample site by ALPACA</p>
+          <p className="ng-foot__sample">
+            このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+            <Link href="/#samples">見本の一覧へ戻る</Link>
+          </p>
+          <p>© 2026 hair room soyo</p>
         </div>
       </footer>
-      <a className="ng-call" href="tel:0997000000" aria-label="電話で予約する 0997-00-0000">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
-        </svg>
-        電話で予約
-      </a>
+      <SoyoCall />
       <Drift />
       <Reveal />
     </div>

@@ -34,7 +34,7 @@ export default function IsagoMenu() {
         aria-controls="ig-menu"
         onClick={() => setOpen((v) => !v)}
       >
-        <span>{open ? "close" : "menu"}</span>
+        <span>{open ? "閉じる" : "メニュー"}</span>
         <i aria-hidden="true" className={open ? "is-x" : ""}>
           <b />
           <b />
@@ -58,7 +58,7 @@ export default function IsagoMenu() {
             <svg viewBox="0 0 200 14" aria-hidden="true">
               <path pathLength={1} d="M0 9 C 20 2, 34 2, 52 8 S 86 14, 104 7 S 140 1, 160 7 S 188 12, 200 6" />
             </svg>
-            reserve <span aria-hidden="true">›</span>
+            ご予約 <span aria-hidden="true">›</span>
           </a>
         </nav>
       </div>

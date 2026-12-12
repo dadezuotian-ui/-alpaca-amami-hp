@@ -36,7 +36,7 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.yg main,
+.yg-main,
 .yg-foot {
   position: relative;
   z-index: 1;
@@ -124,10 +124,13 @@
 .yg-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--en);
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.yg-bar:not(.is-solid) {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 0, 0, 0.35);
 }
 .yg-nav a {
   display: inline-flex;
@@ -137,7 +140,8 @@
 }
 .yg-nav__cta {
   margin-left: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(20, 18, 14, 0.22);
   border-radius: 999px;
   padding: 0 22px !important;
   transition: background 0.3s ease, color 0.3s ease;
@@ -160,6 +164,7 @@
 }
 .yg-bar.is-solid .yg-nav__cta {
   border-color: var(--ink);
+  background: none;
 }
 .yg-bar.is-solid .yg-nav__cta:hover {
   background: var(--ink);
@@ -202,7 +207,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 18, 14, 0.4) 0%, rgba(20, 18, 14, 0) 26%), linear-gradient(90deg, rgba(20, 18, 14, 0.42) 0%, rgba(20, 18, 14, 0.12) 45%, rgba(20, 18, 14, 0) 70%);
+  /* 上の帯の白い字と、左の見出しが木と葉に溶けないよう、上と左を少し暗くする（12/12 総点検） */
+  background: linear-gradient(180deg, rgba(20, 18, 14, 0.55) 0%, rgba(20, 18, 14, 0.18) 16%, rgba(20, 18, 14, 0) 30%), linear-gradient(90deg, rgba(20, 18, 14, 0.55) 0%, rgba(20, 18, 14, 0.28) 40%, rgba(20, 18, 14, 0) 68%);
 }
 .yg-hero__copy {
   position: absolute;
@@ -222,20 +228,22 @@
     transform: none;
   }
 }
+/* 見出しは日本語を大きく、英語は小さく添える（12/12 総点検で英語が多いと指摘） */
 .yg-hero__en {
-  margin: 0 0 10px;
+  margin: 0 0 18px;
   font-family: var(--en);
-  font-weight: 300;
-  font-size: clamp(32px, 3.6vw, 52px);
-  letter-spacing: 0.02em;
-  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.25);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 0, 0, 0.35);
 }
 .yg-hero__ja {
   margin: 0;
-  font-size: 17px;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.3);
-  font-weight: 400;
-  letter-spacing: 0.24em;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 0, 0, 0.35);
+  font-weight: 500;
+  letter-spacing: 0.16em;
 }
 
 /* 見出しの部品 */
@@ -257,20 +265,13 @@
 }
 .yg-h2 {
   margin: 0;
-  font-family: var(--en);
-  font-weight: 300;
-  font-size: clamp(28px, 2.6vw, 40px);
-  line-height: 1.3;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.7;
+  letter-spacing: 0.1em;
 }
 .yg-h2--sm {
-  font-size: clamp(24px, 2vw, 30px);
-}
-.yg-sub {
-  margin: 12px 0 0;
-  font-size: 14px;
-  letter-spacing: 0.16em;
-  color: var(--ink-2);
+  font-size: clamp(22px, 1.8vw, 26px);
 }
 .yg-more {
   display: inline-flex;
@@ -461,10 +462,9 @@
 .yg-case__lead {
   margin: 0;
   text-align: right;
-  font-family: var(--en);
-  font-size: 14px;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.1em;
 }
 .yg-case__grid {
   list-style: none;
@@ -590,11 +590,10 @@
   display: inline-flex;
   align-items: flex-start;
   gap: 16px;
-  font-family: var(--en);
   font-weight: 300;
-  font-size: clamp(52px, 8vw, 120px);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
 }
 .yg-contact__ring {
   flex: none;
@@ -667,7 +666,6 @@
   letter-spacing: 0.08em;
   color: var(--ink-2);
 }
-.yg-foot__map,
 .yg-foot__tel {
   display: inline-block;
   padding: 10px 0;
@@ -682,8 +680,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
-  font-family: var(--en);
   font-size: 13px;
+  letter-spacing: 0.08em;
 }
 .yg-foot__nav a {
   display: inline-block;
@@ -692,8 +690,152 @@
 .yg-foot__c {
   grid-column: 1 / -1;
   margin: 24px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.yg-foot__sample {
+  grid-column: 1 / -1;
+  margin: -12px 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.yg-foot__sample a {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 10px 0;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* ページ内リンクで飛んだ時、付いてくる帯の下に見出しが隠れないように */
+.yg section[id] {
+  scroll-margin-top: 64px;
+}
+
+/* スマホのメニュー（PC では出さない） */
+.yg-mbtn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: 6px;
+  padding: 0 6px 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+.yg-mbtn i {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 7px;
+}
+.yg-mbtn b {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  box-shadow: inherit;
+}
+.yg-mbtn b:first-child {
+  top: 0;
+}
+.yg-mbtn b:last-child {
+  top: 6px;
+}
+.yg-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.yg-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+.yg-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.yg-menu__close {
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.yg-menu nav {
+  padding: 28px 24px 48px;
+}
+.yg-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.yg-menu li a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 18px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+.yg-menu li small {
   font-family: var(--en);
   font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--copper);
+}
+.yg-menu__tel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32px;
+  padding: 14px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--en);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+}
+.yg-menu__tel small {
+  font-family: var(--jp);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--copper);
+}
+.yg-menu__hours {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
   color: var(--ink-2);
 }
 
@@ -705,11 +847,16 @@
   .yg-logo {
     font-size: 15px;
   }
-  .yg-nav a:not(.yg-nav__cta) {
-    display: none;
+  .yg-nav__link {
+    display: none !important;
   }
   .yg-nav__cta {
-    padding: 0 18px !important;
+    margin-left: 0;
+    padding: 0 16px !important;
+    min-height: 40px !important;
+  }
+  .yg-mbtn {
+    display: inline-flex;
   }
   .yg-bar.is-solid {
     padding-top: 4px;
@@ -726,11 +873,15 @@
     bottom: 64px;
   }
   .yg-hero__en {
-    font-size: 34px;
+    font-size: 13px;
+    margin-bottom: 12px;
   }
   .yg-hero__ja {
-    font-size: 15px;
-    letter-spacing: 0.14em;
+    font-size: 27px;
+    letter-spacing: 0.12em;
+  }
+  .yg-hero::after {
+    background: linear-gradient(180deg, rgba(20, 18, 14, 0.5) 0%, rgba(20, 18, 14, 0) 22%), linear-gradient(0deg, rgba(20, 18, 14, 0.6) 0%, rgba(20, 18, 14, 0.25) 32%, rgba(20, 18, 14, 0) 55%);
   }
   .yg-about,
   .yg-points {
@@ -834,7 +985,7 @@
     padding: 40px 20px 96px;
   }
   .yg-contact__big {
-    font-size: 13.5vw;
+    font-size: 9vw;
     gap: 8px;
   }
   .yg-contact__ring {

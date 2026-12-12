@@ -2,26 +2,21 @@
 
 import { useEffect, useState } from "react";
 
-const LINKS = [
-  { href: "#concept", en: "Concept", ja: "soyo のこと" },
-  { href: "#menu", en: "Menu", ja: "メニューと料金" },
-  { href: "#stylist", en: "Stylist", ja: "店の人" },
-  { href: "#reserve", en: "Reserve", ja: "予約の流れ" },
-  { href: "#news", en: "News", ja: "お知らせ" },
-  { href: "#info", en: "Information", ja: "店の案内" },
-];
+type NavLink = { href: string; ja: string; en: string };
 
-// スマホの時だけ出る menu（PC は上の帯に文字で並ぶ）
-export default function NagiMenu() {
+// スマホの時だけ出るメニュー（PC は上の帯に文字で並ぶ）
+export default function SoyoMenu({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState(56);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    // html ではなく body で止める（isago と同じ）。全体の body に overflow-x:hidden があるため、
+    // html を止めると body が別のスクロール枠になり、上の帯が画面外へ飛び、閉じた時にページの頭へ戻る（12/12 総点検）
+    document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -40,25 +35,26 @@ export default function NagiMenu() {
           setOpen((v) => !v);
         }}
       >
-        <span>{open ? "Close" : "Menu"}</span>
+        <span>{open ? "閉じる" : "メニュー"}</span>
         <i aria-hidden="true" className={open ? "is-x" : ""}>
           <b />
           <b />
         </i>
       </button>
-      <div id="ng-menu" className={`ng-menu ${open ? "is-open" : ""}`} hidden={!open} style={{ top }}>
-        <nav aria-label="ページ内の案内">
+      {/* hidden を使うと開け閉めのフェードが出ないので、visibility と opacity で切り替える（CSS 側） */}
+      <div id="ng-menu" className={`ng-menu ${open ? "is-open" : ""}`} aria-hidden={!open} style={{ top }}>
+        <nav aria-label="ページ内の案内（メニュー）">
           <ul>
-            {LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)}>
-                  <span className="ng-menu__en">{l.en}</span>
+                <a href={l.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
                   <span className="ng-menu__ja">{l.ja}</span>
+                  <span className="ng-menu__en">{l.en}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <a className="ng-pill ng-pill--dark" href="tel:0997000000" onClick={() => setOpen(false)}>
+          <a className="ng-pill ng-pill--dark" href="tel:0997000000" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
             電話で予約する <span aria-hidden="true">→</span>
           </a>
         </nav>

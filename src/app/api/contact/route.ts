@@ -117,7 +117,7 @@ export async function POST(req: Request) {
         to,
         reply_to: email,
         subject: `【ALPACA HP お問い合わせ】${subjectName} 様`,
-        text: `お名前: ${name}\nメール: ${email}\n\nメッセージ:\n${message}`,
+        text: `お名前（会社名）: ${name}\nメールアドレス: ${email}\n\nご相談の内容:\n${message}`,
       }),
     });
 

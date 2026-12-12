@@ -124,7 +124,7 @@ export default function HomeServices() {
             。
           </h2>
           <p className="text-[#1A202C]/70 text-sm md:text-base">
-            業務システム開発を軸に、ホームページ・ランディングページ制作、月額AIサポートまでワンストップ。
+            業務システム開発を軸に、ホームページ・ランディングページ制作、月額AIサポートまで、まとめてお任せいただけます。
           </p>
         </div>
 

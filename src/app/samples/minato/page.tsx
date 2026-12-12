@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./minato.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
@@ -33,20 +34,13 @@ function Big({ children, className = "" }: { children: string; className?: strin
   );
 }
 
-const NAV = [
-  { href: "#story", en: "Story" },
-  { href: "#service", en: "Service" },
-  { href: "#fee", en: "Fee" },
-  { href: "#flow", en: "Flow" },
-  { href: "#office", en: "Office" },
-  { href: "#contact", en: "Contact" },
-];
+import { MN_LINKS as NAV } from "./links";
 
 const SERVICES = [
   {
     no: "01",
     ja: "記帳の代行",
-    text: "領収書と通帳の写しを月に一度お預かりして、帳簿をつけます。箱や封筒にまとめたままで受け取ります。",
+    text: "領収書と通帳の写しを月に一度お預かりして、帳簿をつけます。箱や封筒にまとめたままでかまいません。",
   },
   {
     no: "02",
@@ -56,38 +50,38 @@ const SERVICES = [
   {
     no: "03",
     ja: "法人の決算と申告",
-    text: "小さな会社の決算書と申告書をつくります。決算の三か月前に一度お会いして、その年の数字を一緒に見ます。",
+    text: "小さな会社の決算書と申告書をつくります。決算の3か月前に一度お会いして、その年の数字を一緒に見ます。",
   },
   {
     no: "04",
     ja: "相続のご相談",
-    text: "親の家や畑をどうするか、だれが何を引き継ぐか。決める前の、話の整理から聞きます。登記は司法書士と組んで進めます。",
+    text: "親の家や畑をどうするか、だれが何を引き継ぐか。決める前の話の整理から聞きます。相続税がかかるかどうかの試算から、相続税の申告まで受けます。登記は司法書士と組んで進めます。",
   },
   {
     no: "05",
     ja: "融資の書類づくり",
-    text: "銀行や公庫に出す事業計画書と資金繰りの表を、一緒につくります。数字の根っこを、銀行の人にご自身で説明できる形にします。",
+    text: "銀行や公庫に出す事業計画書と資金繰りの表を、一緒につくります。数字の根拠を、ご自身で銀行に説明できる形にします。",
   },
 ];
 
 const FEES: { ja: string; en: string; price: string; sub?: string }[] = [
-  { ja: "記帳の代行", en: "Bookkeeping", price: "月 15,000円〜" },
-  { ja: "個人の確定申告", en: "Tax return", price: "50,000円〜" },
-  { ja: "法人の決算と申告", en: "Corporate", price: "180,000円〜" },
+  { ja: "記帳の代行", en: "Bookkeeping", price: "月 16,500円〜" },
+  { ja: "個人の確定申告", en: "Individual tax return", price: "55,000円〜" },
+  { ja: "法人の決算と申告", en: "Corporate tax return", price: "198,000円〜" },
   {
     ja: "相続のご相談",
     en: "Inheritance",
     price: "初回 30分 無料",
     sub: "その後は、話をうかがってから見積り",
   },
-  { ja: "融資の書類づくり", en: "Loan papers", price: "40,000円〜" },
+  { ja: "融資の書類づくり", en: "Loan documents", price: "44,000円〜" },
 ];
 
 const FLOW = [
   {
     no: "01",
     ja: "お電話かメール",
-    text: "何について聞きたいか、ひとことで大丈夫です。平日の昼間につながります。",
+    text: "何について聞きたいかを、短くお知らせください。電話は平日 9:00〜17:30 に受けています。",
   },
   {
     no: "02",
@@ -101,8 +95,8 @@ const FLOW = [
   },
   {
     no: "04",
-    ja: "お預かり",
-    text: "決まったら、毎月、書類を受け渡す日を一日決めて始めます。",
+    ja: "ご契約と書類のお預かり",
+    text: "ご契約が決まったら、毎月、書類を受け渡す日を決めて始めます。",
   },
 ];
 
@@ -110,7 +104,7 @@ const NEWS = [
   {
     date: "2026-10-01",
     label: "2026.10.01",
-    text: "年末調整の書類の受け付けを、11月10日から始めます。",
+    text: "年末調整の書類は、毎年11月の中ごろから受け付けています。",
   },
   {
     date: "2026-09-16",
@@ -120,7 +114,7 @@ const NEWS = [
   {
     date: "2026-08-20",
     label: "2026.08.20",
-    text: "8月の旧盆の三日間は、事務所をお休みします。",
+    text: "毎年、旧盆の3日間は事務所をお休みしています。",
   },
 ];
 
@@ -132,7 +126,7 @@ export default function MinatoPage() {
 
       <MinatoMenu />
 
-      <main>
+      <div className="mn-main">
         {/* 一番上：港の写真に大きな店名 */}
         <section className="mn-hero" aria-label="みなと税理士事務所">
           <div className="mn-hero__img">
@@ -151,7 +145,7 @@ export default function MinatoPage() {
           </h1>
           <p className="mn-hero__sub">
             みなと税理士事務所
-            <span>MINATO Tax Office ／ 奄美市</span>
+            <span>MINATO Tax Accountant Office ／ 奄美市</span>
           </p>
         </section>
 
@@ -167,7 +161,7 @@ export default function MinatoPage() {
             <div className="mn-story__body" data-rv>
               <p>島で店や船の仕事をしていると、帳簿のことをすぐ聞ける人が、近くにいないことがあります。</p>
               <p>
-                この事務所は、名瀬の港から歩いて五分のところにあります。記帳、申告、決算、相続のご相談まで、税理士ひとりと事務ひとりの、二人で受けています。
+                この事務所は、名瀬の港から歩いて5分のところにあります。記帳、申告、決算、相続のご相談まで、税理士ひとりと事務ひとりの、二人で受けています。
               </p>
               <p>
                 「これは経費になりますか」と電話で聞くだけでもかまいません。わからないことは調べて、確かめてから返事をします。
@@ -177,8 +171,10 @@ export default function MinatoPage() {
           </div>
           <div className="mn-story__foot">
             <div className="mn-story__aside" data-rv>
-              <p>聞きたいことが一つだけでも、電話で受けています。</p>
-              <a href="tel:0997000000">Tel : 0997-00-0000</a>
+              <p>電話には、税理士か事務の者が出ます。</p>
+              <a href="tel:0997000000">
+                <span className="mn-tel-ja">電話</span>0997-00-0000
+              </a>
               <small>平日 9:00〜17:30</small>
             </div>
             <Pic src="story-window" alt="事務所の窓から見える海と、窓辺のマグカップ" className="mn-story__pic" />
@@ -187,10 +183,12 @@ export default function MinatoPage() {
 
         {/* 決めごと */}
         <section className="mn-policy" aria-labelledby="mn-policy-h">
-          <Big className="mn-policy__big">Policy</Big>
-          <h2 id="mn-policy-h" className="mn-sr">
-            事務所の決めごと
-          </h2>
+          <div className="mn-policy__big">
+            <Big>Policy</Big>
+            <h2 id="mn-policy-h" className="mn-service__ja" data-rv>
+              事務所の決めごと
+            </h2>
+          </div>
           <Pic src="hands" alt="木の机で領収書を小さな山に分けている手元" className="mn-policy__pic" />
           <ol className="mn-policy__list">
             <li data-rv>
@@ -267,7 +265,7 @@ export default function MinatoPage() {
                 ))}
               </dl>
               <p className="mn-fee__note" data-rv>
-                ※ 見本のため、金額はすべて例です。税別。
+                ※ 見本のため、金額はすべて例です。表示は消費税込みです。
               </p>
             </div>
           </div>
@@ -298,7 +296,7 @@ export default function MinatoPage() {
         <section className="mn-office" id="office" aria-labelledby="mn-office-h">
           <Big className="mn-office__big">Office</Big>
           <div className="mn-office__wide">
-            <Pic src="office-table" alt="海の見える窓の前の、丸い木のテーブルと二脚の椅子" />
+            <Pic src="office-table" alt="港の見える窓の前の、四角い木のテーブルと2脚の椅子" />
             <div className="mn-office__over" data-rv>
               <h2 id="mn-office-h">窓から港が見える、小さな事務所です。</h2>
               <p>相談の席は一つだけ。ほかのお客さんと顔を合わせずに話せます。</p>
@@ -309,20 +307,20 @@ export default function MinatoPage() {
             <div className="mn-office__text" data-rv>
               <h3>事務所のこと</h3>
               <p>
-                入口は通りに面したガラス戸で、段差は一段だけです。建物の横に、車を二台とめられます。お子さん連れでも、気にせずお入りください。
+                入口は通りに面したガラス戸で、段差は1段だけです。建物の横に、車を2台とめられます。お子さん連れでも、気にせずお入りください。
               </p>
               <p>帳簿や申告書の控えは、お客さんごとの綴りにして、鍵のかかる書庫で保管しています。</p>
             </div>
             <Pic src="office-shelf" alt="紺と灰色の綴りが並ぶ木の棚" className="mn-office__b" />
           </div>
-          <Pic src="desk" alt="帳簿の綴りと電卓、鉛筆が置かれた木の机" className="mn-office__desk" />
+          <Pic src="desk" alt="ノートパソコンと重ねた帳簿、電気スタンドのある窓辺の木の机" className="mn-office__desk" />
         </section>
 
         {/* お知らせ */}
         <section className="mn-news" aria-labelledby="mn-news-h">
           <div className="mn-news__head">
             <Big>News</Big>
-            <h2 id="mn-news-h" className="mn-sr">
+            <h2 id="mn-news-h" className="mn-service__ja mn-news__ja" data-rv>
               お知らせ
             </h2>
           </div>
@@ -340,25 +338,26 @@ export default function MinatoPage() {
         <section className="mn-access" aria-labelledby="mn-access-h">
           <Pic src="foot-sea" alt="夕方の港の防波堤から見た、静かな海と岬" className="mn-access__pic" />
           <div className="mn-access__info" data-rv>
-            <h2 id="mn-access-h">案内</h2>
+            <h2 id="mn-access-h">ご案内</h2>
             <dl>
               <div>
                 <dt>事務所</dt>
                 <dd>みなと税理士事務所</dd>
               </div>
               <div>
+                <dt>税理士</dt>
+                <dd>
+                  ○○ ○○（見本のため伏せています）
+                  <br />
+                  南九州税理士会 所属・登録番号 第000000号（見本）
+                </dd>
+              </div>
+              <div>
                 <dt>住所</dt>
                 <dd>
-                  鹿児島県奄美市（住所は架空）
+                  鹿児島県奄美市（見本のため住所は架空です）
                   <br />
-                  <a
-                    className="mn-link"
-                    href="https://www.google.com/maps/search/?api=1&query=%E5%A5%84%E7%BE%8E%E5%B8%82%E5%90%8D%E7%80%AC"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    地図を開く（見本）
-                  </a>
+                  地図（見本のため省略）
                 </dd>
               </div>
               <div>
@@ -379,23 +378,30 @@ export default function MinatoPage() {
               </div>
               <div>
                 <dt>SNS</dt>
-                <dd>Instagram（準備中）</dd>
+                <dd>Instagram（見本）</dd>
               </div>
             </dl>
           </div>
         </section>
-      </main>
+      </div>
 
       <footer className="mn-foot" id="contact">
         <div className="mn-arch">
           <Big className="mn-big--light mn-arch__big">Contact</Big>
+          <h2 className="mn-arch__h" data-rv>
+            お問い合わせ
+          </h2>
           <p className="mn-arch__lead" data-rv>
             はじめてのご相談も、まずはお電話でひとこと。
           </p>
           <div className="mn-arch__links" data-rv>
-            <a href="tel:0997000000">Tel : 0997-00-0000</a>
-            <a href="mailto:info@example.com">Mail : info@example.com</a>
+            <a href="tel:0997000000">
+              <span className="mn-tel-ja">電話</span>0997-00-0000
+            </a>
           </div>
+          <p className="mn-arch__mail" data-rv>
+            メールでも受け付けています（見本のため宛先は省略）。
+          </p>
         </div>
         <div className="mn-foot__bottom">
           <p className="mn-foot__logo" aria-hidden="true">
@@ -404,14 +410,19 @@ export default function MinatoPage() {
           <nav className="mn-foot__nav" aria-label="フッターの案内">
             {NAV.map((n) => (
               <a key={n.href} href={n.href}>
-                {n.en}
+                <span>{n.ja}</span>
+                <small aria-hidden="true">{n.en}</small>
               </a>
             ))}
           </nav>
           <div className="mn-foot__end">
-            <p>(c) 2026 MINATO Tax Office / sample site by ALPACA</p>
-            <a href="#top">Back to top</a>
+            <p>© 2026 みなと税理士事務所</p>
+            <a href="#top">上へ戻る</a>
           </div>
+          <p className="mn-foot__smp">
+            このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+            <Link href="/#samples">見本の一覧へ戻る</Link>
+          </p>
         </div>
       </footer>
       <Reveal />

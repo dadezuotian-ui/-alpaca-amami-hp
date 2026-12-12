@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./hinata.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
@@ -73,10 +74,10 @@ function Dots({ className = "" }: { className?: string }) {
 }
 
 const SEASONS = [
-  { src: "spring", kigo: "春", month: "4〜5月ごろ", h: "白い花が咲く", t: "枝の先に小さな白い花がつき、畑に甘い香りがします。冬に切りそろえた枝から、新しい葉が伸びる時期です。", alt: "枝先に咲いた白い柑橘の花" },
-  { src: "summer", kigo: "夏", month: "6〜8月ごろ", h: "実を間引く", t: "青い実がたくさんつくので、ひと枝に残す数を決めて摘みます。草刈りと、台風の前の支柱の見回りも夏の仕事です。", alt: "葉のあいだの小さな青い実" },
-  { src: "autumn", kigo: "秋", month: "9〜12月ごろ", h: "少しずつ色づく", t: "秋の終わりから、緑の実が少しずつ橙に変わります。鳥に食べられないよう、網の傷みを直して回ります。", alt: "緑から橙に変わりはじめた実" },
-  { src: "winter", kigo: "冬", month: "1〜3月ごろ", h: "摘んで、箱に詰める", t: "色づいた実から順に、はさみで一つずつ摘みます。家族みんなで箱に詰めて、その日のうちに送り出します。", alt: "かごに入った摘みたてのたんかんを持つ手" },
+  { src: "spring", kigo: "春", month: "3〜4月ごろ", h: "白い花が咲く", t: "枝の先に小さな白い花がつき、畑に甘い香りがします。収穫のあとに切りそろえた枝から、新しい葉が伸びる時期です。", alt: "枝先に咲いた白い柑橘の花" },
+  { src: "summer", kigo: "夏", month: "5〜8月ごろ", h: "実を間引く", t: "青い実がたくさんつくので、ひと枝に残す数を決めて摘みます。草刈りと、台風の前の支柱の見回りも夏の仕事です。", alt: "葉のあいだの小さな青い実" },
+  { src: "autumn", kigo: "秋", month: "9〜1月ごろ", h: "少しずつ色づく", t: "秋の終わりから、緑の実が少しずつだいだい色に変わります。鳥に食べられないよう、網の傷みを直して回ります。", alt: "緑からだいだい色に変わりはじめた実" },
+  { src: "winter", kigo: "冬", month: "2〜3月ごろ", h: "摘んで、箱に詰める", t: "はさみで一つずつ摘んで、家族みんなで箱に詰めます。摘んだ実は、その日のうちに送り出します。", alt: "かごに入った摘みたてのたんかんを持つ手" },
 ];
 
 const BOXES = [
@@ -86,9 +87,9 @@ const BOXES = [
 ];
 
 const NEWS = [
-  { d: "2026-10-01", t: "2026.10.01", c: "ご注文", h: "今季のご予約の受付は12月1日から始めます。" },
+  { d: "2026-10-01", t: "2026.10.01", c: "ご注文", h: "ご予約は、毎年12月1日からお電話で受け付けています。" },
   { d: "2026-09-18", t: "2026.09.18", c: "畑から", h: "台風のあと、畑の木はみんな無事でした。網を張り直しています。" },
-  { d: "2026-08-02", t: "2026.08.02", c: "直売所", h: "直売所は1月の土曜日から開ける予定です。" },
+  { d: "2026-08-02", t: "2026.08.02", c: "直売所", h: "直売所は、毎年2月の最初の土曜日から開けています。" },
 ];
 
 export default function HinataPage() {
@@ -109,7 +110,7 @@ export default function HinataPage() {
         </p>
       </header>
 
-      <main>
+      <div className="hn-main">
         {/* 一番上：白い地に印と縦書きの店名、その下に大きな写真 */}
         <section className="hn-hero" aria-labelledby="hn-h1">
           <Dots />
@@ -143,7 +144,7 @@ export default function HinataPage() {
             <div className="hn-body" data-rv>
               <p>ひなた農園は、奄美大島の日当たりのいい斜面にある、家族でやっている小さなたんかん畑です。</p>
               <p>
-                祖父が植えた木を、父と母が育て、いまは子どもたちも冬の収穫を手伝っています。摘む人と箱に詰める人の顔が見える距離で、ひと箱ずつ送り出しています。
+                祖父が植えた木を父と母が受け継ぎ、いまは私たち夫婦と子どもたちも冬の収穫を手伝っています。摘む人と箱に詰める人の顔が見える距離で、ひと箱ずつ送り出しています。
               </p>
             </div>
           </div>
@@ -167,7 +168,7 @@ export default function HinataPage() {
               FROM OUR FAMILY FARM
             </p>
             <p className="hn-side hn-side--r hn-tate-s" aria-hidden="true">
-              ひなたで育った、たんかん
+              日当たりのいい斜面から
             </p>
             <ol className="hn-cards">
               <li className="hn-card" data-rv>
@@ -207,7 +208,7 @@ export default function HinataPage() {
             </h2>
             <div className="hn-round" data-rv>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${IMG}/fruit.webp`} alt="葉のあいだに実った橙のたんかん" loading="lazy" decoding="async" />
+              <img src={`${IMG}/fruit.webp`} alt="葉のあいだに実ったたんかん" loading="lazy" decoding="async" />
               <svg className="hn-round__leaf" viewBox="0 0 60 40" aria-hidden="true">
                 <path d="M4 34 C 10 10, 36 2, 56 6 C 50 28, 26 40, 4 34 Z" />
                 <path className="hn-round__vein" d="M8 32 C 22 24, 38 14, 52 8" />
@@ -215,16 +216,16 @@ export default function HinataPage() {
             </div>
           </div>
           <div className="hn-body hn-body--c" data-rv>
-            <p>たんかんは、奄美の冬から春にかけて出回る柑橘です。収穫は1月から3月ごろ。</p>
+            <p>たんかんは、奄美の冬から春にかけて出回る柑橘です。収穫は2月から3月ごろです。</p>
             <p>皮は少しかためで、手でむけます。果汁が多いので、むく時はお皿の上がおすすめです。</p>
           </div>
           <ul className="hn-facts">
             <li data-rv>
               <h3>とれる時期</h3>
               <p className="hn-facts__big">
-                1<small>月</small>〜3<small>月</small>
+                2<small>月</small>〜3<small>月</small>
               </p>
-              <p>木の上で色づいた実から順に摘みます。年によって前後します。</p>
+              <p>島のたんかんは、例年2月の初めに出荷が始まります。年によって前後します。</p>
             </li>
             <li data-rv>
               <h3>食べ方</h3>
@@ -250,7 +251,7 @@ export default function HinataPage() {
               <h2 id="hn-year-h" className="hn-h2">
                 畑の1年
               </h2>
-              <p className="hn-year__lead">たんかんの実を摘むのは冬の3か月。残りの季節は、次の冬のための仕事です。</p>
+              <p className="hn-year__lead">たんかんの実を摘むのは、冬の2か月ほどです。残りの季節は、次の冬のための仕事をしています。</p>
             </div>
             <ol className="hn-seasons" aria-label="季節ごとの仕事">
               {SEASONS.map((s, i) => (
@@ -282,7 +283,7 @@ export default function HinataPage() {
           </div>
           <p className="hn-band__txt hn-tate-b" data-rv>
             <span>冬の畑が</span>
-            <span>橙でいっぱいに</span>
+            <span>だいだい色に</span>
             <span>なるころ</span>
           </p>
         </section>
@@ -295,7 +296,7 @@ export default function HinataPage() {
             <h2 id="hn-order-h" className="hn-h2">
               ひと箱ずつ、
               <br />
-              摘んだ順にお送りします
+              摘みたてをお送りします
             </h2>
           </div>
           <div className="hn-ship" data-rv>
@@ -306,11 +307,11 @@ export default function HinataPage() {
               </div>
               <div>
                 <dt>発送</dt>
-                <dd>1月下旬から3月ごろ、ご予約の順に</dd>
+                <dd>2月上旬から3月ごろ、ご予約の順に</dd>
               </div>
               <div>
                 <dt>送料</dt>
-                <dd>地域ごとに別でいただきます</dd>
+                <dd>別にいただきます（地域で変わります）</dd>
               </div>
             </dl>
           </div>
@@ -338,7 +339,7 @@ export default function HinataPage() {
               電話で注文する 0997-00-0000
             </a>
             <span className="hn-btn hn-btn--off" aria-disabled="true">
-              ご注文フォーム（準備中です）
+              ご注文フォーム（見本）
             </span>
           </div>
         </section>
@@ -349,13 +350,13 @@ export default function HinataPage() {
             <div className="hn-stand__txt">
               <p className="hn-label">直売所</p>
               <h2 id="hn-stand-h" className="hn-h3">
-                畑の入り口の、小さな小屋
+                畑の入り口の小屋
               </h2>
               <p>収穫の時期だけ、畑の入り口で直売所を開けています。その朝に摘んだ実を、かごに入れて並べます。</p>
               <dl className="hn-stand__dl">
                 <div>
                   <dt>開いている日</dt>
-                  <dd>1月〜3月の土曜・日曜</dd>
+                  <dd>2月〜3月の土曜・日曜</dd>
                 </div>
                 <div>
                   <dt>時間</dt>
@@ -366,9 +367,7 @@ export default function HinataPage() {
                   <dd>
                     鹿児島県奄美市（見本のため住所は架空です）
                     <br />
-                    <a className="hn-map" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%84%E7%BE%8E%E5%A4%A7%E5%B3%B6" target="_blank" rel="noopener noreferrer">
-                      地図を開く（見本）
-                    </a>
+                    地図（見本のため省略）
                   </dd>
                 </div>
                 <div>
@@ -396,10 +395,11 @@ export default function HinataPage() {
             ))}
           </ul>
         </section>
-      </main>
+      </div>
 
       {/* 案内 */}
-      <footer className="hn-foot" id="access">
+      <footer className="hn-footer">
+      <div className="hn-foot" id="access">
         <div className="hn-foot__blobs" aria-hidden="true">
           {["crate", "spring", "fruit", "harvest"].map((s, i) => (
             <div key={s} className={`hn-blob hn-blob--${i}`}>
@@ -431,9 +431,7 @@ export default function HinataPage() {
                 <dd>
                   鹿児島県奄美市（見本のため住所は架空です）
                   <br />
-                  <a href="https://www.google.com/maps/search/?api=1&query=%E5%A5%84%E7%BE%8E%E5%A4%A7%E5%B3%B6" target="_blank" rel="noopener noreferrer">
-                    地図を開く（見本）
-                  </a>
+                  地図（見本のため省略）
                 </dd>
               </div>
               <div>
@@ -461,9 +459,9 @@ export default function HinataPage() {
             </a>
           </div>
         </div>
-      </footer>
+      </div>
 
-      <section className="hn-end" aria-label="おわりに">
+      <div className="hn-end">
         <Dots />
         <p className="hn-tate hn-end__txt">
           <span>ひなたで</span>
@@ -475,8 +473,13 @@ export default function HinataPage() {
             <Mark key={i} className="hn-mark--row" />
           ))}
         </div>
-        <p className="hn-end__c">© 2026 ひなた農園（見本） sample site by ALPACA</p>
-      </section>
+        <p className="hn-end__c">© 2026 ひなた農園</p>
+        <p className="hn-end__note">
+          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          <Link href="/#samples">見本の一覧へ戻る</Link>
+        </p>
+      </div>
+      </footer>
 
       <HinataNav />
       <Drift />

@@ -1,4 +1,4 @@
-/* 見本サイト amairo（奄美・泥染めの工房）。生成りの地に、焦げ茶の墨色と明朝 */
+/* 見本サイト 泥染め工房 くぐり（奄美・泥染めの工房。クラス名の接頭辞 am- は前の名前のまま）。生成りの地に、焦げ茶の墨色と明朝 */
 .am {
   --paper: #f6f3ee;
   --paper-2: #ece6dc;
@@ -120,8 +120,8 @@
   border-radius: 999px;
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--roman);
-  font-size: 12px;
+  font-family: var(--mincho);
+  font-size: 13px;
   letter-spacing: 0.12em;
   cursor: pointer;
   transition: background 0.4s ease, color 0.4s ease;
@@ -219,7 +219,7 @@
   width: 54px;
   border-left: 1px solid rgba(246, 243, 238, 0.28);
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   transition: transform 0.4s ease;
 }
 .am-btn:hover {
@@ -245,6 +245,12 @@
   grid-template-columns: minmax(0, 1fr) 25%;
   gap: var(--g);
   padding: var(--g);
+}
+/* 右の3枚は左の写真と同じ高さに収める（3枚の方が高く、左下に大きな空きが出ていた・12/12 総点検） */
+.am-hero__main,
+.am-hero__side {
+  height: calc(100svh - var(--g) * 2);
+  min-height: 560px;
 }
 .am-hero__main {
   position: sticky;
@@ -335,8 +341,8 @@
   }
 }
 .am-hero__side {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: var(--g);
 }
 .am a.am-tile {
@@ -345,8 +351,7 @@
 .am-tile {
   position: relative;
   display: block;
-  height: 46svh;
-  min-height: 300px;
+  height: 100%;
   text-decoration: none;
   color: #fff;
   border-radius: 6px;
@@ -398,6 +403,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  font-weight: 400;
   font-size: 14px;
   letter-spacing: 0.14em;
 }
@@ -638,6 +644,12 @@
   letter-spacing: 0.05em;
 }
 .am-dl dt {
+  color: var(--ink-2);
+}
+.am-card__note {
+  margin: -14px 0 26px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   color: var(--ink-2);
 }
 .am-card .am-btn {
@@ -978,10 +990,28 @@
   grid-column: 1 / -1;
   padding-top: 20px;
   border-top: 1px solid rgba(246, 243, 238, 0.16);
-  font-family: var(--roman);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   color: #b9ada0;
+}
+/* 見本であることと、見本の一覧への戻り道 */
+.am-foot__note {
+  grid-column: 1 / -1;
+  margin-top: -28px;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  color: #b9ada0;
+}
+.am-foot__note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -10px 0 -10px 10px;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
 }
 
 /* タブレット */
@@ -1126,7 +1156,7 @@
   }
   .am-steps h3 + p,
   .am-day__item h3 + p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .am-pause {
@@ -1158,7 +1188,7 @@
   }
   .am-dl > div {
     grid-template-columns: 5.5em minmax(0, 1fr);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .am-shop {
@@ -1198,7 +1228,7 @@
     bottom: 10px;
     flex-direction: column;
     gap: 2px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .am-day__head {
@@ -1273,47 +1303,32 @@
     gap: 32px;
     margin-top: 28px;
   }
+  /* GUIDE の下が空かないよう、左の列に GUIDE とリンク、右の列に縦書きを置く（12/12 総点検） */
   .am-guide__l {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+    row-gap: 24px;
   }
-  .am-guide__l {
-    flex-wrap: wrap;
-  }
-  .am-guide__nav {
-    order: 3;
-    width: 100%;
+  .am-guide__l .am-big {
+    grid-column: 1;
+    grid-row: 1;
   }
   .am-guide__tate {
-    height: 260px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: auto;
     font-size: 25px;
-    align-self: auto;
+    align-self: start;
   }
   .am-guide__nav {
-  margin-top: auto;
-}
-.am-guide__nav a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-}
-.am-guide__nav a::after {
-  content: "";
-  width: 18px;
-  height: 1px;
-  margin-left: 14px;
-  background: currentColor;
-  transition: width 0.4s ease;
-}
-.am-guide__nav a:hover::after {
-  width: 34px;
-}
-.am-guide__img {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+  .am-guide__img {
     margin: 0 -12px;
   }
   .am-guide__btns .am-btn {

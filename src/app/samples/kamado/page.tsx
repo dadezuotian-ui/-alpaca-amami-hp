@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import "./kamado.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
@@ -80,26 +81,27 @@ export default function KamadoPage() {
       <SampleNote bg="#2f2d26" fg="#ece8df" font="'Zen Old Mincho', serif" />
       <KamadoMenu />
 
-      <main>
+      {/* 全体の layout が main で包んでいるので、ここは div（12/12 総点検） */}
+      <div>
         {/* 一番上：島の庭と、額に入れた鶏飯 */}
         <section className="km-hero" aria-label="島の食堂 かまど">
           <div className="km-hero__bg" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <picture style={{ display: "contents" }}>
-            {/* スマホは縦の写真（横長を引き伸ばすと粗いため・10/13 総チェック） */}
-            <source media="(max-width: 700px)" srcSet={`${IMG}/hero-sp.webp`} />
-            <img src={`${IMG}/hero-bg.webp`} alt="" />
-          </picture>
+              {/* スマホは縦の写真（横長を引き伸ばすと粗いため・10/13 総チェック） */}
+              <source media="(max-width: 700px)" srcSet={`${IMG}/hero-sp.webp`} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${IMG}/hero-bg.webp`} alt="" />
+            </picture>
           </div>
           <header className="km-head">
             <nav className="km-head__nav" aria-label="ページ内の案内">
               {/* ページの順にそろえる（10/13 総チェック） */}
-              <a href="#concept">Concept</a>
-              <a href="#menu">Menu</a>
-              <a href="#shochu">Shochu</a>
-              <a href="#room">Room</a>
-              <a href="#news">News</a>
-              <a href="#access">Access</a>
+              <a href="#concept">店の考え</a>
+              <a href="#menu">品書き</a>
+              <a href="#shochu">黒糖焼酎</a>
+              <a href="#room">店内</a>
+              <a href="#news">お知らせ</a>
+              <a href="#access">ご案内</a>
             </nav>
             <a className="km-btn" href="tel:0997000000">
               ご予約
@@ -125,16 +127,16 @@ export default function KamadoPage() {
         {/* 店の考え：ぼかした店内の上に文字、小さな写真を散らす */}
         <section className="km-concept" id="concept" aria-labelledby="km-concept-h">
           <div className="km-concept__bg" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 700px)" srcSet={`${IMG}/interior-sp.webp`} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${IMG}/interior.webp`} alt="" loading="lazy" />
-            </picture>
+            {/* 強くぼかすので、スマホも横長の写真のまま（下の「お店の様子」と同じ画像を1回だけ読む・12/12 総点検） */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${IMG}/interior.webp`} alt="" loading="lazy" />
           </div>
           <div className="km-concept__in">
             <Title en="Concept" ja="店の考え" id="km-concept-h" light />
             <p className="km-concept__lead" data-rv>
-              島でとれた物を、島のやり方で。
+              島でとれたものを、
+              <br className="km-sp" />
+              島のやり方で。
             </p>
             {/* 段落ごとに、画面に入ったら1つずつ出す */}
             <div className="km-concept__body">
@@ -150,12 +152,12 @@ export default function KamadoPage() {
               <p data-rv>
                 味つけは、この島の台所で
                 <br />
-                昔から作られてきたやり方にならいました。
+                昔から続くやり方にならっています。
               </p>
               <p data-rv>
-                店の奥のかまどで、毎朝ご飯を炊いています。
+                ご飯は、店の奥のかまどで炊いています。
                 <br />
-                昼も夜も、そのご飯をお出しします。
+                昼と夜、それぞれ炊きたてをお出しします。
               </p>
             </div>
           </div>
@@ -214,8 +216,11 @@ export default function KamadoPage() {
             <ul className="km-dishes">
               {DISHES.map((d, i) => (
                 <li key={d.src} className={`km-dish km-dish--${i + 1}`}>
-                  <Pic src={d.src} alt={d.alt} drift={[0.06, 0.12, 0.09, 0.15][i]} />
-                  <p data-rv>{d.name}</p>
+                  {/* 写真と名前を一緒にずらす。縦に並ぶ2枚は同じ速さにして、ぶつからないようにする（12/12 総点検） */}
+                  <div className="km-dish__in" data-drift={[0.06, 0.12, 0.06, 0.12][i]}>
+                    <Pic src={d.src} alt={d.alt} />
+                    <p data-rv>{d.name}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -238,9 +243,9 @@ export default function KamadoPage() {
                   奄美の島々だけで造られています。
                 </p>
                 <p>
-                  黒糖と米こうじからできる焼酎で、造ってよいのは奄美群島の蔵だけと決められています。黒糖の香りがしますが、蒸留するので甘さは残りません。
+                  黒糖と米こうじからできる焼酎で、造ってよいのは<span className="km-nw">奄美群島</span>の蔵だけと決められています。黒糖の香りがしますが、蒸留するので甘さは残りません。
                 </p>
-                <p>島のいくつかの蔵の物を置いています。ロック、水割り、お湯割りで。</p>
+                <p>島のいくつかの蔵のものを置いています。ロック、水割り、お湯割りで。</p>
                 <p className="km-shochu__price">一杯 600円から（見本）</p>
               </div>
             </div>
@@ -251,9 +256,9 @@ export default function KamadoPage() {
         {/* お店の様子 */}
         <section className="km-room" id="room" aria-labelledby="km-room-h">
           <div className="km-room__head">
-            <Title en="Room" ja="お店の様子" id="km-room-h" />
+            <Title en="Interior" ja="お店の様子" id="km-room-h" />
             <p data-rv>
-              カウンター六席と、卓が四つ。
+              カウンター6席と、テーブルが4つ。
               <br />
               昼は窓からの光だけで足りる、小さな店です。
             </p>
@@ -276,7 +281,7 @@ export default function KamadoPage() {
             </li>
             <li>
               <time dateTime="2026-09-20">2026.09.20</time>
-              <a href="#access">十月の定休日のお知らせ</a>
+              <a href="#access">臨時のお休みは、ここでお知らせします。</a>
             </li>
             <li>
               <time dateTime="2026-09-05">2026.09.05</time>
@@ -284,12 +289,12 @@ export default function KamadoPage() {
             </li>
           </ul>
         </section>
-      </main>
+      </div>
 
       {/* ご案内 */}
       <footer className="km-foot" id="access" aria-labelledby="km-access-h">
         <div className="km-foot__grid">
-          <Pic src="entrance" alt="赤瓦の屋根の下、のれんを掛けた店の入口と石段" className="km-foot__pic" />
+          <Pic src="entrance2" alt="生成りののれんを掛けた店の入口と、手前の石垣" className="km-foot__pic" />
           <div className="km-foot__info">
             <Title en="Access" ja="ご案内" id="km-access-h" />
             <dl data-rv>
@@ -299,11 +304,11 @@ export default function KamadoPage() {
               </div>
               <div>
                 <dt>住所</dt>
-                <dd>鹿児島県奄美市（見本のため架空）</dd>
+                <dd>鹿児島県奄美市（見本のため住所は架空です）</dd>
               </div>
               <div>
                 <dt>地図</dt>
-                <dd>地図を開く（見本）</dd>
+                <dd>地図（見本のため省略）</dd>
               </div>
               <div>
                 <dt>駐車場</dt>
@@ -328,7 +333,7 @@ export default function KamadoPage() {
                 <dd>
                   水曜日
                   <br />
-                  十月は 10月19日（月）・20日（火）もお休みします
+                  臨時のお休みは、お知らせに載せます
                 </dd>
               </div>
               <div>
@@ -354,9 +359,13 @@ export default function KamadoPage() {
             <span>かまど</span>
           </p>
           <a className="km-foot__top" href="#top">
-            Page top
+            上へ戻る
           </a>
-          <p className="km-foot__c">(c) 2026 kamado. sample site by ALPACA</p>
+          <p className="km-foot__c">© 2026 島の食堂 かまど</p>
+          <p className="km-foot__sample">
+            このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+            <Link href="/#samples">見本の一覧へ戻る</Link>
+          </p>
         </div>
       </footer>
       <KamadoDrift />

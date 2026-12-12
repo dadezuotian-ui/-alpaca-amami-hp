@@ -1,125 +1,42 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "@/components/award/aw.css";
-import { JP_FONTS_HREF, gothic, hand, maru, mincho, mono } from "@/components/award/fonts";
+import "@/components/award/awnew.css";
+import { JP_FONTS_HREF } from "@/components/award/fonts";
 import { jp } from "@/components/award/jp";
 import AwHeader from "@/components/award/AwHeader";
 import AwMotion from "@/components/award/AwMotion";
 import AwFaq from "@/components/award/AwFaq";
 import AwForm from "@/components/award/AwForm";
-import AwSlip from "@/components/award/AwSlip";
-import AwServices, { type Service } from "@/components/award/AwServices";
 import AwSamples from "@/components/award/AwSamples";
-import { ByWorry, Co, IfEngaged, IfNamed, WorkNo } from "@/components/award/AwYou";
+import AwMakes from "@/components/award/AwMakes";
+import AwPricing from "@/components/award/AwPricing";
+import AwHero from "@/components/award/AwHero";
+import AwFoot from "@/components/award/AwFoot";
 import { SITE } from "@/lib/site";
 
 /**
- * ALPACA トップ（2026-10 作り直し・award-p2）
- * 方向: 組織表の「IT担当」の空席に ALPACA の名前が入る。生成り・墨・朱の3色、明朝と罫線だけ。DIRECTION.md
- * 文言の正: /root/agents/alpaca-notes/facts/business.md と決定済みの COPY-APPLY-0926.md
+ * ALPACA トップ（2026-12-11 新構成／2026-12-12 改修）
+ * 一番上: 正式なキャッチコピー「ITのこと、まるごと。」（12/12 大地さん確認・facts/business.md「立ち位置・看板」）
+ * その下: 「紙と手作業を減らす、御社専用のツールを作ります。」（12/11）→ 作れるもの6例 → デザイン見本 → 料金
+ * 見た目は award-p2（生成り・墨・朱・明朝と罫線）
  */
 
-const DESC =
-  "ホームページも、システムも、AIの相談も、窓口はひとつ。ホームページ制作（25万円から・税別）、業務システムの開発、会社のIT担当として中に入るIT顧問（月15万円・税別）。鹿児島県奄美市のALPACA。";
-
 export const metadata: Metadata = {
-  title: { absolute: "ALPACA | あなたの仕事の、ベストパートナー。" },
-  description: DESC,
+  title: { absolute: SITE.title },
+  description: SITE.description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "ALPACA | あなたの仕事の、ベストパートナー。",
-    description: DESC,
-    url: "https://alpaca-amami.com",
+    title: SITE.title,
+    description: SITE.description,
+    url: "/",
     siteName: "ALPACA",
     locale: "ja_JP",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "あなたの仕事の、ベストパートナー。ALPACA" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: SITE.ogAlt }],
   },
 };
 
-// 一番上の一文。かたまりごとに折り返し、1つずつ下から出す（言い回しは決定済み・変えない）
-const HERO_LINES = [
-  ["社内に", "IT担当が", "いない会社の、"],
-  ["IT担当に", "なります。"],
-];
-
-// 一番上の「□になります」で入れ替わる言葉。IT担当 は全部をまとめた言葉なので最後に止まる
-const SWAP_WORDS = ["ホームページ担当", "システム担当", "AI担当", "IT担当"];
-
-// 組織表（例）。最後の行の「空席」が消えて ALPACA が入る
-const ROSTER = [
-  { role: "社長", who: "あなた", note: "決める" },
-  { role: "経理", who: "事務の方", note: "お金と書類" },
-  { role: "現場", who: "社員の皆さん", note: "お客さんの前に立つ" },
-];
-
-const WORKS = [
-  {
-    n: "01",
-    id: "web" as const,
-    name: "ホームページ制作",
-    lead: "会社の窓口になるページを作ります。1枚もののLPから、会社案内のサイトまで。",
-    sub: "",
-    scenes: ["ホームページが何年も前のままになっている", "そもそも会社のページがない", "新しいサービスを始めるので、1枚のページで知らせたい"],
-    items: ["LP（1枚のページ）", "コーポレートサイト（会社案内）"],
-    note: "",
-    priceLabel: "料金",
-    price: "25万円から",
-    tax: true,
-  },
-  {
-    n: "02",
-    id: "system" as const,
-    name: "システム開発",
-    lead: "紙とExcelで続けてきた仕事を、その会社のやり方に合わせてシステムにします。",
-    sub: "",
-    items: ["顧客管理", "予約", "受発注", "在庫", "見積もりと請求", "勤怠", "売上の集計"],
-    note: "業種に合わせたものも作ります。",
-    priceLabel: "料金",
-    price: "内容を聞いてお見積もり",
-    tax: false,
-  },
-  {
-    n: "03",
-    id: "komon" as const,
-    name: "IT顧問",
-    lead: "社内のIT担当として、ALPACAが中に入ります。ホームページ、業務の仕組み、AIの使い方、使っているソフトやサービスの困りごとまで、その時に要ることをやります。",
-    sub: "月2回顔を合わせて話します。チャットでいつでも相談できます。",
-    items: ["ホームページのこと", "業務の仕組み", "AIの使い方", "「これだれに聞けば？」の窓口"],
-    note: "",
-    priceLabel: "顧問料",
-    price: "月15万円",
-    tax: true,
-  },
-];
-
-// 社長の困りごと（決定済みの3行）
-// 大きな字で読ませるので、句のかたまりを手で切る（スマホで「でも、」だけの行ができていた）
-const VOICES = [
-  ["「ホームページ、", "何年も", "触ってない」"],
-  ["「ソフトの使い方、", "毎回だれかに", "聞いてる」"],
-  ["「AI、", "気にはなってる」"],
-];
-
-// ALPACAに頼む理由（決定済み）
-const REASONS = [
-  { n: "1", t: "頼む先がひとつで済む", d: "ホームページ、業務のシステム、AIの使い方。別々の業者を探さなくても、ALPACAにまとめて頼めます。" },
-  { n: "2", t: "今のやり方に合わせる", d: "紙やExcelで回している流れを聞いて、そのやり方に合わせて作ります。" },
-  { n: "3", t: "顔を知っている相手に頼める", d: "奄美の会社なら、メールの向こうの知らない業者ではなく、顔を知っている相手に頼めます。※", note: "※ 島外の会社とは、画面ごしでも進められます。" },
-];
-
-// IT顧問の毎月の流れ（決定済み）。困りごとを選んだ人には、先に頼む仕事の進め方に差し替える
-const FLOW = [
-  { n: "01", t: "書き出す", d: "どの作業に毎日何分かかっているか、一緒に書き出します" },
-  { n: "02", t: "分ける", d: "AIに任せる作業と、人が続ける作業を分けます。全部をAIにはしません" },
-  { n: "03", t: "作る", d: "会社専用のAIや、今使っているソフトとつながる仕組みを作ります" },
-  { n: "04", t: "使えるようにする", d: "社員さんが自分で使えるまで付き合います。翌月、何分減ったかを見て、次の作業へ" },
-];
-const FLOW_DOCS = [
-  { t: "聞く", d: "今の見積もりや書類を、だれがどの順で作っているか聞きます" },
-  { t: "決める", d: "システムにする範囲を決めて、見積もりを出します" },
-  { t: "作る", d: "今のやり方に合わせて作ります。途中で画面を見てもらいます" },
-  { t: "使えるようにする", d: "社員さんが自分で使えるまで付き合います" },
-];
+// 見本の下に出す、頼んだ時の進め方（ホームページ）
 const FLOW_HP = [
   { t: "聞く", d: "どんなお客さんに、何を伝えたいかを聞きます" },
   { t: "組み立てる", d: "載せる中身と順番を決めて、見積もりを出します" },
@@ -127,48 +44,26 @@ const FLOW_HP = [
   { t: "公開する", d: "公開した後も、直したい所があれば相談できます" },
 ];
 
-// Our Services のタブの中身（10/4 Q8①）。進め方は紙芝居（Q7③）。IT顧問の流れは facts（会社のIT担当）に合わせた案。10/5 一問一答で「月1回」→「定期的に」・平日返事と保守料込みは載せない
-const SERVICES: Service[] = [
-  { ...WORKS[0], tab: "ホームページ", en: "Websites", flowTitle: "進め方", flow: FLOW_HP },
-  { ...WORKS[1], tab: "システム", en: "Systems", flowTitle: "進め方", flow: FLOW_DOCS },
-  {
-    ...WORKS[2],
-    tab: "IT顧問",
-    en: "Your IT team",
-    flowTitle: "毎月の流れ",
-    flow: [
-      { t: "話す", d: "月2回顔を合わせて、今困っていることを聞きます" },
-      { t: "決める", d: "その月にやることを一緒に決めます。大きいものは何か月かに分けます" },
-      { t: "やる", d: "直す、作る、使い方を教える。チャットの相談にも返事します" },
-      { t: "確認する", d: "使われているかを見て、次の月にやることを考えます" },
-    ],
-  },
-];
-
-// 答えは今のトップの文言のまま（facts/business.md と合わせた物）
 const FAQS = [
-  {
-    q: "何から始めればいい？",
-    a: "まずは話を聞かせてください。最初の相談は無料です。",
-  },
-  { q: "ホームページやシステムだけでも頼める？", a: "頼めます。IT顧問の契約がなくても、ホームページ制作やシステム開発だけでもお受けします。" },
-  { q: "パソコンが苦手な社員さんでも使える？", a: "大丈夫です。社員さんが自分で使えるまで教えます。" },
-  { q: "途中でやめられる？", a: "やめられます。IT顧問に最低契約期間はありません。ただ、3か月以上続けることをおすすめしています。" },
+  { q: "何から始めればいい？", a: "まずは話を聞かせてください。最初の相談は無料です。困っている作業を短く書いてもらえれば、そこから一緒に考えます。" },
+  { q: "ツールを、1つだけでも頼める？", a: "頼めます。プランに入らなくても、ツール制作は1つ15万円（税別）からお受けしています。ホームページの制作も、25万円（税別）からお受けしています。" },
+  { q: "お試しのあとは、どうなる？", a: "お試しは1か月・初回のみ、5万円（税別）です。まず1つ、実際に作って試せます。Excelのひな形や手順書など、サーバーが要らないものはそのままお渡しします。サーバーで動かし続けるツールは、相談・保守プラン（月5万円）か、サーバー維持・保守のみ（月1万円＋実費）に移るか、使わなければ止めるかを選べます。追加の買い取り費用はかかりません。" },
+  { q: "途中でやめたり、プランを変えたりできる？", a: "できます。最低契約期間はなく、プランは月ごとに上げ下げできます。変更や解約は、前の月の末日までにご連絡ください。" },
+  { q: "パソコンが苦手な社員さんでも使える？", a: "大丈夫です。社員さんが自分で使えるようになるまで教えます。" },
+  { q: "パソコンやWi-Fiの調子が悪い時も相談できる？", a: "改善プランと相談・保守プランのお客さんは、不調の原因の確認まで一緒に見ます。修理や部品の交換、大がかりな配線が要る時は、地元の業者さんにおつなぎします。" },
   { q: "奄美以外の会社でも頼める？", a: "頼めます。ふだんは画面ごしで進めます。" },
-  { q: "顧問料のほかにかかる費用は？", a: "AIの利用料が実費でかかる場合があります。" },
 ];
 
-// ALPACAについて: 社長の声（10/6 大地さん「2の方向性」→①）
 const ABOUT_VOICES = [
-  "ホームページの営業時間、だれが直せるの？",
   "この紙の見積もり、どうにかならない？",
+  "毎朝のチェック、機械にやらせられない？",
   "AIって、うちでも使える？",
 ];
 
 const COMPANY: [string, React.ReactNode][] = [
   ["屋号", "ALPACA"],
   ["代表", "作田 大地（さくだ だいち）"],
-  ["事業内容", "IT顧問／システム開発／ホームページ制作"],
+  ["事業内容", "業務ツールの制作・自動化／IT顧問・AIの活用相談／ホームページ制作など"],
   ["所在地", SITE.address],
 ];
 
@@ -185,28 +80,6 @@ function SecHead({ n, title, id }: { n: string; title: React.ReactNode; id: stri
   );
 }
 
-function HandTitle({ text, w, fid }: { text: string; w: number; fid: string }) {
-  // 手書きの英語見出し。画面に入ると一筆ずつ書かれ、そのあと少しぐにゃっと揺れ続ける（AwMotion が is-in を付ける）
-  return (
-    <span className="aw-hand" data-hand>
-      <span className="aw-sr">{text}</span>
-      <svg viewBox={`0 0 ${w} 200`} aria-hidden="true" className="aw-hand__svg" style={{ maxWidth: `${(w / 1000) * 920}px` }}>
-        <defs>
-          <filter id={fid} x="-5%" y="-10%" width="110%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="n">
-              <animate attributeName="baseFrequency" dur="6s" values="0.012;0.02;0.012" repeatCount="indefinite" />
-            </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="7" />
-          </filter>
-        </defs>
-        <text x="8" y="158" className="aw-hand__t" filter={`url(#${fid})`}>
-          {text}
-        </text>
-      </svg>
-    </span>
-  );
-}
-
 function Arrow() {
   return (
     <svg className="aw-arrow" viewBox="0 0 20 12" aria-hidden="true">
@@ -217,7 +90,7 @@ function Arrow() {
 
 export default function Home() {
   return (
-    <div className={`aw ${mincho.variable} ${gothic.variable} ${mono.variable} ${hand.variable} ${maru.variable}`}>
+    <div className="aw aw-jpf">
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="stylesheet" href={JP_FONTS_HREF} precedence="default" />
@@ -227,101 +100,67 @@ export default function Home() {
           __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var c=document.documentElement.classList;c.add('aw-anim');setTimeout(function(){if(!c.contains('aw-js-ok'))c.remove('aw-anim')},6000)}}catch(e){}`,
         }}
       />
-      {/* JavaScript が動かない時は、動かない入力欄を出さない（説明文と組織表はそのまま読める） */}
-      <noscript>
-        <style>{`.aw-ask__label,.aw-ask__field,.aw-ask__note,.aw-ask__skip{display:none}`}</style>
-      </noscript>
       <a href="#work" className="aw-skip">
         本文へ
       </a>
       <AwHeader />
 
-      {/* 一番上（10/4 大地さん決定のファーストビュー A）: 画像生成の決定版をそのまま使う（大地さん「やっぱ画像生成そのまま使うわ」）。
-          文字は画像に入っているので、検索・読み上げ用の同じ文を見えない形で置き、黄色のボタンの所に押せるリンクを重ねる */}
-      <section className="fvimg" aria-labelledby="fv-h">
-        <h1 className="aw-sr" id="fv-h">
-          あなたの仕事の、ベストパートナー。
-        </h1>
-        <p className="aw-sr">ホームページも、システムも、AIの相談も、窓口はひとつ。</p>
-        <picture className="fvimg__pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" srcSet="/images/fv-sp.webp" width={941} height={1672} />
-          <img src="/images/fv-pc.webp" width={1672} height={941} alt="ノートパソコンを抱えて歩く女性と、「あなたの仕事の、ベストパートナー。」の文字" fetchPriority="high" />
-        </picture>
-        <a href="#contact" className="fvimg__cta">
-          <span className="aw-sr">まずは無料で相談する</span>
-        </a>
+      <AwHero />
+
+      {/* 一文: 何をする会社かを、先に言い切る */}
+      <section className="nw-lead">
+        <div className="aw-wrap">
+          <p className="nw-lead__t" data-rise>
+            <span className="aw-ph">紙と手作業を減らす、</span>
+            <br />
+            <span className="aw-ph">御社専用のツールを</span>
+            <br />
+            <span className="aw-ph">作ります。</span>
+          </p>
+          <p className="nw-lead__s" data-rise>
+            {jp("領収書の整理や見積もりづくり、予約の取りまとめ、毎朝のチェックなど、紙やExcelでやってきた仕事を、会社のやり方に合わせたツールにします。毎日の作業の自動化も、AIの使い方の相談も、窓口はひとつです。")}
+          </p>
+        </div>
       </section>
 
-
-      {/* 仕事3つ */}
+      {/* 主役: 作れるもの6例 */}
       <section className="aw-sec aw-work" id="work" aria-labelledby="aw-work-h">
         <div className="aw-wrap">
           <SecHead
             n="01"
             id="aw-work-h"
-            title={<HandTitle text="Our Services" w={1000} fid="aw-hand-w1" />}
+            title={
+              <>
+                <span className="aw-nb">たとえば、</span>
+                <span className="aw-nb">こんなものが作れます</span>
+              </>
+            }
           />
-          <ByWorry
-            as="p"
-            className="aw-work__you"
-            d={null}
-            docs={<>{jp("見積もりや書類づくりに時間がかかるなら、先に頼むのはシステム開発です。")}<Co after="が" />{jp("今使っている紙やExcelの流れを聞いて、そのやり方のままシステムにします。")}</>}
-            hp={<>{jp("ホームページから問い合わせが来ないなら、先に頼むのはホームページ制作です。")}<Co after="が" />{jp("何をしている所か、開いてすぐ分かるページに作り直します。")}</>}
-            ai={<>{jp("AIを何に使えばいいか分からないなら、先に頼むのはIT顧問です。")}<Co after="の" />{jp("仕事を一緒に書き出して、AIに任せる作業を1つずつ決めます。")}</>}
-          />
-          <AwServices services={SERVICES} />
+          <p className="mk-intro">{jp("制作例の画面です。会社名とデータは架空のものです。")}</p>
+          <AwMakes />
         </div>
       </section>
 
-      {/* 制作の見本（架空のお店3つ・10/13 大地さん） */}
+      {/* ホームページのデザイン見本10本（必要な方向け・控えめに） */}
       <section className="aw-sec aw-samples" id="samples" aria-labelledby="aw-samples-h">
         <div className="aw-wrap">
-          {/* 10/13 大地さん「このセクションの1番上に」：画面を先に出し、見出しは画面の横（スマホは下）へ */}
-          <AwSamples flow={FLOW_HP} head={<SecHead n="02" id="aw-samples-h" title={<HandTitle text="Sample Sites" w={1060} fid="aw-hand-w5" />} />} />
+          <AwSamples flow={FLOW_HP} head={<SecHead n="02" id="aw-samples-h" title={
+                  <>
+                    <span className="aw-nb">ホームページの</span>
+                    <span className="aw-nb">デザイン見本</span>
+                  </>
+                } />} />
         </div>
       </section>
 
-      {/* よく聞く話（社長の言葉） */}
-      <section className="aw-sec aw-voice" id="voice" aria-labelledby="aw-voice-h">
+      {/* 料金 */}
+      <section className="aw-sec aw-price" id="price" aria-labelledby="aw-price-h">
         <div className="aw-wrap">
-          <SecHead n="03" id="aw-voice-h" title={<HandTitle text="Sound familiar?" w={1180} fid="aw-hand-w2" />} />
-          <ul className="aw-voice__list">
-            {VOICES.map((v, i) => (
-              <li key={i} className="aw-voice__q" data-voice>
-                {v.map((c) => (
-                  <span key={c} className="aw-ph">
-                    {c}
-                  </span>
-                ))}
-              </li>
-            ))}
-          </ul>
+          <SecHead n="03" id="aw-price-h" title="料金" />
+          <p className="pr-lead">{jp("金額はすべて税別です。最低契約期間はなく、月ごとにプランを上げ下げできます。")}</p>
+          <AwPricing />
         </div>
       </section>
-
-      {/* 頼む理由 */}
-      <section className="aw-sec aw-reason" id="reason" aria-labelledby="aw-reason-h">
-        <div className="aw-wrap">
-          <SecHead n="04" id="aw-reason-h" title="ALPACAに頼む理由" />
-          <ul className="aw-reason__list">
-            {REASONS.map((r) => (
-              <li key={r.n} className="aw-reason__item">
-                <span className="aw-rule" data-line aria-hidden="true" />
-                <div className="aw-reason__in" data-rise>
-                  <p className="aw-reason__n" aria-hidden="true">
-                    {r.n}
-                  </p>
-                  <h3 className="aw-reason__t">{jp(r.t)}</h3>
-                  <p className="aw-reason__d">{jp(r.d)}</p>
-                  {"note" in r && r.note && <p className="aw-reason__note">{jp(r.note)}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-
 
       {/* ALPACAについて */}
       <section className="aw-sec aw-about" id="about" aria-labelledby="aw-about-h">
@@ -330,7 +169,7 @@ export default function Home() {
             <div className="aw-about__mark" data-mark />
           </div>
           <div className="aw-about__body">
-            <SecHead n="05" id="aw-about-h" title="ALPACAについて" />
+            <SecHead n="04" id="aw-about-h" title="ALPACAについて" />
             <h3 className="aw-about__q" data-rise>
               {jp("これ、だれに聞けばいい？")}
             </h3>
@@ -340,7 +179,7 @@ export default function Home() {
               ))}
             </ul>
             <p className="aw-about__txt" data-rise>
-              {jp("ALPACAは、奄美大島で、地元の会社のIT担当として仕事をしています。ホームページも、業務のシステムも、AIの使い方も、ここで引き受けます。")}
+              {jp("ALPACAは、奄美大島で、地元の会社の紙と手作業を減らす仕事をしています。ツール作りも、作業の自動化も、AIの使い方の相談も、ここでお受けします。")}
             </p>
             <p className="aw-about__txt aw-about__txt--end" data-rise>
               {jp("迷ったら、まずALPACAに聞いてください。")}
@@ -361,35 +200,23 @@ export default function Home() {
       {/* よくある質問 */}
       <section className="aw-sec aw-faqsec" id="faq" aria-labelledby="aw-faq-h">
         <div className="aw-wrap aw-faqsec__in">
-          <SecHead n="06" id="aw-faq-h" title="よくある質問" />
+          <SecHead n="05" id="aw-faq-h" title="よくある質問" />
           <AwFaq items={FAQS.map((f) => ({ key: f.q, q: jp(f.q), a: jp(f.a) }))} />
         </div>
       </section>
-
 
       {/* 問い合わせ */}
       <section className="aw-contact" id="contact" aria-labelledby="aw-contact-h">
         <div className="aw-wrap">
           <p className="aw-contact__n" aria-hidden="true">
-            (07)
+            (06)
           </p>
           <h2 className="aw-contact__h" id="aw-contact-h">
-            <span className="aw-nb">
-              <IfNamed no="まずは話を" yes={<><Co after="の話を、" /></>} />
-            </span>
+            <span className="aw-nb">まずは話を</span>
             <span className="aw-nb">聞かせてください。</span>
           </h2>
-          <IfEngaged>
-            <p className="aw-contact__left">
-              <span className="aw-nb">
-                <Co after="のIT担当の仕事は、" />
-              </span>
-              <span className="aw-nb">あと1つ。</span>
-              <span className="aw-nb aw-contact__left-t">話をする</span>
-            </p>
-          </IfEngaged>
           <p className="aw-contact__lead" data-rise>
-            {jp("どの仕事で困っているか、短く書いてもらえれば大丈夫です。相談は無料です。")}
+            {jp("どの仕事で困っているか、短く書いてもらえれば大丈夫です。最初の相談は無料です。ご連絡はいつでもどうぞ。返信は基本1営業日以内です。")}
           </p>
           <div className="aw-contact__grid">
             <div className="aw-contact__direct" data-rise>
@@ -417,39 +244,8 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="aw-foot">
-        {/* 屋号を幅いっぱいに。文字の幅は SVG の textLength で枠にぴったり合わせる */}
-        <div className="aw-wrap">
-          <div className="aw-foot__word" aria-hidden="true">
-            <svg viewBox="0 0 1000 178" data-word>
-              <text x="0" y="160" textLength="1000" lengthAdjust="spacing">
-                ALPACA
-              </text>
-            </svg>
-          </div>
-        </div>
-        <div className="aw-wrap aw-foot__in">
-          <p className="aw-foot__brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/top/logo-mark.webp" alt="" width={240} height={204} className="aw-foot__mark" />
-            <span>ALPACA</span>
-          </p>
-          <ul className="aw-foot__links">
-            <li>
-              <Link href="/privacy">プライバシーポリシー</Link>
-            </li>
-            <li>
-              <Link href="/terms">利用規約</Link>
-            </li>
-            <li>
-              <Link href="/tokushoho">特定商取引法に基づく表記</Link>
-            </li>
-          </ul>
-          <p className="aw-foot__c">&copy; ALPACA</p>
-        </div>
-      </footer>
+      <AwFoot word />
 
-      <AwSlip />
       <AwMotion />
     </div>
   );

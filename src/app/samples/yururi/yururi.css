@@ -2,8 +2,11 @@
 .yr {
   --white: #ffffff;
   --cream: #fbf8f5;
-  --ink: #5f5a5c;
-  --ink-2: #6f696c;
+  --ink: #4d484b;
+  --ink-2: #5c5659;
+  /* 文字に使う藤色・桃色（面の色より一段濃く・12/12 総点検） */
+  --fuji-t: #7a5f9e;
+  --momo-t: #a5647f;
   --line: #e9e4e6;
   --fuji: #9a83b4;
   --momo: #c995aa;
@@ -16,7 +19,7 @@
   color: var(--ink);
   font-family: var(--goth);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2;
   letter-spacing: 0.08em;
   overflow-x: clip;
@@ -56,7 +59,7 @@
 .yr-grad {
   font-family: var(--mincho);
   font-weight: 400;
-  background: linear-gradient(100deg, var(--fuji) 0%, #b38bb0 55%, var(--momo) 100%);
+  background: linear-gradient(100deg, var(--fuji-t) 0%, #95709a 55%, var(--momo-t) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -66,9 +69,9 @@
 .yr-head__en {
   font-family: var(--en);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.2em;
-  color: #a7708c;
+  color: #94607b;
   margin-bottom: 6px;
 }
 .yr-head__ja {
@@ -77,7 +80,7 @@
   font-size: clamp(20px, 1.75vw, 25px);
   letter-spacing: 0.14em;
   line-height: 1.7;
-  background: linear-gradient(100deg, var(--fuji), var(--momo));
+  background: linear-gradient(100deg, var(--fuji-t), var(--momo-t));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -214,7 +217,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 6px 24px rgba(120, 100, 130, 0.12);
-  color: var(--fuji);
+  color: var(--fuji-t);
   font-family: var(--en);
   font-weight: 400;
   font-size: 12px;
@@ -265,7 +268,7 @@
   font-family: var(--mincho);
   font-size: 22px;
   letter-spacing: 0.24em;
-  color: var(--fuji);
+  color: var(--fuji-t);
   text-align: center;
   margin-bottom: 28px;
 }
@@ -286,7 +289,7 @@
   font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.18em;
-  color: var(--momo);
+  color: #94607b;
 }
 .yr-menu ul span {
   font-family: var(--mincho);
@@ -304,7 +307,7 @@
   font-family: var(--en);
   font-size: 20px;
   letter-spacing: 0.12em;
-  color: var(--fuji);
+  color: var(--fuji-t);
   line-height: 1.5;
 }
 .yr-menu__tel small {
@@ -340,6 +343,16 @@
   object-position: 60% 50%;
   animation: yr-zoom 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
 }
+/* 左上の添え書きと左下の院名が白いカーテンに溶けないよう、写真の左側だけ白く薄めに重ねる（12/12 総点検） */
+.yr-hero__img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.6) 26%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(to top, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+}
 @keyframes yr-zoom {
   from {
     transform: scale(1.08);
@@ -352,12 +365,14 @@
   position: relative;
   z-index: 2;
   padding: 72px 0 0 var(--pad);
-  max-width: 420px;
+  max-width: 460px;
   display: grid;
   gap: 22px;
-  font-size: 13.5px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 2;
-  color: #6c6669;
+  color: #3f3a3d;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
   animation: yr-up 1.6s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .yr-hero__lead {
@@ -365,11 +380,13 @@
   font-size: clamp(19px, 1.6vw, 23px);
   letter-spacing: 0.16em;
   line-height: 1.85;
-  background: linear-gradient(100deg, var(--fuji), var(--momo));
+  font-weight: 500;
+  background: linear-gradient(100deg, #6c5192, #94587a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   margin-bottom: 6px;
+  text-shadow: none;
 }
 .yr-hero__logo {
   position: absolute;
@@ -388,15 +405,16 @@
   font-size: clamp(22px, 2.1vw, 30px);
   letter-spacing: 0.32em;
   margin-right: -0.32em;
-  color: #6a6070;
+  color: #4a4052;
+  font-weight: 500;
   line-height: 1.6;
 }
 .yr-hero__sub {
   font-family: var(--en);
   font-weight: 400;
-  font-size: 12.5px;
+  font-size: 13px;
   letter-spacing: 0.3em;
-  color: #5f5763;
+  color: #463e4b;
 }
 @keyframes yr-up {
   from {
@@ -432,11 +450,11 @@
   font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.14em;
-  color: #a7708c;
+  color: #94607b;
 }
 .yr-nav span {
   font-family: var(--mincho);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.14em;
 }
 .yr-nav a:hover {
@@ -469,7 +487,7 @@
   gap: 8px;
   padding: 26px 4px;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 15px;
 }
 .yr-news time {
   font-family: var(--en);
@@ -664,7 +682,7 @@
   margin-top: 14px;
   display: grid;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.85;
 }
 .yr-case__txt li {
@@ -684,7 +702,7 @@
 .yr-case__note {
   margin-top: 90px;
   text-align: center;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 
@@ -713,7 +731,7 @@
   text-align: left;
   display: grid;
   gap: 24px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2.2;
 }
 .yr-about__lead {
@@ -809,10 +827,10 @@
   font-weight: 400;
   font-size: 17px;
   letter-spacing: 0.14em;
-  color: #6a6070;
+  color: #5a5061;
 }
 .yr-flow p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2;
 }
 
@@ -839,7 +857,7 @@
 }
 .yr-price__row dt {
   font-family: var(--mincho);
-  font-size: 16px;
+  font-size: 17px;
   letter-spacing: 0.12em;
   line-height: 1.7;
 }
@@ -847,7 +865,7 @@
   display: block;
   margin-top: 6px;
   font-family: var(--goth);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--ink-2);
 }
@@ -856,20 +874,29 @@
   gap: 4px;
   justify-items: end;
   font-family: var(--mincho);
-  font-size: 16px;
+  font-size: 17px;
   letter-spacing: 0.08em;
   white-space: nowrap;
 }
 .yr-price__row dd em {
   font-style: normal;
   font-family: var(--goth);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-2);
   margin-right: 18px;
 }
+/* 値の文が長い行は、値を項目の下に置く */
+.yr-price__row--wide {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.yr-price__row--wide dd {
+  justify-items: start;
+  white-space: normal;
+}
 .yr-price__memo {
   margin-top: 18px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 .yr-price__card {
@@ -881,7 +908,7 @@
   background: var(--white);
   display: grid;
   gap: 16px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2;
 }
 .yr-price__mark {
@@ -903,7 +930,7 @@
   font-weight: 400;
   font-size: 17px;
   letter-spacing: 0.12em;
-  color: var(--fuji);
+  color: var(--fuji-t);
   line-height: 1.7;
 }
 
@@ -934,11 +961,11 @@
   font-weight: 400;
   font-size: 22px;
   letter-spacing: 0.3em;
-  color: var(--fuji);
+  color: var(--fuji-t);
 }
 .yr-room__tate p {
   font-family: var(--mincho);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.26em;
   padding-top: 3em;
 }
@@ -963,7 +990,7 @@
 }
 .yr-room__grid p {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -991,7 +1018,7 @@
   font-size: clamp(18px, 1.5vw, 21px);
   letter-spacing: 0.14em;
   line-height: 1.9;
-  color: #6a6070;
+  color: #5a5061;
 }
 .yr-staff__list {
   display: grid;
@@ -1001,16 +1028,16 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 .yr-staff__list dd {
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .yr-staff__memo {
   margin-top: 30px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 
@@ -1034,7 +1061,7 @@
   width: 100%;
   border-collapse: collapse;
   text-align: center;
-  font-size: 13px;
+  font-size: 14px;
 }
 .yr-table th,
 .yr-table td {
@@ -1044,12 +1071,12 @@
 }
 .yr-table thead th {
   font-family: var(--mincho);
-  color: #6a6070;
+  color: #5a5061;
   border-bottom-color: #dcd2e2;
 }
 .yr-table tbody th {
   font-family: var(--en);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-align: left;
   white-space: nowrap;
@@ -1058,8 +1085,8 @@
   margin: 0 2px;
 }
 .yr-table td.is-off {
-  color: #857e81;
-  font-size: 13px;
+  color: #6e676a;
+  font-size: 14px;
 }
 .yr-table th,
 .yr-table td {
@@ -1071,7 +1098,7 @@
   animation: yr-today 3.2s ease-in-out infinite alternate;
 }
 .yr-table thead .is-today {
-  color: var(--fuji);
+  color: var(--fuji-t);
   font-weight: 500;
 }
 .yr-table thead .is-today::after {
@@ -1111,7 +1138,7 @@
 .yr-info__notes {
   display: grid;
   gap: 4px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .yr-table {
   padding-top: 20px;
@@ -1166,8 +1193,7 @@
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #6a5a7c;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  margin: 0;
 }
 .yr-info__card {
   position: absolute;
@@ -1181,7 +1207,7 @@
   box-shadow: 0 10px 50px rgba(120, 100, 130, 0.08);
   display: grid;
   gap: 14px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.9;
 }
 .yr [data-rv].yr-info__card {
@@ -1194,15 +1220,15 @@
   font-family: var(--mincho);
   font-size: 19px;
   letter-spacing: 0.22em;
-  color: var(--fuji);
+  color: var(--fuji-t);
   line-height: 1.5;
 }
 .yr-info__sub {
   font-family: var(--en);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.24em;
-  color: #a7708c;
+  color: #94607b;
   margin-top: -12px;
   margin-bottom: 6px;
 }
@@ -1215,12 +1241,12 @@
   font-family: var(--en);
   font-size: 21px;
   letter-spacing: 0.12em;
-  color: var(--fuji);
+  color: var(--fuji-t);
   text-decoration: none;
 }
 .yr-tel small {
-  font-size: 12px;
-  color: #a7708c;
+  font-size: 13px;
+  color: #94607b;
 }
 .yr-info__sns {
   color: var(--ink-2);
@@ -1233,7 +1259,7 @@
   display: grid;
   justify-items: center;
   gap: 18px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 .yr-foot__logo {
@@ -1250,11 +1276,26 @@
 .yr-foot__c {
   font-family: var(--en);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.12em;
   margin-top: 30px;
 }
 
+.yr-foot__smp {
+  font-size: 13px;
+  line-height: 1.9;
+}
+.yr-foot__smp a {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 10px 2px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* ページ内の案内で飛んだ時、見出しが画面のふちに貼りつかないように */
+.yr [id] {
+  scroll-margin-top: 24px;
+}
 .yr-call {
   display: none;
 }
@@ -1282,7 +1323,7 @@
 /* ---------- スマホ ---------- */
 @media (max-width: 760px) {
   .yr {
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
   .yr-pc {
     display: none;
@@ -1315,7 +1356,11 @@
     order: 1;
     padding: 26px 24px 32px;
     gap: 14px;
-    font-size: 13px;
+    font-size: 14px;
+    text-shadow: none;
+  }
+  .yr-hero__img::after {
+    display: none;
   }
   .yr-hero__logo {
     position: static;
@@ -1621,7 +1666,7 @@
     padding: 12px 2px;
   }
   .yr-table table {
-    font-size: 12px;
+    font-size: 13px;
   }
   .yr-table tbody th {
     font-size: 12px;

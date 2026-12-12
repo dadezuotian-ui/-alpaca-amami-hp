@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./yuigi.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
 import YuigiMotion from "./YuigiMotion";
+import YuigiMenu from "./YuigiMenu";
 
 // 見本サイト③：奄美の工務店（架空）。お手本は はだしの家（並べ方と余白の物差しだけ・写真と文は全部こちらで作った）
 export const metadata: Metadata = {
@@ -55,9 +57,16 @@ const POINTS = [
   },
   {
     n: "03",
-    t: "潮と白蟻に強い材料",
-    d: "海の近くでは、さびにくい金物と、白蟻に強い木を選びます。建てたあとの点検も、毎年うかがいます。",
+    t: "潮風とシロアリに強い材料",
+    d: "海の近くでは、さびにくい金物と、シロアリに強い木を選びます。建てたあとも、毎年点検にうかがいます。",
   },
+];
+
+const NAV = [
+  { href: "#about", ja: "私たちのこと", en: "About" },
+  { href: "#features", ja: "家づくり", en: "Features" },
+  { href: "#case", ja: "施工例", en: "Case" },
+  { href: "#news", ja: "お知らせ", en: "News" },
 ];
 
 const CASES = [
@@ -100,39 +109,44 @@ export default function YuigiPage() {
           <span>結木工務店</span>
         </a>
         <nav aria-label="ページ内の案内" className="yg-nav">
-          <a href="#about">About</a>
-          <a href="#features">Features</a>
-          <a href="#case">Case</a>
-          <a href="#news">News</a>
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} className="yg-nav__link">
+              {n.ja}
+            </a>
+          ))}
           <a href="#contact" className="yg-nav__cta">
-            Contact
+            ご相談
           </a>
+          <YuigiMenu links={NAV} />
         </nav>
       </header>
 
-      <main>
+      <div className="yg-main">
         <section className="yg-hero" aria-label="結木工務店">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <picture style={{ display: "contents" }}>
             {/* スマホは縦の写真（横長を引き伸ばすと粗いため・10/13 総チェック） */}
             <source media="(max-width: 700px)" srcSet={`${IMG}/hero-sp.webp`} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${IMG}/hero.webp`} alt="山を背にした、軒の深い木の平屋" className="yg-hero__img" />
           </picture>
           <div className="yg-hero__copy">
             <p className="yg-hero__en">Live with the wind.</p>
-            <h1 className="yg-hero__ja">風と暮らす、奄美の木の家。</h1>
+            <h1 className="yg-hero__ja">
+              風と暮らす、
+              <br />
+              奄美の木の家。
+            </h1>
           </div>
         </section>
 
         <section className="yg-about" id="about" aria-labelledby="yg-about-h">
           <div className="yg-about__head" data-rv>
-            <Label en="About" />
+            <Label en="About" ja="私たちのこと" />
             <h2 id="yg-about-h" className="yg-h2">
-              A house that holds
+              台風の夜も、
               <br />
-              through the typhoon.
+              いつもどおりに眠れる家を。
             </h2>
-            <p className="yg-sub">台風の夜も、いつもどおりに眠れる家を。</p>
           </div>
           <Ph src="eaves" alt="深い軒の裏と太い垂木" className="yg-about__p1" />
           <Ph src="hands" alt="かんなで木を削る大工の手" className="yg-about__p2" />
@@ -146,11 +160,10 @@ export default function YuigiPage() {
 
         <section className="yg-points" id="features" aria-labelledby="yg-points-h">
           <div className="yg-points__head" data-rv>
-            <Label en="Features" />
+            <Label en="Features" ja="家づくり" />
             <h2 id="yg-points-h" className="yg-h2 yg-h2--sm">
-              Our Commitments
+              家づくりで決めている三つのこと
             </h2>
-            <p className="yg-sub">3つのこだわり</p>
           </div>
           <Ph src="window" alt="風で揺れるカーテンと木の格子窓" className="yg-points__ph" />
           <ol className="yg-points__list">
@@ -181,7 +194,7 @@ export default function YuigiPage() {
                 <span className="yg-nw" data-nowrap>
                   ひと続きになる
                 </span>
-                平屋です。三十坪前後から、
+                平屋です。三十坪ほどから、
                 <span className="yg-nw" data-nowrap>
                   暮らし方に
                 </span>
@@ -196,11 +209,10 @@ export default function YuigiPage() {
         <section className="yg-case" id="case" aria-labelledby="yg-case-h">
           <div className="yg-case__head" data-rv>
             <Label en="Case" ja="施工例" />
-            <p className="yg-case__lead" id="yg-case-h">
-              Houses we built,
-              <br />
-              and the families living there.
-            </p>
+            <h2 id="yg-case-h" className="yg-sr">
+              施工例
+            </h2>
+            <p className="yg-case__lead">これまでに建てた家から、六棟をご紹介します。</p>
           </div>
           <ul className="yg-case__grid">
             {CASES.map((c) => (
@@ -229,7 +241,7 @@ export default function YuigiPage() {
 
         <section className="yg-news" id="news" aria-labelledby="yg-news-h">
           <div data-rv>
-            <Label en="News" />
+            <Label en="News" ja="お知らせ" />
             <h2 id="yg-news-h" className="yg-sr">
               お知らせ
             </h2>
@@ -249,7 +261,7 @@ export default function YuigiPage() {
             </li>
             <li data-rv>
               <div className="yg-news__row">
-                <span>11月の土日に、完成見学会をひらきます</span>
+                <span>完成見学会の日程は、決まりしだいこちらでお知らせします</span>
                 <time dateTime="2026-09-05">2026.09.05</time>
               </div>
             </li>
@@ -257,9 +269,12 @@ export default function YuigiPage() {
         </section>
 
         <section className="yg-contact" id="contact" aria-labelledby="yg-contact-h">
-          <p className="yg-contact__small">Call us</p>
-          <a href="tel:0997000000" className="yg-contact__big" id="yg-contact-h">
-            Get in Touch
+          <h2 className="yg-sr" id="yg-contact-h">
+            ご相談
+          </h2>
+          <p className="yg-contact__small">Contact</p>
+          <a href="tel:0997000000" className="yg-contact__big">
+            電話で相談する
             <span aria-hidden="true" className="yg-contact__ring">
               <span className="yg-contact__arrow">↗</span>
             </span>
@@ -270,7 +285,7 @@ export default function YuigiPage() {
           </a>
           <p className="yg-contact__hours">受付 8:00〜17:00（日曜休み）</p>
         </section>
-      </main>
+      </div>
 
       <footer className="yg-foot">
         <div className="yg-foot__l">
@@ -281,36 +296,26 @@ export default function YuigiPage() {
           <p>
             鹿児島県奄美市（見本のため住所は架空です）
             <br />
-            <a
-              className="yg-foot__map"
-              href="https://www.google.com/maps/search/?api=1&query=%E5%A5%84%E7%BE%8E%E5%B8%82"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              地図を開く（見本）
-            </a>
+            地図（見本のため省略）
             <br />
             <a href="tel:0997000000" className="yg-foot__tel">tel 0997-00-0000</a> ／ 8:00〜17:00（日曜休み）
           </p>
         </div>
         <ul className="yg-foot__nav">
+          {NAV.map((n) => (
+            <li key={n.href}>
+              <a href={n.href}>{n.ja}</a>
+            </li>
+          ))}
           <li>
-            <a href="#about">About</a>
-          </li>
-          <li>
-            <a href="#features">Features</a>
-          </li>
-          <li>
-            <a href="#case">Case</a>
-          </li>
-          <li>
-            <a href="#news">News</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
+            <a href="#contact">ご相談</a>
           </li>
         </ul>
-        <p className="yg-foot__c">© 2026 Yuigi Komuten — sample site by ALPACA</p>
+        <p className="yg-foot__c">© 2026 結木工務店</p>
+        <p className="yg-foot__sample">
+          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          <Link href="/#samples">見本の一覧へ戻る</Link>
+        </p>
       </footer>
       <Reveal />
       <YuigiMotion />

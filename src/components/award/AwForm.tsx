@@ -1,34 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { SITE } from "@/lib/site";
-import { useYou, WORRIES } from "./store";
 import HoneypotField, { readHoneypot } from "@/components/ui/HoneypotField";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-/** 問い合わせフォーム（送り先は今の /api/contact のまま） */
+/** 問い合わせフォーム（送り先は /api/contact）。文字数の上限は API 側（名前100・メール200・本文5000）より少し手前で止める */
 export default function AwForm() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [err, setErr] = useState("");
-  // 一番上で入れてもらった社名と困りごとを、手で書き換えていない欄にだけ入れておく
-  const you = useYou();
-  const touched = useRef({ name: false, message: false });
-  useEffect(() => {
-    const msg = WORRIES.find((w) => w.id === you.worry)?.msg ?? "";
-    setForm((f) => ({
-      ...f,
-      name: touched.current.name ? f.name : you.name,
-      message: touched.current.message ? f.message : msg,
-    }));
-  }, [you.name, you.worry]);
-  const filled = (!touched.current.name && !!you.name) || (!touched.current.message && !!you.worry);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setErr("お名前、メール、ご相談の内容を入れてください。");
+      setErr("お名前・メールアドレス・ご相談の内容をご入力ください。");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
@@ -48,6 +35,12 @@ export default function AwForm() {
           message: `[トップページからのお問い合わせ]\n\n${form.message}`,
         }),
       });
+      if (res.status === 429) {
+        // 短い時間に何度も送った時（回数制限）
+        setStatus("idle");
+        setErr("送信が続いたため、いったん止めています。少し時間をおいてから、もう一度お試しください。");
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus("done");
     } catch {
@@ -66,13 +59,6 @@ export default function AwForm() {
   return (
     <form className="aw-form" onSubmit={onSubmit} noValidate data-rise>
       <HoneypotField />
-      {filled && (
-        <p className="aw-form__pre">
-          <span className="aw-nb">上で入力いただいた内容が</span>
-          <span className="aw-nb">入っています。</span>
-          <span className="aw-nb">書き直しもできます。</span>
-        </p>
-      )}
       <label className="aw-form__f">
         <span className="aw-form__l">お名前（会社名）</span>
         <input
@@ -80,21 +66,20 @@ export default function AwForm() {
           type="text"
           autoComplete="name"
           placeholder="山田 太郎（山田商店）"
+          maxLength={100}
           value={form.name}
-          onChange={(e) => {
-            touched.current.name = true;
-            setForm({ ...form, name: e.target.value });
-          }}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
         />
       </label>
       <label className="aw-form__f">
-        <span className="aw-form__l">メール</span>
+        <span className="aw-form__l">メールアドレス</span>
         <input
           className="aw-form__i"
           type="email"
           autoComplete="email"
           inputMode="email"
           placeholder="taro@example.com"
+          maxLength={200}
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
         />
@@ -105,11 +90,9 @@ export default function AwForm() {
           className="aw-form__i aw-form__ta"
           rows={4}
           placeholder="例：見積書づくりに毎週半日かかっている"
+          maxLength={4000}
           value={form.message}
-          onChange={(e) => {
-            touched.current.message = true;
-            setForm({ ...form, message: e.target.value });
-          }}
+          onChange={(e) => setForm({ ...form, message: e.target.value })}
         />
       </label>
       {err && (
@@ -119,7 +102,7 @@ export default function AwForm() {
       )}
       {status === "error" && (
         <p className="aw-form__err" role="alert">
-          送れませんでした。お手数ですが {SITE.contact.email} か {SITE.contact.tel} へご連絡ください。
+          送信できませんでした。お手数ですが {SITE.contact.email} か {SITE.contact.tel} へご連絡ください。
         </p>
       )}
       <button type="submit" className="aw-btn aw-btn--paper aw-form__send" disabled={status === "sending"}>

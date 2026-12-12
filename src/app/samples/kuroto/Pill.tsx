@@ -19,13 +19,23 @@ export function Pill({
   href,
   seed = 0,
   big = false,
+  headingId,
 }: {
   children: React.ReactNode;
   href?: string;
   seed?: number;
   big?: boolean;
+  /** 渡すと札そのものを h2 にする（見出しの札） */
+  headingId?: string;
 }) {
   const cls = `kt-pill ${big ? "kt-pill--big" : ""}`;
+  if (headingId)
+    return (
+      <h2 className={`${cls} kt-pill--h`} id={headingId}>
+        <PillShape seed={seed} />
+        <span>{children}</span>
+      </h2>
+    );
   if (href)
     return (
       <a className={cls} href={href}>

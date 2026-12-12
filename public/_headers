@@ -1,3 +1,11 @@
 # ファイル名にハッシュが付く Next.js の静的ファイルは中身が変わらないので、1年・再確認なしで持たせる
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# 画像は同じ名前のまま差し替えることがあるので、1日だけ持たせる（毎回の再確認をなくす）
+/images/*
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
+/samples/*
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff

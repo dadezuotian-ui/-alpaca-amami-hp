@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./yururi.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
@@ -7,7 +8,8 @@ import { YR_LINKS } from "./links";
 import YururiMotion from "./YururiMotion";
 
 // 見本サイト：奄美市の町の整骨院（架空）。お手本は 桔梗が丘整骨院（並べ方・余白・写真の散らし方の物差しだけ・写真と文は全部こちらで作った）
-// 医療の広告の決まりに合わせて、効果・体験談・比較・順位は書かない
+// 柔道整復の広告の決まり（厚労省 あはき・柔整広告ガイドライン）に合わせて、効果・体験談・比較・順位は書かない。
+// 「診」の字（休診・問診など）と「整体」は使わない。保険の話は「骨折・脱臼は応急の手当てを除いて医師の同意が要る」を必ず添える（12/12 総点検）
 export const metadata: Metadata = {
   title: "ゆるり整骨院（見本）",
   description: "ALPACA が作ったホームページの見本。奄美大島にある架空の整骨院のサイトです。",
@@ -55,8 +57,8 @@ function Wave({ flip = false }: { flip?: boolean }) {
 }
 
 const NEWS = [
-  { date: "2026-10-06", label: "2026.10.06", text: "10月24日（土）は院内の研修のため、休診とします。" },
-  { date: "2026-10-02", label: "2026.10.02", text: "11月3日（火・文化の日）は休診です。" },
+  { date: "2026-10-06", label: "2026.10.06", text: "施術中は電話に出られないことがあります。その時は、こちらから折り返します。" },
+  { date: "2026-10-02", label: "2026.10.02", text: "土曜日は、午前のみ13:00まで受け付けています。午後はお休みです。" },
   { date: "2026-09-10", label: "2026.09.10", text: "待合の椅子を、座面の高いものに替えました。" },
 ];
 
@@ -88,24 +90,25 @@ const CASES = [
 ];
 
 const FLOW = [
-  { n: "01", h: "受付", t: "保険証をお持ちの方は、受付でお出しください。はじめての方には、問診票を書いていただきます。" },
-  { n: "02", h: "お話を聞く", t: "いつから、どんな時に痛むのか。座ったまま話を聞き、動かしにくい向きを一緒に確かめます。" },
-  { n: "03", h: "施術", t: "何をするかを先にお話しし、うなずいてもらってから始めます。途中で痛い時は、すぐに止めます。" },
+  { n: "01", h: "受付", t: "保険を使う方は、マイナ保険証か資格確認書を受付でお出しください。はじめての方には、痛む場所やいつからかを用紙に書いていただきます。" },
+  { n: "02", h: "お話をうかがう", t: "いつから、どんな時に痛むのか。座ったままお話をうかがい、動かしにくい向きを一緒に確かめます。" },
+  { n: "03", h: "施術", t: "何をするかを先にお話しし、納得していただいてから始めます。途中で痛い時は、すぐに止めます。" },
   { n: "04", h: "お会計と次の相談", t: "次に来る目安と、家での過ごし方を一つだけお伝えします。次の予約はその場でも電話でも取れます。" },
 ];
 
-const PRICE = [
+const PRICE: { h: string; note: string; rows: string[][]; wide?: boolean }[] = [
   {
     h: "保険での施術",
-    note: "けがによる痛み（ねんざ・打撲・肉ばなれなど）。はじめての方も、こちらの料金です",
-    rows: [["自己負担", "保険証の割合による"]],
+    wide: true,
+    note: "原因のはっきりしたけが（ねんざ・打撲・肉ばなれなど）。初回もこちらです",
+    rows: [["自己負担", "負担割合（1〜3割）に応じた額"]],
   },
   {
-    h: "保険外：はじめての方の問診と施術",
-    note: "保険の対象にならない痛みやこわばりで、はじめて来られた方。お話と確認に時間をとります",
+    h: "保険外の初回",
+    note: "保険の対象にならない痛みやこわばりで、はじめて来られた方。お話をうかがう時間を含みます",
     rows: [["約60分", "4,400円"]],
   },
-  { h: "保険外：ほぐし整体", note: "保険の対象にならない肩や腰のこわばりに", rows: [["30分", "3,300円"], ["60分", "5,500円"]] },
+  { h: "保険外の施術（2回目から）", note: "保険の対象にならない肩や腰のこわばりに", rows: [["30分", "3,300円"], ["60分", "5,500円"]] },
   { h: "テーピング", note: "施術のあと、ご希望があれば", rows: [["1か所", "550円"]] },
 ];
 
@@ -137,12 +140,12 @@ export default function YururiPage() {
             <br />
             ひとりずつ、時間をとって
             <br />
-            お話を聞きます。
+            お話をうかがいます。
           </p>
           <p>
             仕事帰りに寄れるよう、
             <br />
-            月・火・水・金は夜七時半まで
+            月・火・水・金は夜7時半まで
             <br />
             受け付けています。
           </p>
@@ -166,7 +169,7 @@ export default function YururiPage() {
         </ul>
       </nav>
 
-      <main>
+      <div className="yr-main">
         {/* お知らせ */}
         <section className="yr-news" id="yr-news" aria-labelledby="yr-news-h">
           <h2 id="yr-news-h" className="yr-grad" data-rv>
@@ -187,7 +190,7 @@ export default function YururiPage() {
         <section className="yr-intro" aria-labelledby="yr-intro-h">
           <div className="yr-float" aria-hidden="true">
             <Pic src="exterior" alt="" className="yr-f yr-f1" />
-            <Pic src="leaves" alt="" className="yr-f yr-f3" />
+            <Pic src="towels" alt="" className="yr-f yr-f3" />
             <Pic src="taping" alt="" className="yr-f yr-f6" />
           </div>
           <div className="yr-intro__tate" data-rv>
@@ -229,6 +232,8 @@ export default function YururiPage() {
               ))}
             </ul>
             <p className="yr-case__note" data-rv>
+              肩こりや疲れによる重さなど、けがでない症状は保険の対象にならず、保険外の施術になります。
+              <br className="yr-pc" />
               けがの程度や痛みの出方によっては、整形外科などの受診をおすすめすることがあります。
               <br className="yr-pc" />
               その時は、近くの医療機関をご案内します。
@@ -293,7 +298,7 @@ export default function YururiPage() {
             <Head en="Price" ja="料金について" id="yr-price-h" />
             <dl className="yr-price__list" data-rv>
               {PRICE.map((p) => (
-                <div key={p.h} className="yr-price__row">
+                <div key={p.h} className={`yr-price__row ${p.wide ? "yr-price__row--wide" : ""}`}>
                   <dt>
                     {p.h}
                     <small>{p.note}</small>
@@ -312,7 +317,7 @@ export default function YururiPage() {
             <p className="yr-price__memo" data-rv>
               料金は税込です。いずれも見本のための架空の料金です。
               <br />
-              保険が使えるかどうかは、お話を聞いたうえで、施術の前にお伝えします。
+              保険外の施術は、何をするかと料金を、始める前にお伝えします。
             </p>
           </div>
           <aside className="yr-price__card" data-rv aria-labelledby="yr-ins-h">
@@ -321,10 +326,10 @@ export default function YururiPage() {
             </span>
             <h3 id="yr-ins-h">保険の取り扱いについて（見本）</h3>
             <p>
-              ねんざ・打撲・挫傷（肉ばなれ）など、けがによる痛みには健康保険が使える場合があります。骨折・脱臼は、応急の手当てのあと医師の同意が必要です。
+              骨折・脱臼・打撲・ねんざ・挫傷（肉ばなれ）など、原因のはっきりしたけがには、健康保険が使えます。骨折・脱臼は、応急の手当てを除いて、医師の同意が必要です。
             </p>
             <p>
-              毎日の疲れや、はっきりした原因のない肩こりは、保険の対象になりません。どちらに当たるかは、お話を聞いたうえで受付でご説明します。
+              毎日の疲れや、はっきりした原因のない肩こり・腰の重さは、保険の対象になりません。保険が使えるかどうかは、お話をうかがったうえで、施術の前にご説明します。
             </p>
           </aside>
         </section>
@@ -420,13 +425,17 @@ export default function YururiPage() {
                           "休"
                         ) : i === 5 ? (
                           <>
-                            <span className="yr-dot" aria-label="受付（13:00まで）" />
+                            <span className="yr-dot" aria-hidden="true" />
+                            <span className="yr-sr">受付（13:00まで）</span>
                             <sup className="yr-kome" aria-hidden="true">
                               ※
                             </sup>
                           </>
                         ) : (
-                          <span className="yr-dot" aria-label="受付" />
+                          <>
+                            <span className="yr-dot" aria-hidden="true" />
+                            <span className="yr-sr">受付</span>
+                          </>
                         )}
                       </td>
                     ))}
@@ -437,7 +446,14 @@ export default function YururiPage() {
                     </th>
                     {PM.map((m, i) => (
                       <td key={i} data-col={i} className={m === "休" ? "is-off" : ""}>
-                        {m === "休" ? "休" : <span className="yr-dot" aria-label="受付" />}
+                        {m === "休" ? (
+                          "休"
+                        ) : (
+                          <>
+                            <span className="yr-dot" aria-hidden="true" />
+                            <span className="yr-sr">受付</span>
+                          </>
+                        )}
                       </td>
                     ))}
                   </tr>
@@ -470,14 +486,7 @@ export default function YururiPage() {
                 <path className="yr-map__pin" d="M430 168 c -14 0 -24 10 -24 23 c 0 17 24 37 24 37 s 24 -20 24 -37 c 0 -13 -10 -23 -24 -23 z" />
                 <circle cx="430" cy="191" r="7" fill="#fff" />
               </svg>
-              <a
-                className="yr-map__link"
-                href="https://www.google.com/maps/search/?api=1&query=%E5%A5%84%E7%BE%8E%E5%B8%82"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                地図を開く（見本）
-              </a>
+              <p className="yr-map__link">地図（見本のため省略）</p>
             </div>
             <div className="yr-info__card" data-rv>
               <p className="yr-info__name">ゆるり整骨院</p>
@@ -496,7 +505,7 @@ export default function YururiPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       <footer className="yr-foot">
         <a href="#top" className="yr-foot__logo">
@@ -507,7 +516,11 @@ export default function YururiPage() {
           <br className="yr-sp" />
           施術の内容は、からだの状態によって変わります。
         </p>
-        <p className="yr-foot__c">(c) 2026 yururi seikotsuin / sample site by ALPACA</p>
+        <p className="yr-foot__c">© 2026 ゆるり整骨院</p>
+        <p className="yr-foot__smp">
+          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          <Link href="/#samples">見本の一覧へ戻る</Link>
+        </p>
       </footer>
       {/* スマホで画面の下に付いてくる電話ボタン */}
       <a className="yr-call" href="tel:0997000000">

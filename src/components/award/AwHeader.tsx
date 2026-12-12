@@ -3,23 +3,27 @@
 import { useEffect, useRef, useState } from "react";
 
 const NAV = [
-  { href: "#work", label: "仕事" },
+  { href: "#work", label: "作れるもの" },
+  { href: "#price", label: "料金" },
   { href: "#about", label: "ALPACAについて" },
   { href: "#faq", label: "よくある質問" },
 ];
 
 // 今読んでいる節の名前（ロゴの横に出す）
 const SECTIONS: [string, string][] = [
-  ["work", "仕事"],
-  ["voice", "困りごと"],
-  ["reason", "頼む理由"],
+  ["work", "作れるもの"],
+  ["samples", "デザイン見本"],
+  ["price", "料金"],
   ["about", "ALPACAについて"],
   ["faq", "よくある質問"],
   ["contact", "お問い合わせ"],
 ];
 
-/** 下へ読む時は隠れ、上へ戻ると出るヘッダー。一番上では線なし。ロゴの横に今の節の名前 */
-export default function AwHeader() {
+/**
+ * 下へ読む時は隠れ、上へ戻ると出るヘッダー。一番上では線なし。ロゴの横に今の節の名前。
+ * base: トップ以外（法務ページ）から使う時は "/" を渡す。リンクが「/#work」のようにトップの節へ飛ぶ
+ */
+export default function AwHeader({ base = "" }: { base?: string }) {
   const [hidden, setHidden] = useState(false);
   const [top, setTop] = useState(true);
   const last = useRef(0);
@@ -65,7 +69,7 @@ export default function AwHeader() {
     <>
     <header className={`aw-head ${hidden && !menu ? "is-hidden" : ""} ${top ? "is-top" : ""} ${cur ? "has-now" : ""}`} onFocus={() => setHidden(false)}>
       <div className="aw-wrap aw-head__in">
-        <a href="#" className="aw-head__logo" aria-label="ALPACA　一番上へ">
+        <a href={base || "#"} className="aw-head__logo" aria-label={base ? "ALPACA　トップページへ" : "ALPACA　一番上へ"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/top/logo-mark.webp" alt="" width={240} height={204} />
           <span>ALPACA</span>
@@ -81,14 +85,14 @@ export default function AwHeader() {
           <ul>
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className={cur === n.href.slice(1) ? "is-on" : ""}>
+                <a href={`${base}${n.href}`} className={cur === n.href.slice(1) ? "is-on" : ""}>
                   {n.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <a href="#contact" className="aw-head__cta" onClick={() => setMenu(false)}>
+        <a href={`${base}#contact`} className="aw-head__cta" onClick={() => setMenu(false)}>
           相談する
         </a>
         <button
@@ -112,7 +116,7 @@ export default function AwHeader() {
         <ol>
           {SECTIONS.map(([id, label], i) => (
             <li key={id} style={{ transitionDelay: `${0.05 + i * 0.04}s` }}>
-              <a href={`#${id}`} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}>
+              <a href={`${base}#${id}`} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}>
                 <span className="aw-menu__n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="aw-menu__t">{label}</span>
               </a>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./isago.css";
 import SampleNote from "../SampleNote";
 import Reveal from "../Reveal";
@@ -51,7 +52,7 @@ function Reserve() {
       <svg viewBox="0 0 200 14" aria-hidden="true">
         <path pathLength={1} d="M0 9 C 20 2, 34 2, 52 8 S 86 14, 104 7 S 140 1, 160 7 S 188 12, 200 6" />
       </svg>
-      reserve <span aria-hidden="true">›</span>
+      ご予約 <span aria-hidden="true">›</span>
     </a>
   );
 }
@@ -70,9 +71,12 @@ export default function IsagoPage() {
         </div>
       </header>
 
-      <main>
+      <div>
         {/* 一番上：浜の4枚 */}
-        <section className="ig-hero" aria-label="isago の浜">
+        <section className="ig-hero" aria-labelledby="ig-h1">
+          <h1 id="ig-h1" className="ig-sr">
+            isago（砂子）　奄美大島・北の浜の宿
+          </h1>
           <Img src="h1-beach" alt="朝の白い砂浜と、うすい水色の浅瀬" className="ig-sq" />
           <Img src="h2-adan" alt="しずくの付いたアダンの葉" className="ig-sq" />
           <Img src="h3-sky" alt="曇り空を横切るサギ" className="ig-sq" />
@@ -80,7 +84,7 @@ export default function IsagoPage() {
             <Img src="h4-wave" alt="白い砂を洗う波" className="ig-drift" />
             <div className="ig-card" data-rv>
               <p>
-                奄美大島の北の浜。満ち潮が白い砂を洗い、引き潮が珊瑚のかけらを残していきます。
+                奄美大島の北にある、白い砂の浜です。潮が引くと、珊瑚のかけらが拾えます。
               </p>
               <p>
                 isago は、その浜から歩いて一分。<span className="ig-nobr">六室だけの宿です。</span>
@@ -91,12 +95,15 @@ export default function IsagoPage() {
 
         <section className="ig-news" aria-labelledby="ig-news-h">
           <h2 id="ig-news-h" className="ig-news__h" data-rv>
-            news
+            お知らせ
+            <span className="ig-news__en" aria-hidden="true">
+              news
+            </span>
           </h2>
           <ul>
             <li data-rv>
               <time dateTime="2026-10-01">2026年10月1日</time>
-              <a href="#table">秋冬の島料理のコースが始まりました。</a>
+              <a href="#table">夜のごはんの品書きを新しくしました。</a>
             </li>
             <li data-rv>
               <time dateTime="2026-09-12">2026年9月12日</time>
@@ -112,9 +119,9 @@ export default function IsagoPage() {
             <Head ja="宿泊" en="stay" />
             <div className="ig-body" data-rv>
               <p>
-                どの部屋も、窓を開けると波の音が届く高さにつくりました。カーテンは麻、クッションは龍郷の泥染めです。
+                どの部屋も、窓を開けると波の音が聞こえます。カーテンは麻、クッションは龍郷の泥染めです。
               </p>
-              <p>全六室。二名から四名様まで、お泊まりいただけます。</p>
+              <p>全六室。どのお部屋も、二名様から四名様までお泊まりいただけます。</p>
             </div>
           </div>
         </section>
@@ -125,7 +132,7 @@ export default function IsagoPage() {
             <Head ja="湯" en="bath" />
             <div className="ig-body" data-rv>
               <p>デッキの先の湯船は、海の方を向いています。</p>
-              <p>夕方は、浜を染める光を湯の中から見送れます。貸し切りで、ご予約制です。</p>
+              <p>夕方は、湯につかったまま夕日が見えます。貸し切りで、ご予約制です。</p>
             </div>
           </div>
           <Img src="bath" alt="浜のすぐ上の木のデッキにある、丸い湯船" className="ig-wide" />
@@ -154,7 +161,10 @@ export default function IsagoPage() {
             <Head ja="島めぐり" en="around the island" />
             <div className="ig-body" data-rv>
               <p>
-                車で四十分のマングローブの川、泥染めの工房、夜の森。島で育ったスタッフが、その日の天気に合わせて道順をお話しします。
+                住用のマングローブの川までは、車で<span className="ig-nobr">一時間あまり。</span><span className="ig-nobr">泥染めの工房</span>や、夜の森へ出かける方もいます。島で育ったスタッフが、その日の天気に合わせて道順をお話しします。
+              </p>
+              <p>
+                <span className="ig-nobr">泥染めの工房</span>へは、スタッフが半日ご案内することもできます。<span className="ig-nobr">前の日までに</span>お申し込みください。
               </p>
             </div>
           </div>
@@ -162,16 +172,16 @@ export default function IsagoPage() {
 
         <section className="ig-row ig-row--rev ig-row--tsumugi">
           <div className="ig-text">
-            <Head ja="泥染め" en="tsumugi" />
+            <Head ja="大島紬" en="tsumugi" />
             <div className="ig-body" data-rv>
               <p>
-                テーチ木の煮汁と、田んぼの泥で、何十回も染める大島紬の糸。宿のクッションとのれんは、近くの工房に頼んだものです。
+                大島紬の糸は、テーチ木の煮汁と泥田の泥で何十回も染めてから織ります。宿のクッションとのれんは、近くの<span className="ig-nobr">泥染めの工房</span>に頼んで染めてもらいました。
               </p>
             </div>
           </div>
-          <Img src="tsumugi" alt="織り機に張られた泥染めの糸" className="ig-sq ig-sq--sm" />
+          <Img src="tsumugi" alt="織りかけの大島紬と、泥染めの糸を張った織り機" className="ig-sq ig-sq--sm" />
         </section>
-      </main>
+      </div>
 
       <footer className="ig-foot" id="access">
         <div className="ig-foot__bar">
@@ -203,14 +213,14 @@ export default function IsagoPage() {
                 <dd>
                   鹿児島県奄美市（見本のため住所は架空です）
                   <br />
-                  奄美空港から車で二十分
+                  奄美空港から車で20分
                   <br />
                   駐車場あり（6台）
                 </dd>
               </div>
               <div>
-                <dt>Instagram</dt>
-                <dd>@isago（見本）</dd>
+                <dt>SNS</dt>
+                <dd>Instagram（見本）</dd>
               </div>
             </dl>
             <a className="ig-tel" href="tel:0997000000">
@@ -219,12 +229,15 @@ export default function IsagoPage() {
               <span className="ig-tel__h">受付 9:00〜18:00</span>
             </a>
             <ul className="ig-foot__links">
-              <li>よくあるご質問（準備中）</li>
-              <li>宿泊約款（準備中）</li>
-              <li>privacy policy（準備中）</li>
+              <li>よくあるご質問（見本）</li>
+              <li>宿泊約款（見本）</li>
+              <li>個人情報の取り扱い（見本）</li>
             </ul>
-            <p className="ig-foot__c">
-              (c) 2026 isago — <span className="ig-nowrap">sample site by ALPACA</span>
+            <p className="ig-foot__c">© 2026 isago</p>
+            <p className="ig-foot__sample">
+              <span className="ig-nobr">このサイトは ALPACA が作ったデザイン見本です。</span>
+              <span className="ig-nobr">お店は架空です。</span>
+              <Link href="/#samples">見本の一覧へ戻る</Link>
             </p>
           </div>
         </div>
