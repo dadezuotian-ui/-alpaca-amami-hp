@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ScrollResetOnReload from "@/components/ScrollResetOnReload";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -10,6 +10,11 @@ const siteName = "ALPACA";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE.url; // プレビューの時だけ書き出し時に差し替える
 // 共有リンクの画像は全ページ共通で /og.jpg（app/opengraph-image.tsx は 2026-12-12 に外した。あると下層ページだけ別の画像になる）
 const ogImage = "/og.jpg";
+
+// スマホのブラウザが自動でダークモードにして色を反転させないよう「明るい表示だけ」と伝える（2026-12-13 くろとの見本が黒く反転して見えた）
+export const viewport: Viewport = {
+  colorScheme: "only light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
