@@ -63,6 +63,21 @@ export default function AwMotion() {
         });
       });
 
+      // 3b. 手書きの英語見出し: 画面に入ったら書き始める
+      q("[data-hand]").forEach((el) => {
+        ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => el.classList.add("is-in") });
+      });
+
+      // 3c. 黒い帯の社長の言葉: 画面の真ん中に来た1つだけ明るくする
+      q("[data-voice]").forEach((el) => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 62%",
+          end: "bottom 38%",
+          toggleClass: { targets: el, className: "is-on" },
+        });
+      });
+
       // 4. 足もとの屋号: 下からせり上がる
       const word = document.querySelector("[data-word]");
       if (word) {

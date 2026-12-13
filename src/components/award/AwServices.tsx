@@ -1,57 +1,66 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { jp } from "./jp";
-import AwStage from "./AwStages";
 
 /**
- * Our Services: 3つの仕事をタブで切り替える（10/4 Q8①）。
- * 中身は「何をするか・内容・進め方（紙芝居）・料金」。進め方はスクロールで1段ずつめくれる（Q7③）。
+ * Our Services: 3つの仕事をタブで切り替える（10/4 Q8① の形）。
+ * 2026-12-13: 中身を 12/11 の新プランへ。01 業務ツール・自動化（最初に開く）／02 IT顧問・AI相談／03 ホームページ制作
+ * 中身は「何をするか・こんな時に・内容（またはプランと料金）・進め方」。
  */
 
+export type Price = { k: string; v: string; tax?: boolean; note?: string };
+export type Plan = { name: string; meta: string; price: string; tax?: boolean; extra?: string; d: string };
+
 export type Service = {
-  id: "web" | "system" | "komon";
+  id: "tools" | "komon" | "web";
+  /** タブの名前。「|」の所でだけ折り返す（スマホで「自｜動化」のように切れないように） */
   tab: string;
   /** 名前の上に置く手書きの英語 */
   en?: string;
   name: string;
+  /** 名前の字数（英数字は半分で数える）。大きい名前の字の大きさを、横に収まるように決める */
+  nameEm: number;
+  /** 名前の右に出す料金（1つ以上） */
+  prices: Price[];
   lead: string;
   sub?: string;
-  /** こんな時に（頼む場面）。無い仕事は出さない */
+  /** こんな時に（頼む場面） */
   scenes?: string[];
-  items: string[];
+  /** 内容の見出し（無ければ「内容」） */
+  itemsTitle?: string;
+  items?: string[];
+  /** IT顧問のプラン一覧 */
+  plans?: Plan[];
   note?: string;
-  priceLabel: string;
-  price: string;
-  tax: boolean;
-  flowTitle: string;
-  flow: { t: string; d: string }[];
+  link?: { href: string; label: string };
+  flowTitle?: string;
+  flow?: { t: string; d: string }[];
 };
 
-const MORE_LABEL: Record<Service["id"], string> = {
-  web: "見本10本と進め方を見る",
-  system: "どう変わるか・作れるものの例を見る",
-  komon: "どう変わるか・流れを見る",
-};
+function PriceList({ prices }: { prices: Price[] }) {
+  return (
+    <dl className={`aw-svc__price ${prices.length > 1 ? "aw-svc__price--multi" : ""}`}>
+      {prices.map((p) => (
+        <div key={p.k}>
+          <dt>{p.k}</dt>
+          <dd>
+            {p.v}
+            {(p.tax || p.note) && <small>（{[p.tax ? "税別" : "", p.note ?? ""].filter(Boolean).join("・")}）</small>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default function AwServices({ services }: { services: Service[] }) {
   const [cur, setCur] = useState(0);
-  const tabsRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const s = services[cur];
-  const [open, setOpen] = useState(false);
-
-  // 「詳しく見る」の開け閉め。下の閉じるボタンで閉じた時は、仕事の頭まで戻す
-  const toggle = (fromEnd = false) => {
-    setOpen((v) => !v);
-    const el = wrapRef.current;
-    if (fromEnd && el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   const pick = (i: number) => {
     setCur(i);
-    setOpen(false);
-    // タブは画面の上に付いてくる（10/5 大地さん「見本を見た後に上まで戻るのが遠い」）。
     // 下の方で切り替えた時は、新しい中身の頭から読めるように区画の頭まで戻す
     const el = wrapRef.current;
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -59,7 +68,7 @@ export default function AwServices({ services }: { services: Service[] }) {
 
   return (
     <div className="aw-svc" ref={wrapRef}>
-      <div className="aw-svc__tabs" role="tablist" aria-label="仕事を選ぶ" ref={tabsRef}>
+      <div className="aw-svc__tabs" role="tablist" aria-label="仕事を選ぶ">
         {services.map((x, i) => (
           <button
             key={x.id}
@@ -72,7 +81,13 @@ export default function AwServices({ services }: { services: Service[] }) {
             onClick={() => pick(i)}
           >
             <span className="aw-svc__tab-n">0{i + 1}</span>
-            <span className="aw-svc__tab-t">{x.tab}</span>
+            <span className="aw-svc__tab-t">
+              {x.tab.split("|").map((t) => (
+                <span key={t} className="aw-nb">
+                  {t}
+                </span>
+              ))}
+            </span>
           </button>
         ))}
       </div>
@@ -85,15 +100,11 @@ export default function AwServices({ services }: { services: Service[] }) {
                 {s.en}
               </p>
             )}
-            <h3 className="aw-svc__name">{s.name}</h3>
+            <h3 className="aw-svc__name" style={{ "--em": s.nameEm } as React.CSSProperties}>
+              {s.name}
+            </h3>
           </div>
-          <dl className="aw-svc__price">
-            <dt>{s.priceLabel}</dt>
-            <dd>
-              {s.price}
-              {s.tax && <small>（税別）</small>}
-            </dd>
-          </dl>
+          <PriceList prices={s.prices} />
         </div>
         <div className="aw-svc__body">
           <div className="aw-svc__txt">
@@ -111,138 +122,61 @@ export default function AwServices({ services }: { services: Service[] }) {
             )}
           </div>
           <div className="aw-svc__detail">
-            <p className="aw-svc__k">内容</p>
-            <ul className="aw-svc__items">
-              {s.items.map((it) => (
-                <li key={it}>{jp(it)}</li>
-              ))}
-            </ul>
-            {s.note && <p className="aw-svc__note">{s.note}</p>}
-          </div>
-        </div>
-        {/* 10/6 大地さん①: 中身は画面1枚ちょっとに収め、見本・図解・進め方は「詳しく見る」で開く（タブは追いかけてこない）
-            ホームページは 10/13 大地さん「1」でボタンを外した（見本は下の見本欄・進め方は見本欄の一番下へ） */}
-        {s.id !== "web" && (
-        <div className="aw-svc__more">
-          <button
-            type="button"
-            className={`aw-svc__more-btn ${open ? "is-open" : ""}`}
-            aria-expanded={open}
-            aria-controls={`svc-more-${s.id}`}
-            onClick={() => toggle()}
-          >
-            <span>{open ? "閉じる" : MORE_LABEL[s.id]}</span>
-            <i aria-hidden="true" />
-          </button>
-          <div className={`aw-svc__more-box ${open ? "is-open" : ""}`} id={`svc-more-${s.id}`} hidden={!open}>
-            {open && (
+            {s.items && (
               <>
-                <AwStage id={s.id} />
-                {/* IT顧問は図解（ひと月の流れ）と重なるので、4つの箱はホームページだけ。システムの進め方の表は 10/7 大地さん「いらない」で外した */}
-                
-                <button type="button" className="aw-svc__more-btn aw-svc__more-btn--end" onClick={() => toggle(true)}>
-                  <span>閉じる</span>
-                  <i aria-hidden="true" />
-                </button>
+                <p className="aw-svc__k">{s.itemsTitle ?? "内容"}</p>
+                <ul className="aw-svc__items">
+                  {s.items.map((it) => (
+                    <li key={it}>{jp(it)}</li>
+                  ))}
+                </ul>
               </>
+            )}
+            {s.plans && (
+              <>
+                <p className="aw-svc__k">プランと料金</p>
+                <ul className="aw-svc__plans">
+                  {s.plans.map((p) => (
+                    <li key={p.name} className="aw-svc__plan">
+                      <p className="aw-svc__plan-name">
+                        {p.name}
+                        <span>{p.meta}</span>
+                      </p>
+                      <p className="aw-svc__plan-price">
+                        {p.price}
+                        {p.tax && <small>（税別{p.extra ? `${p.extra}` : ""}）</small>}
+                      </p>
+                      <p className="aw-svc__plan-d">{jp(p.d)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {s.note && <p className="aw-svc__note">{jp(s.note)}</p>}
+            {s.link && (
+              <a href={s.link.href} className="aw-link aw-svc__link">
+                {s.link.label}
+                <svg className="aw-arrow aw-arrow--down" viewBox="0 0 20 12" aria-hidden="true">
+                  <path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+              </a>
             )}
           </div>
         </div>
+        {s.flow && s.flow.length > 0 && (
+          <div className="aw-svc__flow">
+            <p className="aw-svc__k">{s.flowTitle ?? "進め方"}</p>
+            <ol>
+              {s.flow.map((f, i) => (
+                <li key={f.t}>
+                  <span className="aw-svc__flow-n">{String(i + 1).padStart(2, "0")}</span>
+                  <b>{f.t}</b>
+                  <span className="aw-svc__flow-d">{jp(f.d)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         )}
-      </div>
-    </div>
-  );
-}
-
-/** 進め方を4つの箱で1画面に並べる（BoostX 風の図解とそろえる） */
-export function FlowBoxes({ title, steps }: { title: string; steps: { t: string; d: string }[] }) {
-  return (
-    <div className="bx bx--tight">
-      <div className="bx-h">
-        <p className="bx-h__k">
-          <i />
-          {title}
-        </p>
-        <h4 className="bx-h__t">頼んでから公開まで、この順で進めます。</h4>
-      </div>
-      <ol className="bx-flow">
-        {steps.map((m, i) => (
-          <li key={m.t}>
-            <span className="bx-flow__n">{String(i + 1).padStart(2, "0")}</span>
-            <b>{m.t}</b>
-            <span className="bx-flow__d">{m.d}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-/** 進め方の紙芝居: 外側の高さ＝段の数ぶん。中は画面に貼り付き、スクロール量で今の段が替わる */
-function Kamishibai({ title, steps }: { title: string; steps: { t: string; d: string }[] }) {
-  const outer = useRef<HTMLDivElement>(null);
-  const [i, setI] = useState(0);
-  const [still, setStill] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStill(true);
-      return;
-    }
-    const onScroll = () => {
-      const el = outer.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const p = span > 0 ? Math.min(0.999, Math.max(0, -r.top / span)) : 0;
-      setI(Math.floor(p * steps.length));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [steps.length]);
-
-  // 動きを減らす設定の人には、4段を縦にそのまま並べる
-  if (still)
-    return (
-      <div className="aw-kami is-still">
-        <p className="aw-kami__title">{title}</p>
-        <ol className="aw-kami__list">
-          {steps.map((st, k) => (
-            <li key={st.t}>
-              <span className="aw-kami__n">{String(k + 1).padStart(2, "0")}</span>
-              <b>{st.t}</b>
-              <span>{jp(st.d)}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    );
-
-  return (
-    <div className="aw-kami" ref={outer} style={{ height: `${steps.length * 70 + 30}vh` }}>
-      <div className="aw-kami__stick">
-        <p className="aw-kami__title">
-          {title}
-          <span className="aw-kami__dots" aria-hidden="true">
-            {steps.map((_, k) => (
-              <i key={k} className={k <= i ? "is-on" : ""} />
-            ))}
-          </span>
-        </p>
-        <ol className="aw-kami__cards">
-          {steps.map((st, k) => (
-            <li key={st.t} className={`aw-kami__card ${k === i ? "is-on" : k < i ? "is-past" : ""}`} aria-current={k === i ? "step" : undefined}>
-              <span className="aw-kami__n">{String(k + 1).padStart(2, "0")}</span>
-              <span className="aw-kami__t">{st.t}</span>
-              <span className="aw-kami__d">{jp(st.d)}</span>
-            </li>
-          ))}
-        </ol>
       </div>
     </div>
   );

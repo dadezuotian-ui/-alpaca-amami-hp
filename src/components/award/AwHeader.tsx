@@ -3,17 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 const NAV = [
-  { href: "#work", label: "作れるもの" },
-  { href: "#price", label: "料金" },
+  { href: "#work", label: "仕事と料金" },
   { href: "#about", label: "ALPACAについて" },
   { href: "#faq", label: "よくある質問" },
 ];
 
 // 今読んでいる節の名前（ロゴの横に出す）
 const SECTIONS: [string, string][] = [
-  ["work", "作れるもの"],
+  ["work", "仕事と料金"],
   ["samples", "デザイン見本"],
-  ["price", "料金"],
+  ["voice", "困りごと"],
+  ["reason", "頼む理由"],
   ["about", "ALPACAについて"],
   ["faq", "よくある質問"],
   ["contact", "お問い合わせ"],

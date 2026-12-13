@@ -1,4 +1,4 @@
-/* 日本語の3書体（fonts.ts の JP_FONTS_HREF で読む） */
+/* 書体（fonts.ts の TOP_FONTS_HREF／JP_FONTS_HREF で読む） */
 .aw-jpf {
   --aw-mincho: "Shippori Mincho B1";
   --aw-gothic: "Zen Kaku Gothic New";
@@ -4082,10 +4082,8 @@ html.aw-js-ok .aw-hand.is-in .aw-hand__t {
   gap: 8px;
   margin-bottom: 10px;
 }
-/* 見出しは横の細い欄に入るので、ほかの節より小さくして2行に収める（2026-12-12 英語の手書きから日本語へ） */
-.aw-samples .aw-sechead__t {
-  font-size: clamp(26px, 2.9vw, 44px);
-  line-height: 1.35;
+.aw-samples .aw-hand__svg {
+  max-width: min(380px, 80vw) !important;
 }
 .aw-samples .aw-smp__lead {
   margin-bottom: 0 !important;
@@ -4323,4 +4321,100 @@ html.aw-js-ok .aw-hand.is-in .aw-hand__t {
   .aw-sc__scroll {
     animation: none;
   }
+}
+
+/* ===== 一番上（2026-12-12 決定版）: 画像生成ビジュアル＋実測座標の相談ボタン ===== */
+.fvimg { position: relative; padding-top: var(--aw-head); background: var(--aw-paper); border-bottom: 1px solid var(--aw-line); }
+.fvimg__stage { position: relative; }
+.fvimg__pic img { display: block; width: 100%; height: auto; }
+/* PC画像（1672×941）の黄色ボタン実測: x 1094〜1620, y 822〜908 */
+.fvimg .fvimg__cta {
+  position: absolute;
+  left: 65.43%;
+  width: 31.46%;
+  top: 87.35%;
+  height: 9.14%;
+  border-radius: 999px;
+}
+.fvimg .fvimg__cta:focus-visible { outline: 3px solid #1f55e0; outline-offset: 3px; }
+@media (max-width: 900px) and (orientation: portrait) {
+  /* スマホ画像（941×1672）の黄色ボタン実測: x 63〜875, y 1482〜1617 */
+  .fvimg .fvimg__cta {
+    left: 6.7%;
+    width: 86.3%;
+    top: 88.64%;
+    height: 8.07%;
+  }
+}
+
+/* ===== Our Services のタブの中身（2026-12-13 新プラン） ===== */
+/* 大きい名前: 字数（--em）に合わせて、料金の欄と並んでも1行に収まる大きさにする */
+@media (min-width: 901px) {
+  .aw-svc__name { font-size: clamp(34px, min(8.6vw, calc(64vw / var(--em, 8))), 120px); }
+}
+/* 料金が2つ以上ある時は縦に積む */
+.aw-svc__price > div { display: grid; justify-items: end; gap: 4px; }
+.aw-svc__price--multi { gap: 14px; }
+.aw-svc__price--multi dd { font-size: clamp(18px, 1.8vw, 26px); }
+.aw-svc__detail .aw-svc__k + .aw-svc__items { padding-top: 18px; }
+/* IT顧問のプラン: 罫線で区切った行 */
+.aw-svc__plans { border-bottom: 1px solid var(--aw-line); }
+.aw-svc__plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  align-items: baseline;
+  padding: clamp(16px, 1.6vw, 22px) 0;
+}
+.aw-svc__plan + .aw-svc__plan { border-top: 1px solid var(--aw-line); }
+.aw-svc__plan-name {
+  font-family: var(--aw-mincho), serif;
+  font-weight: 800;
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.4;
+}
+.aw-svc__plan-name span {
+  display: inline-block;
+  margin-left: 12px;
+  font-family: var(--aw-gothic), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--aw-sub);
+  letter-spacing: 0.04em;
+}
+.aw-svc__plan-price {
+  font-family: var(--aw-mincho), serif;
+  font-weight: 800;
+  font-size: clamp(22px, 2.1vw, 30px);
+  white-space: nowrap;
+  text-align: right;
+}
+.aw-svc__plan-price small { margin-left: 4px; font-family: var(--aw-gothic), sans-serif; font-size: 12px; font-weight: 400; color: var(--aw-sub); }
+.aw-svc__plan-d { grid-column: 1 / -1; font-size: 14px; line-height: 1.85; color: rgba(18, 18, 18, 0.78); }
+.aw-svc__plan:first-child .aw-svc__plan-name { color: var(--aw-shu); }
+.aw-svc__link { margin-top: 14px; }
+/* 進め方: 4つを横に並べる */
+.aw-svc__flow { margin-top: clamp(40px, 4.6vw, 72px); }
+.aw-svc__flow ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2.4vw, 40px);
+}
+.aw-svc__flow li { display: grid; align-content: start; gap: 6px; padding-top: 18px; }
+.aw-svc__flow-n { font-family: var(--aw-mono), monospace; font-size: 12px; color: var(--aw-shu); letter-spacing: 0.1em; }
+.aw-svc__flow b { font-family: var(--aw-mincho), serif; font-weight: 800; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.4; }
+.aw-svc__flow-d { font-size: 14px; line-height: 1.8; color: rgba(18, 18, 18, 0.78); }
+@media (max-width: 900px) {
+  .aw-svc__price { grid-auto-flow: row; justify-items: start; gap: 8px; }
+  .aw-svc__price > div { grid-auto-flow: column; justify-items: start; justify-content: start; align-items: baseline; gap: 12px; }
+  .aw-svc__flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+  .aw-svc__flow li { padding-top: 16px; padding-bottom: 4px; }
+}
+@media (max-width: 520px) {
+  .aw-svc__plan-name span { display: block; margin: 4px 0 0; }
+  .aw-svc__flow ol { gap: 0 16px; }
+  .aw-svc__flow-d { font-size: 13px; line-height: 1.7; }
+}
+@media (max-width: 340px) {
+  .aw-svc__flow ol { grid-template-columns: 1fr; }
 }
