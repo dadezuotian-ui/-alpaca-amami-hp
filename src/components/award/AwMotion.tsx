@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { bindLenisToMenu } from "./menuLock";
 
 /**
  * トップの動きをまとめて付ける。
@@ -27,6 +28,8 @@ export default function AwMotion() {
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    // 目次を開いている間は止める（裏のページがホイールで動かないように）
+    const unbindMenu = bindLenisToMenu(lenis);
 
     const ctx = gsap.context(() => {
       const q = <T extends Element = HTMLElement>(s: string) => gsap.utils.toArray<T>(s);
@@ -105,6 +108,7 @@ export default function AwMotion() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => {
+      unbindMenu();
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

@@ -313,7 +313,7 @@ export default function YuigiPage() {
         </ul>
         <p className="yg-foot__c">© 2026 結木工務店</p>
         <p className="yg-foot__sample">
-          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          このサイトは ALPACA が作ったデザイン見本です。店名・住所・電話番号は架空です。
           <Link href="/#samples">見本の一覧へ戻る</Link>
         </p>
       </footer>

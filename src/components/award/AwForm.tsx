@@ -15,11 +15,13 @@ export default function AwForm() {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus("idle");
       setErr("お名前・メールアドレス・ご相談の内容をご入力ください。");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setErr("メールアドレスの形式を確認してください。");
+      setStatus("idle");
+      setErr("メールアドレスの形式をご確認ください。");
       return;
     }
     setErr("");
@@ -38,7 +40,7 @@ export default function AwForm() {
       if (res.status === 429) {
         // 短い時間に何度も送った時（回数制限）
         setStatus("idle");
-        setErr("送信が続いたため、いったん止めています。少し時間をおいてから、もう一度お試しください。");
+        setErr("短い時間にたくさん送信されたため、いったん受付を止めています。10分ほどおいてから、もう一度お試しください。");
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
@@ -89,7 +91,7 @@ export default function AwForm() {
         <textarea
           className="aw-form__i aw-form__ta"
           rows={4}
-          placeholder="例：見積書づくりに毎週半日かかっている"
+          placeholder="例：見積書作りに毎週半日かかっている"
           maxLength={4000}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}

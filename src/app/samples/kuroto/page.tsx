@@ -146,7 +146,7 @@ export default function KurotoPage() {
             <ul className="kt-points">
               <li>黒糖は奄美産</li>
               <li>小麦は国産</li>
-              <li>朝七時に焼きあがり</li>
+              <li>朝7時に焼きあがり</li>
             </ul>
           </div>
         </section>
@@ -187,7 +187,7 @@ export default function KurotoPage() {
             <ul>
               <li>
                 <time dateTime="2026-10-08">2026.10.08</time>
-                <span>日曜日は朝八時からの営業になりました。</span>
+                <span>日曜日は朝8時からの営業になりました。</span>
               </li>
               <li>
                 <time dateTime="2026-09-20">2026.09.20</time>
@@ -279,7 +279,7 @@ export default function KurotoPage() {
         <p className="kt-foot__c">© 2026 黒糖のパン屋 くろと</p>
         <p className="kt-foot__sample">
           <span className="kt-nobr">このサイトは ALPACA が作ったデザイン見本です。</span>
-          <span className="kt-nobr">お店は架空です。</span>
+          <span className="kt-nobr">店名・住所・電話番号は架空です。</span>
           <Link href="/#samples">見本の一覧へ戻る</Link>
         </p>
       </footer>

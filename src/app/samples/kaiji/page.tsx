@@ -467,7 +467,7 @@ export default function KaijiPage() {
         </div>
         <p className="kj-foot__c">© 2026 KAIJI DIVE</p>
         <p className="kj-foot__sample">
-          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          このサイトは ALPACA が作ったデザイン見本です。店名・住所・電話番号は架空です。
           <Link href="/#samples">見本の一覧へ戻る</Link>
         </p>
       </footer>

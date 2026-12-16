@@ -518,7 +518,7 @@ export default function YururiPage() {
         </p>
         <p className="yr-foot__c">© 2026 ゆるり整骨院</p>
         <p className="yr-foot__smp">
-          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          このサイトは ALPACA が作ったデザイン見本です。店名・住所・電話番号は架空です。
           <Link href="/#samples">見本の一覧へ戻る</Link>
         </p>
       </footer>

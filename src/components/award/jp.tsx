@@ -23,7 +23,7 @@ export function phrases(text: string): string[] {
       cur += segment;
       continue;
     }
-    const startsNew = cur !== "" && (afterStop || (HEAD.test(segment) && !OPEN.test(cur) && /[\p{Script=Hiragana}、。」）！？／]$/u.test(cur)));
+    const startsNew = cur !== "" && (afterStop || (HEAD.test(segment) && !OPEN.test(cur) && !/(^|[^\p{Script=Han}])[おご]$/u.test(cur) && /[\p{Script=Hiragana}、。」）！？／]$/u.test(cur)));
     if (startsNew) {
       out.push(cur);
       cur = segment;

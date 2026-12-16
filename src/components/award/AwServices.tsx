@@ -6,11 +6,27 @@ import { jp } from "./jp";
 /**
  * Our Services: 3つの仕事をタブで切り替える（10/4 Q8① の形）。
  * 2026-12-13: 中身を 12/11 の新プランへ。01 業務ツール・自動化（最初に開く）／02 IT顧問・AI相談／03 ホームページ制作
+ * 2026-12-15: IT顧問の料金を Smallプラン／Teamプラン／Companyプラン の3列（tiers）と、ほかの料金（plans）に分けた
  * 中身は「何をするか・こんな時に・内容（またはプランと料金）・進め方」。
  */
 
 export type Price = { k: string; v: string; tax?: boolean; note?: string };
 export type Plan = { name: string; meta: string; price: string; tax?: boolean; extra?: string; d: string };
+/** 月額の3プラン（3列で並べる）。行の高さは3列でそろえる */
+export type Tier = {
+  name: string;
+  /** 人数の目安 */
+  size: string;
+  /** どんな会社向けか */
+  who: string;
+  price: string;
+  /** 対面の回数など */
+  meet: string;
+  /** 内容の見出し（「できること」「Smallプランの内容に加えて」など） */
+  base: string;
+  items: string[];
+  d?: string;
+};
 
 export type Service = {
   id: "tools" | "komon" | "web";
@@ -30,8 +46,13 @@ export type Service = {
   /** 内容の見出し（無ければ「内容」） */
   itemsTitle?: string;
   items?: string[];
-  /** IT顧問のプラン一覧 */
+  /** 月額の3プラン（3列） */
+  tiers?: Tier[];
+  /** 3プランの下に置く注釈 */
+  tiersNote?: string;
+  /** 3プランのほかの料金（お試し・サーバー維持・単発） */
   plans?: Plan[];
+  plansTitle?: string;
   note?: string;
   link?: { href: string; label: string };
   flowTitle?: string;
@@ -65,6 +86,20 @@ export default function AwServices({ services }: { services: Service[] }) {
     const el = wrapRef.current;
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  // 3プランがあるタブは、「こんな時に」を右の列に置き、3プランを下に全幅で並べる
+  const scenesRight = !!s.tiers && !s.items;
+  const scenes =
+    s.scenes && s.scenes.length > 0 ? (
+      <div className="aw-svc__scenes">
+        <p className="aw-svc__k">こんな時に</p>
+        <ul>
+          {s.scenes.map((x) => (
+            <li key={x}>{jp(x)}</li>
+          ))}
+        </ul>
+      </div>
+    ) : null;
 
   return (
     <div className="aw-svc" ref={wrapRef}>
@@ -110,44 +145,16 @@ export default function AwServices({ services }: { services: Service[] }) {
           <div className="aw-svc__txt">
             <p className="aw-svc__lead">{jp(s.lead)}</p>
             {s.sub && <p className="aw-svc__sub">{jp(s.sub)}</p>}
-            {s.scenes && s.scenes.length > 0 && (
-              <div className="aw-svc__scenes">
-                <p className="aw-svc__k">こんな時に</p>
-                <ul>
-                  {s.scenes.map((x) => (
-                    <li key={x}>{jp(x)}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {!scenesRight && scenes}
           </div>
           <div className="aw-svc__detail">
+            {scenesRight && scenes}
             {s.items && (
               <>
                 <p className="aw-svc__k">{s.itemsTitle ?? "内容"}</p>
                 <ul className="aw-svc__items">
                   {s.items.map((it) => (
                     <li key={it}>{jp(it)}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {s.plans && (
-              <>
-                <p className="aw-svc__k">プランと料金</p>
-                <ul className="aw-svc__plans">
-                  {s.plans.map((p) => (
-                    <li key={p.name} className="aw-svc__plan">
-                      <p className="aw-svc__plan-name">
-                        {p.name}
-                        <span>{p.meta}</span>
-                      </p>
-                      <p className="aw-svc__plan-price">
-                        {p.price}
-                        {p.tax && <small>（税別{p.extra ? `${p.extra}` : ""}）</small>}
-                      </p>
-                      <p className="aw-svc__plan-d">{jp(p.d)}</p>
-                    </li>
                   ))}
                 </ul>
               </>
@@ -163,6 +170,65 @@ export default function AwServices({ services }: { services: Service[] }) {
             )}
           </div>
         </div>
+        {s.tiers && s.tiers.length > 0 && (
+          <div className="aw-tiers">
+            <p className="aw-svc__k aw-tiers__k">プランと料金</p>
+            <ol className="aw-tiers__list">
+              {s.tiers.map((t, i) => (
+                <li key={t.name} className="aw-tier">
+                  <p className="aw-tier__n" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h4 className="aw-tier__name">{t.name}</h4>
+                  <p className="aw-tier__size">
+                    <b>目安：{t.size}</b>
+                    <span>{jp(t.who)}</span>
+                  </p>
+                  <p className="aw-tier__price">
+                    {t.price}
+                    <small>（税別）</small>
+                  </p>
+                  <p className="aw-tier__meet">{jp(t.meet)}</p>
+                  <div className="aw-tier__body">
+                    <p className="aw-tier__base">{t.base}</p>
+                    <ul className="aw-tier__items">
+                      {t.items.map((it) => (
+                        <li key={it}>{jp(it)}</li>
+                      ))}
+                    </ul>
+                    {t.d && <p className="aw-tier__d">{jp(t.d)}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {s.tiersNote && <p className="aw-tiers__note">{jp(s.tiersNote)}</p>}
+          </div>
+        )}
+        {s.plans && s.plans.length > 0 && (
+          <div className="aw-extras">
+            <p className="aw-svc__k">{s.plansTitle ?? "プランと料金"}</p>
+            <ul className="aw-svc__plans aw-extras__list">
+              {s.plans.map((p) => (
+                <li key={p.name} className="aw-svc__plan">
+                  <p className="aw-svc__plan-name">
+                    {p.name}
+                    {p.meta && <span>{p.meta}</span>}
+                  </p>
+                  <p className="aw-svc__plan-price">
+                    {p.price}
+                    {(p.tax || p.extra) && (
+                      <small>
+                        {p.tax ? "（税別）" : ""}
+                        {p.extra ?? ""}
+                      </small>
+                    )}
+                  </p>
+                  <p className="aw-svc__plan-d">{jp(p.d)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {s.flow && s.flow.length > 0 && (
           <div className="aw-svc__flow">
             <p className="aw-svc__k">{s.flowTitle ?? "進め方"}</p>

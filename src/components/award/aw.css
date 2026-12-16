@@ -1604,6 +1604,7 @@ html.lenis body {
   visibility: hidden;
   transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.7s;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .aw-menu.is-open {
   clip-path: inset(0 0 0 0);
@@ -4417,4 +4418,84 @@ html.aw-js-ok .aw-hand.is-in .aw-hand__t {
 }
 @media (max-width: 340px) {
   .aw-svc__flow ol { grid-template-columns: 1fr; }
+}
+
+/* ===== IT顧問の3プラン（2026-12-15 Smallプラン／Teamプラン／Companyプラン） ===== */
+/* 「こんな時に」を右の列に置いた時は、上の余白を詰める */
+.aw-svc__detail > .aw-svc__scenes:first-child { margin-top: 0; }
+.aw-tiers { margin-top: clamp(48px, 5.4vw, 96px); }
+.aw-tiers__k { border-bottom: 0; padding-bottom: 14px; }
+/* 3列。行の高さ（名前・目安・料金・対面・内容）を3列でそろえる */
+.aw-tiers__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  column-gap: clamp(20px, 2.8vw, 48px);
+}
+.aw-tier {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  border-top: 1px solid var(--aw-ink);
+  padding-top: clamp(16px, 1.6vw, 22px);
+}
+.aw-tier__n { font-family: var(--aw-mono), monospace; font-size: 12px; color: var(--aw-shu); letter-spacing: 0.1em; }
+.aw-tier__name {
+  margin-top: 6px;
+  font-family: var(--aw-mincho), serif;
+  font-weight: 800;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-feature-settings: "palt" 1;
+  white-space: nowrap;
+}
+.aw-tier__size { margin-top: 10px; display: grid; gap: 2px; font-size: 13px; line-height: 1.7; color: var(--aw-sub); }
+.aw-tier__size b { font-weight: 700; color: var(--aw-ink); font-size: 14px; }
+.aw-tier__price {
+  margin-top: clamp(14px, 1.4vw, 20px);
+  font-family: var(--aw-mincho), serif;
+  font-weight: 800;
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--aw-shu);
+}
+.aw-tier__price small { margin-left: 4px; font-family: var(--aw-gothic), sans-serif; font-size: 12px; font-weight: 400; color: var(--aw-sub); }
+.aw-tier__meet {
+  margin-top: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--aw-line);
+  border-bottom: 1px solid var(--aw-line);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.aw-tier__body { padding-top: 16px; }
+.aw-tier__base { font-size: 12px; color: var(--aw-sub); letter-spacing: 0.06em; }
+.aw-tier:not(:first-child) .aw-tier__base { color: var(--aw-shu); }
+.aw-tier__items { margin-top: 10px; display: grid; gap: 8px; font-size: 14px; line-height: 1.75; }
+.aw-tier__items li { position: relative; padding-left: 1.1em; }
+.aw-tier__items li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 0.45em; height: 1px; background: currentColor; }
+.aw-tier__d { margin-top: 14px; font-size: 13px; line-height: 1.8; color: rgba(18, 18, 18, 0.78); }
+.aw-tiers__note { margin-top: clamp(20px, 2vw, 28px); font-size: 13px; line-height: 1.8; color: var(--aw-sub); }
+/* ほかの料金（お試し・サーバー維持・単発）: PCは3列、罫線は各列の上 */
+.aw-extras { margin-top: clamp(40px, 4.4vw, 72px); }
+.aw-extras__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(20px, 2.8vw, 48px);
+  border-bottom: 0;
+}
+.aw-extras__list .aw-svc__plan { align-content: start; }
+.aw-extras__list .aw-svc__plan + .aw-svc__plan { border-top: 0; }
+.aw-extras__list .aw-svc__plan-name span { display: block; margin: 4px 0 0; }
+.aw-extras__list .aw-svc__plan:first-child .aw-svc__plan-name { color: inherit; }
+@media (max-width: 900px) {
+  .aw-tiers__list { grid-template-columns: 1fr; grid-template-rows: none; }
+  .aw-tier { display: block; grid-row: auto; padding-bottom: 28px; }
+  .aw-tier__name { font-size: clamp(28px, 7.4vw, 38px); }
+  .aw-tier__price { font-size: clamp(30px, 8vw, 40px); }
+  .aw-extras__list { grid-template-columns: 1fr; border-bottom: 1px solid var(--aw-line); }
+  .aw-extras__list .aw-svc__plan + .aw-svc__plan { border-top: 1px solid var(--aw-line); }
 }

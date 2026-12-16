@@ -311,7 +311,7 @@ export default function HinataPage() {
               </div>
               <div>
                 <dt>送料</dt>
-                <dd>別にいただきます（地域で変わります）</dd>
+                <dd>別途ご負担いただきます（地域で変わります）</dd>
               </div>
             </dl>
           </div>
@@ -475,7 +475,7 @@ export default function HinataPage() {
         </div>
         <p className="hn-end__c">© 2026 ひなた農園</p>
         <p className="hn-end__note">
-          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          このサイトは ALPACA が作ったデザイン見本です。店名・住所・電話番号は架空です。
           <Link href="/#samples">見本の一覧へ戻る</Link>
         </p>
       </div>

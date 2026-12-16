@@ -236,7 +236,7 @@ export default function IsagoPage() {
             <p className="ig-foot__c">© 2026 isago</p>
             <p className="ig-foot__sample">
               <span className="ig-nobr">このサイトは ALPACA が作ったデザイン見本です。</span>
-              <span className="ig-nobr">お店は架空です。</span>
+              <span className="ig-nobr">店名・住所・電話番号は架空です。</span>
               <Link href="/#samples">見本の一覧へ戻る</Link>
             </p>
           </div>

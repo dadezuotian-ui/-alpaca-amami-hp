@@ -12,7 +12,7 @@ function FlowBoxes({ title, steps }: { title: string; steps: { t: string; d: str
           {title}
         </p>
         <h3 className="bx-h__t">
-          <span className="aw-nb">頼んでから公開まで、</span>
+          <span className="aw-nb">ご依頼から公開まで、</span>
           <span className="aw-nb">この順で進めます。</span>
         </h3>
       </div>
@@ -41,7 +41,7 @@ export default function AwSamples({ flow, head }: { flow: { t: string; d: string
           </>
         }
       />
-      <p className="aw-smp__fine">※ 掲載している店舗名・文章はすべて架空のもので、写真はAIで生成しています。実際の制作では、ご用意いただいた写真を加工・調整して使います。</p>
+      <p className="aw-smp__fine">※ 店名・事業所名・文章はすべて架空で、写真はAIで生成しています。実際の制作では、ご用意いただいた写真を加工・調整して使います。</p>
       {/* 見本を見た流れで、頼んだ時の進め方まで読めるように */}
       <div className="aw-smp__flow">
         <FlowBoxes title="ホームページ制作の進め方" steps={flow} />

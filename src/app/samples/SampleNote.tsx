@@ -29,9 +29,9 @@ export default function SampleNote({
     >
       <style>{`.smp-note{text-wrap:balance}.smp-note__sp{display:none}@media (max-width:640px){.smp-note{text-wrap:wrap;font-size:11px!important;letter-spacing:0.02em!important;padding:7px 12px!important}.smp-note__pc{display:none}.smp-note__sp{display:inline}}`}</style>
       <span className="smp-note__pc">
-        本サイトは ALPACA が制作したホームページのデザイン見本です。掲載している店舗名・文章はすべて架空のもので、写真は AI により生成しています。実際の制作では、お客様にご用意いただいたお写真を加工・調整して使用いたします。
+        このサイトは ALPACA が作ったホームページのデザイン見本です。店名・事業所名・住所・電話番号・文章はすべて架空で、写真はAIで生成しています。実際の制作では、お客様にご用意いただいた写真を加工・調整して使います。
       </span>
-      <span className="smp-note__sp">ALPACA 制作の見本です。店舗・文章は架空、写真は AI 生成（実際は<span style={{ whiteSpace: "nowrap" }}>お客様</span>のお写真を使用）。</span>
+      <span className="smp-note__sp">ALPACA が作ったデザイン見本です。店名・住所・電話番号・文章は架空で、写真はAIで生成しています（実際の制作では<span style={{ whiteSpace: "nowrap" }}>お客様</span>の写真を使います）。</span>
       <Link href="/#samples" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3, whiteSpace: "nowrap", display: "inline-block", padding: "13px 4px", margin: "-13px 0 -13px 4px" }}>
         見本の一覧へ戻る
       </Link>

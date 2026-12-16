@@ -407,7 +407,7 @@ export default function KuguriPage() {
         </ul>
         <p className="am-foot__c">© 2026 泥染め工房 くぐり</p>
         <p className="am-foot__note">
-          このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+          このサイトは ALPACA が作ったデザイン見本です。店名・住所・電話番号は架空です。
           <Link href="/#samples">見本の一覧へ戻る</Link>
         </p>
       </footer>

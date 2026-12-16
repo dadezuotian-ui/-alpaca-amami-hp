@@ -196,7 +196,7 @@ export default function SoyoPage() {
               <div className="ng-txt" data-rv>
                 <p>soyo は、店主がひとりで髪を切る、小さな美容室です。</p>
                 <p>
-                  ほかのお客さまと時間が重ならないように、<span data-nowrap>ご予約</span>をお受けしています。
+                  ほかのお客さまと時間が重ならないよう、<span data-nowrap>ご予約制</span>にしています。
                 </p>
                 <p>となりの席を気にせずに、髪のことをゆっくり話せます。</p>
               </div>
@@ -437,7 +437,7 @@ export default function SoyoPage() {
         </div>
         <div className="ng-foot__bot">
           <p className="ng-foot__sample">
-            このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+            このサイトは ALPACA が作ったデザイン見本です。店名・住所・電話番号は架空です。
             <Link href="/#samples">見本の一覧へ戻る</Link>
           </p>
           <p>© 2026 hair room soyo</p>

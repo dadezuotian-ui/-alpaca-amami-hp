@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { bindLenisToMenu } from "@/components/award/menuLock";
 
 type Props = {
   children: ReactNode;
@@ -38,8 +39,11 @@ export default function SmoothScroll({ children }: Props) {
       rafId = requestAnimationFrame(raf);
     };
     rafId = requestAnimationFrame(raf);
+    // 法務ページの目次を開いている間は止める
+    const unbindMenu = bindLenisToMenu(lenis);
 
     return () => {
+      unbindMenu();
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };

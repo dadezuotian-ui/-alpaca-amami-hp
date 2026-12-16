@@ -53,7 +53,7 @@ export default function PrivacyPage() {
       </Sec>
 
       <Sec title="5. 業務委託">
-        <P>サービス提供に必要な範囲で、以下の事業者に個人情報の取扱いを委託する場合があります。委託先には、適切な安全管理措置を講じることを契約等で求めています。</P>
+        <P>サービス提供に必要な範囲で、以下の事業者に個人情報の取り扱いを委託する場合があります。委託先には、適切な安全管理措置を講じることを契約等で求めています。</P>
         <Ul items={["メール送信サービス：Resend（Resend, Inc.）", "ホスティング・ドメイン・DNS：Cloudflare, Inc. 等", "業務で利用するクラウドサービス：Google Workspace、GitHub 等"]} />
         <P>これらの委託先の一部は海外に所在するため、個人情報が国外に移転される場合があります。</P>
       </Sec>
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
       </Sec>
 
       <Sec title="10. お問い合わせ窓口">
-        <P>個人情報の取扱いに関するお問い合わせは、下記までご連絡ください。</P>
+        <P>個人情報の取り扱いに関するお問い合わせは、下記までご連絡ください。</P>
         <ul className="lg-plain">
           <li>
             メール：<a href={SITE.contact.emailHref}>{SITE.contact.email}</a>

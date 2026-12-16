@@ -363,7 +363,7 @@ export default function KamadoPage() {
           </a>
           <p className="km-foot__c">© 2026 島の食堂 かまど</p>
           <p className="km-foot__sample">
-            このサイトは ALPACA が作ったデザイン見本です。お店は架空です。
+            このサイトは ALPACA が作ったデザイン見本です。店名・住所・電話番号は架空です。
             <Link href="/#samples">見本の一覧へ戻る</Link>
           </p>
         </div>
