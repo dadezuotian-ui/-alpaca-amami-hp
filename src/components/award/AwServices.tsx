@@ -7,11 +7,25 @@ import { jp } from "./jp";
  * Our Services: 3つの仕事をタブで切り替える（10/4 Q8① の形）。
  * 2026-12-13: 中身を 12/11 の新プランへ。01 業務ツール・自動化（最初に開く）／02 IT顧問・AI相談／03 ホームページ制作
  * 2026-12-15: IT顧問の料金を Smallプラン／Teamプラン／Companyプラン の3列（tiers）と、ほかの料金（plans）に分けた
+ * 2026-12-16: ほかの料金を「お試し／システム維持（3段階・含まれる物と含まれない物）／単発スポット（ツール・HP・大規模を並べる）」の横長の行に変えた
  * 中身は「何をするか・こんな時に・内容（またはプランと料金）・進め方」。
  */
 
 export type Price = { k: string; v: string; tax?: boolean; note?: string };
-export type Plan = { name: string; meta: string; price: string; tax?: boolean; extra?: string; d: string };
+/** 含まれる物・含まれない物の一覧 */
+export type Scope = { k: string; sub?: string; off?: boolean; items: string[] };
+/** ほかの料金の1行。料金が1つなら price、並べる時は prices */
+export type Plan = {
+  name: string;
+  meta: string;
+  price?: string;
+  tax?: boolean;
+  extra?: string;
+  prices?: Price[];
+  d: string;
+  scope?: Scope[];
+  notes?: string[];
+};
 /** 月額の3プラン（3列で並べる）。行の高さは3列でそろえる */
 export type Tier = {
   name: string;
@@ -48,6 +62,8 @@ export type Service = {
   items?: string[];
   /** 月額の3プラン（3列） */
   tiers?: Tier[];
+  /** 3プランの下に置く、進め方の考え方 */
+  tiersPace?: string;
   /** 3プランの下に置く注釈 */
   tiersNote?: string;
   /** 3プランのほかの料金（お試し・サーバー維持・単発） */
@@ -201,29 +217,71 @@ export default function AwServices({ services }: { services: Service[] }) {
                 </li>
               ))}
             </ol>
+            {s.tiersPace && <p className="aw-tiers__pace">{jp(s.tiersPace)}</p>}
             {s.tiersNote && <p className="aw-tiers__note">{jp(s.tiersNote)}</p>}
           </div>
         )}
         {s.plans && s.plans.length > 0 && (
           <div className="aw-extras">
-            <p className="aw-svc__k">{s.plansTitle ?? "プランと料金"}</p>
-            <ul className="aw-svc__plans aw-extras__list">
+            <p className="aw-svc__k aw-extras__k">{s.plansTitle ?? "プランと料金"}</p>
+            <ul className="aw-extras__list">
               {s.plans.map((p) => (
-                <li key={p.name} className="aw-svc__plan">
-                  <p className="aw-svc__plan-name">
-                    {p.name}
-                    {p.meta && <span>{p.meta}</span>}
-                  </p>
-                  <p className="aw-svc__plan-price">
-                    {p.price}
-                    {(p.tax || p.extra) && (
-                      <small>
-                        {p.tax ? "（税別）" : ""}
-                        {p.extra ?? ""}
-                      </small>
+                <li key={p.name} className="aw-xplan">
+                  <div className="aw-xplan__head">
+                    <h4 className="aw-xplan__name">{p.name}</h4>
+                    {p.meta && <p className="aw-xplan__meta">{jp(p.meta)}</p>}
+                  </div>
+                  <div className="aw-xplan__body">
+                    {p.price && (
+                      <p className="aw-xplan__price">
+                        {p.price}
+                        {(p.tax || p.extra) && (
+                          <small>
+                            {p.tax ? "（税別）" : ""}
+                            {p.extra ?? ""}
+                          </small>
+                        )}
+                      </p>
                     )}
-                  </p>
-                  <p className="aw-svc__plan-d">{jp(p.d)}</p>
+                    {p.prices && p.prices.length > 0 && (
+                      <dl className="aw-xplan__prices">
+                        {p.prices.map((x) => (
+                          <div key={x.k}>
+                            <dt>{x.k}</dt>
+                            <dd>
+                              {x.v}
+                              {x.tax && <small>（税別）</small>}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    <p className="aw-xplan__d">{jp(p.d)}</p>
+                    {p.scope && p.scope.length > 0 && (
+                      <div className="aw-xplan__scope">
+                        {p.scope.map((g) => (
+                          <div key={g.k} className={`aw-xplan__sc ${g.off ? "is-off" : ""}`}>
+                            <p className="aw-xplan__sck">
+                              {g.k}
+                              {g.sub && <span className="aw-xplan__scsub">{jp(g.sub)}</span>}
+                            </p>
+                            <ul>
+                              {g.items.map((it) => (
+                                <li key={it}>{jp(it)}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {p.notes && p.notes.length > 0 && (
+                      <ul className="aw-xplan__notes">
+                        {p.notes.map((n) => (
+                          <li key={n}>{jp(n)}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
