@@ -4451,7 +4451,7 @@ html.aw-js-ok .aw-hand.is-in .aw-hand__t {
   line-height: 1.85;
 }
 .aw-tiers__note { margin-top: clamp(14px, 1.4vw, 20px); font-size: 13px; line-height: 1.8; color: var(--aw-sub); }
-/* ほかの料金（2026-12-16 お試し・システム維持・単発スポット）: 横長の行。PCは左に名前、右に料金と中身 */
+/* ほかの料金（2026-12-19 単発メニュー（定型）・システム維持・単発スポット）: 横長の行。PCは左に名前、右に料金と中身 */
 .aw-extras { margin-top: clamp(48px, 5vw, 84px); }
 .aw-extras__k { border-bottom: 0; padding-bottom: 14px; }
 .aw-extras__list { border-bottom: 1px solid var(--aw-line); }
