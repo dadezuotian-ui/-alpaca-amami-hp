@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isValidEmail } from "@/lib/email";
 
 // ---- 入力の上限 ----
 const MAX_BODY_BYTES = 20 * 1024; // リクエストボディ全体（20KB）
@@ -82,7 +83,7 @@ export async function POST(req: Request) {
     if (name.length > MAX_NAME || email.length > MAX_EMAIL || message.length > MAX_MESSAGE) {
       return NextResponse.json({ ok: false, error: "too_long" }, { status: 400 });
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!isValidEmail(email)) {
       return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 400 });
     }
 

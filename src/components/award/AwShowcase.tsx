@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import { SAMPLES } from "./samples";
+import { onTabKey } from "./tabKeys";
 
 // 制作の見本（架空のお店10本）をパソコンとスマホの枠の中で流して見せる（10/13 大地さん「1」＝ショーケース型）
 // 縦長の画面写真は public/images/samples/full/<slug>-pc.webp・-sp.webp（高さは下の h に合わせる）
@@ -84,51 +85,53 @@ export default function AwShowcase({ head }: { head?: React.ReactNode }) {
   return (
     <div ref={root} className={`aw-sc ${seen ? "is-in" : ""}`} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
       {/* 画面そのものを押すと、その見本サイトに入る（10/13 大地さん「タップしたら中に入る感じに」） */}
-      <a
-        className="aw-sc__stage"
-        href={`/samples/${s.slug}`}
-        onClick={() => {
-          try {
-            sessionStorage.setItem("aw-sc-last", s.slug);
-          } catch {}
-        }} aria-label={`${s.k}の見本「${s.name}」に入る`}>
-        <div className="aw-sc__pc" aria-hidden="true">
-          <span className="aw-sc__bar">
-            <i />
-            <i />
-            <i />
-            <b>alpaca-amami.com/samples/{s.slug}</b>
+      <div className="aw-sc__panel" role="tabpanel" id="sc-panel" aria-labelledby={`sc-tab-${s.slug}`}>
+        <a
+          className="aw-sc__stage"
+          href={`/samples/${s.slug}`}
+          onClick={() => {
+            try {
+              sessionStorage.setItem("aw-sc-last", s.slug);
+            } catch {}
+          }} aria-label={`${s.k}の見本「${s.name}」に入る`}>
+          <div className="aw-sc__pc" aria-hidden="true">
+            <span className="aw-sc__bar">
+              <i />
+              <i />
+              <i />
+              <b>alpaca-amami.com/samples/{s.slug}</b>
+            </span>
+            <span className="aw-sc__screen">
+              <img
+                key={`pc-${s.slug}`}
+                src={`/images/samples/full/${s.slug}-pc.webp`}
+                alt=""
+                loading="lazy"
+                className="aw-sc__scroll"
+                style={{ animationDuration: `${durPc}s` }}
+              />
+            </span>
+          </div>
+          <div className="aw-sc__sp" aria-hidden="true">
+            <span className="aw-sc__screen aw-sc__screen--sp">
+              <img
+                key={`sp-${s.slug}`}
+                src={`/images/samples/full/${s.slug}-sp.webp`}
+                alt=""
+                loading="lazy"
+                className="aw-sc__scroll"
+                style={{ animationDuration: `${durPc}s` }}
+              />
+            </span>
+          </div>
+          {/* 押せると分かる薄い字。画面の真ん中でゆっくり点滅（10/13 大地さん） */}
+          <span className="aw-sc__tap" aria-hidden="true">
+            <span className="aw-sc__tap-touch">タップして<br />開く</span>
+            <span className="aw-sc__tap-mouse">クリックして<br />開く</span>
+            <i>↗</i>
           </span>
-          <span className="aw-sc__screen">
-            <img
-              key={`pc-${s.slug}`}
-              src={`/images/samples/full/${s.slug}-pc.webp`}
-              alt=""
-              loading="lazy"
-              className="aw-sc__scroll"
-              style={{ animationDuration: `${durPc}s` }}
-            />
-          </span>
-        </div>
-        <div className="aw-sc__sp" aria-hidden="true">
-          <span className="aw-sc__screen aw-sc__screen--sp">
-            <img
-              key={`sp-${s.slug}`}
-              src={`/images/samples/full/${s.slug}-sp.webp`}
-              alt=""
-              loading="lazy"
-              className="aw-sc__scroll"
-              style={{ animationDuration: `${durPc}s` }}
-            />
-          </span>
-        </div>
-        {/* 押せると分かる薄い字。画面の真ん中でゆっくり点滅（10/13 大地さん） */}
-        <span className="aw-sc__tap" aria-hidden="true">
-          <span className="aw-sc__tap-touch">タップして<br />開く</span>
-          <span className="aw-sc__tap-mouse">クリックして<br />開く</span>
-          <i>↗</i>
-        </span>
-      </a>
+        </a>
+      </div>
 
       <div className="aw-sc__side">
         {head && <div className="aw-sc__head">{head}</div>}
@@ -143,10 +146,14 @@ export default function AwShowcase({ head }: { head?: React.ReactNode }) {
               key={x.slug}
               type="button"
               role="tab"
+              id={`sc-tab-${x.slug}`}
+              aria-controls="sc-panel"
+              tabIndex={i === cur ? 0 : -1}
               aria-selected={i === cur}
               data-i={i}
               className={`aw-sc__chip ${i === cur ? "is-cur" : ""}`}
               onClick={() => pick(i)}
+              onKeyDown={(e) => onTabKey(e, i, SAMPLES.length, pick)}
             >
               <span className="aw-sc__chip-n">{pad2(i)}</span>
               {x.k}

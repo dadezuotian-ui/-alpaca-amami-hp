@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PhraseWrap from "./PhraseWrap";
+import TelGuard from "./TelGuard";
 
 // 見本サイト（架空のお店）。検索に出さない
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function SamplesLayout({ children }: { children: React.ReactNode 
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <PhraseWrap />
       {children}
+      <TelGuard />
     </>
   );
 }

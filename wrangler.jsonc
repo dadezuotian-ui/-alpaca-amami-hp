@@ -6,7 +6,15 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "images": { "binding": "IMAGES" },
-  "observability": { "enabled": true },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  },
   "routes": [
     { "pattern": "alpaca-amami.com/*", "zone_name": "alpaca-amami.com" },
     { "pattern": "www.alpaca-amami.com/*", "zone_name": "alpaca-amami.com" }

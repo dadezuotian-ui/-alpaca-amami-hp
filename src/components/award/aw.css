@@ -3922,6 +3922,11 @@ html.aw-js-ok .aw-hand.is-in .aw-hand__t {
   gap: clamp(28px, 4vw, 72px);
   align-items: center;
 }
+/* 画面をタブの中身として読み上げるための箱。並びは中の .aw-sc__stage と同じ幅にする */
+.aw-sc__panel {
+  width: 100%;
+  min-width: 0;
+}
 .aw-sc__stage {
   position: relative;
   display: block;

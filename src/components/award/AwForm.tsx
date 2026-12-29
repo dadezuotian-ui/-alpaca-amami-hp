@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/lib/site";
+import { isValidEmail } from "@/lib/email";
 import HoneypotField, { readHoneypot } from "@/components/ui/HoneypotField";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -11,6 +12,7 @@ export default function AwForm() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [err, setErr] = useState("");
+  const emailRef = useRef<HTMLInputElement>(null);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,7 +21,7 @@ export default function AwForm() {
       setErr("お名前・メールアドレス・ご相談の内容をご入力ください。");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+    if (emailRef.current?.validity.typeMismatch || !isValidEmail(form.email.trim())) {
       setStatus("idle");
       setErr("メールアドレスの形式をご確認ください。");
       return;
@@ -76,6 +78,7 @@ export default function AwForm() {
       <label className="aw-form__f">
         <span className="aw-form__l">メールアドレス</span>
         <input
+          ref={emailRef}
           className="aw-form__i"
           type="email"
           autoComplete="email"

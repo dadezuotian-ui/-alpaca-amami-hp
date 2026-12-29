@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { jp } from "./jp";
+import { onTabKey } from "./tabKeys";
 
 /**
  * Our Services: 3つの仕事をタブで切り替える（10/4 Q8① の形）。
@@ -127,9 +128,11 @@ export default function AwServices({ services }: { services: Service[] }) {
             role="tab"
             id={`svc-tab-${x.id}`}
             aria-selected={i === cur}
-            aria-controls={`svc-panel-${x.id}`}
+            aria-controls="svc-panel"
+            tabIndex={i === cur ? 0 : -1}
             className={`aw-svc__tab ${i === cur ? "is-on" : ""}`}
             onClick={() => pick(i)}
+            onKeyDown={(e) => onTabKey(e, i, services.length, pick)}
           >
             <span className="aw-svc__tab-n">0{i + 1}</span>
             <span className="aw-svc__tab-t">
@@ -143,7 +146,7 @@ export default function AwServices({ services }: { services: Service[] }) {
         ))}
       </div>
 
-      <div className="aw-svc__panel" role="tabpanel" id={`svc-panel-${s.id}`} aria-labelledby={`svc-tab-${s.id}`} key={s.id}>
+      <div className="aw-svc__panel" role="tabpanel" id="svc-panel" aria-labelledby={`svc-tab-${s.id}`} key={s.id}>
         <div className="aw-svc__head">
           <div className="aw-svc__title">
             {s.en && (
