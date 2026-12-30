@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { setMenuOpen } from "./menuLock";
 
 const NAV = [
-  { href: "#work", label: "仕事と料金" },
+  { href: "#work", label: "できること" },
   { href: "#about", label: "ALPACAについて" },
   { href: "#faq", label: "よくある質問" },
 ];
 
 // 今読んでいる節の名前（ロゴの横に出す）
 const SECTIONS: [string, string][] = [
-  ["work", "仕事と料金"],
+  ["work", "できること"],
   ["samples", "デザイン見本"],
   ["voice", "困りごと"],
   ["reason", "頼む理由"],
